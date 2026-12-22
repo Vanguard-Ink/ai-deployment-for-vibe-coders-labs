@@ -39,6 +39,16 @@ class TestCh07Load(unittest.TestCase):
         with self.assertRaises(ValueError):
             ch07_load._analyze([("A", 0, 1, 3, "reply"), ("A", 0, 1, 3, "reply")])
 
+    def test_overbooked_and_out_of_order_slots_hold(self):
+        rows = list(ch07_load.TWO)
+        rows[2] = ("C", 1, 2, 6, "reply")
+        passed, decision, _, metrics = ch07_load._analyze(rows)
+        self.assertFalse(passed)
+        self.assertEqual(decision, "HOLD")
+        self.assertFalse(metrics["schedule_ok"])
+        self.assertEqual(metrics["replies"], 4)
+        self.assertEqual(metrics["p95_ticks"], 6)
+
     def test_paper_and_campaign_reports(self):
         fixtures = common.load_fixtures()
         for mode in ("paper", "campaign"):

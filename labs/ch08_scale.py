@@ -63,7 +63,7 @@ def burst(floor):
     return passed
 
 
-def _load_check(arrivals=None, terminals=None):
+def _load_analysis(arrivals=None, terminals=None, limits=None):
     arrivals = [0, 0, 1, 1] if arrivals is None else arrivals
     terminals = [3, 4, 6, 7] if terminals is None else terminals
     if len(arrivals) != len(terminals):
@@ -71,12 +71,22 @@ def _load_check(arrivals=None, terminals=None):
     for s, e in zip(arrivals, terminals):
         if type(s) is not int or type(e) is not int or s < 0 or e < s:
             raise ValueError("invalid load ticks")
-    delays = sorted(end - start for start, end
-                    in zip(arrivals, terminals) if end < 10)
-    rank = (95 * len(delays) + 99) // 100
-    tail = delays[rank - 1] if delays else None
-    passed = len(delays) == 4 and tail is not None and tail <= 6
-    return passed, len(delays), tail, line("load replies", len(delays), "p95", tail)
+    from .ch07_load import _analyze, capacity_starts
+    ids = ARRIVALS[:len(arrivals)] + [f"Q{i}" for i in range(4, len(arrivals))]
+    offered = dict(zip(ids, arrivals))
+    done = dict(zip(ids, terminals))
+    starts = capacity_starts(offered, done, SLOTS)
+    rows = [] if starts is None else [
+        (rid, start, min(start + 1, done[rid]), done[rid], "reply")
+        for rid, start in starts.items()]
+    passed, _, _, metrics = _analyze(
+        rows, SLOTS, arrivals=offered, **(limits or {}))
+    replies, tail = metrics["replies"], metrics["p95_ticks"]
+    return passed, replies, tail, line("load replies", replies, "p95", tail), metrics
+
+
+def _load_check(arrivals=None, terminals=None):
+    return _load_analysis(arrivals, terminals)[:4]
 
 
 def load_check():
@@ -111,22 +121,31 @@ def evaluate_case(inputs, policy, state):
         label = string(inputs["label"])
         floor = integer(inputs["floor"], 0, CAP)
         burst_ok, starts, early, burst_trace = _burst(floor)
-        load_ok, replies, tail, load_line = _load_check(
-            sequence(inputs["arrivals"]), sequence(inputs["terminals"]))
+        load_ok, replies, tail, load_line, load = _load_analysis(
+            sequence(inputs["arrivals"]), sequence(inputs["terminals"]),
+            policy["chapters"]["ch07"])
         passed = burst_ok and load_ok
+        if state.get("operating", False):
+            limits = policy["chapters"]["ch08"]
+            passed = (passed and label == "floor 1" and floor == 1
+                      and limits == dict(boot_ticks=BOOT, cap=CAP,
+                                         run_ticks=RUN, slots=SLOTS)
+                      and inputs["arrivals"] == [0, 0, 1, 1])
         decision = "ALLOW" if passed else "HOLD"
         trace = [label] + burst_trace + [load_line, decision]
         metrics = {"floor": floor, "starts": starts, "early": early,
-                   "replies": replies, "p95_ticks": tail}
+                   "replies": replies, "p95_ticks": tail,
+                   "load": load}
         return observation(decision, "SCALE_OK" if passed else "SCALE_HOLD",
                            trace, work=len(starts), metrics=metrics), state
     if kind == "allowance":
         require_fields(inputs, {"kind", "remaining", "calls"})
         if type(inputs["remaining"]) is not dict:
             raise ValueError("invalid remaining map")
-        remaining = {string(k): integer(v, 0)
-                     for k, v in inputs["remaining"].items()}
-        record = {}
+        initial = {string(k): integer(v, 0)
+                   for k, v in inputs["remaining"].items()}
+        remaining = state.get("remaining", initial).copy()
+        record = state.get("reservations", {}).copy()
         trace = []
         outcomes = []
         for call in sequence(inputs["calls"]):
@@ -144,7 +163,9 @@ def evaluate_case(inputs, policy, state):
         decision = "HOLD" if "HOLD" in outcomes or "BLOCK" in outcomes else "ALLOW"
         metrics = {"remaining": remaining, "outcomes": outcomes}
         return observation(decision, "ALLOWANCE", trace,
-                           work=len(outcomes), metrics=metrics), state
+                           work=len(outcomes), metrics=metrics), dict(
+                               state, remaining=remaining,
+                               reservations=record)
     raise ValueError("invalid ch08 kind")
 
 

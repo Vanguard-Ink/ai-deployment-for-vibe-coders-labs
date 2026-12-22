@@ -33,6 +33,17 @@ class TestCh09Ledger(unittest.TestCase):
         self.assertEqual(dec_d, "HOLD")
         self.assertIn("HOLD duplicate terminal ratio None", trace_d)
 
+    def test_boolean_meter_and_fee_keys_do_not_match_integers(self):
+        rows = list(ch09_ledger.METER)
+        rows[0] = ("R0", False, "busy")
+        fees = [("C", True, 4)]
+        for meter, charges in ((rows, ch09_ledger.FEES), (ch09_ledger.METER, fees)):
+            with self.subTest(meter=meter, fees=charges):
+                dec, _, _, metrics = ch09_ledger._evaluate(
+                    meter, ch09_ledger.TERMINALS, charges)
+                self.assertEqual(dec, "HOLD")
+                self.assertIsNone(metrics["ratio"])
+
     def test_paper_and_campaign_reports(self):
         fixtures = common.load_fixtures()
         paper = common.run_chapter("ch09", "paper", fixtures, ch09_ledger.evaluate_case)

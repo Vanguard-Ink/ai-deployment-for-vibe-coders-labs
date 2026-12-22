@@ -50,21 +50,30 @@ def show(label, result):
     print(label, decision, route, cents, dispatch)
 
 
-from .common import flag, line, main, observation, require_fields
+from .common import flag, line, main, observation, require_fields, string
 
 
 def evaluate_case(inputs, policy, state):
     require_fields(inputs, {"label", "routes", "restricted"})
-    label, routes = inputs["label"], inputs["routes"]
+    label, routes = string(inputs["label"]), inputs["routes"]
     restricted = flag(inputs["restricted"])
+    scope = policy["context"]["tenant"] + "/" + policy["context"]["order"]
+    operating = state.get("operating", False)
     decision, route, cents, dispatch = choose(routes, restricted)
     if label == "naive":
+        if operating:
+            return observation("HOLD", "DEMO_ONLY", ["naive HOLD"]), state
         old = min(routes, key=rank)
         tenant = "A" if old["bound"] else "B"
         trace = [line(label, old["id"], old["cents"], tenant + "/O17")]
         return observation("ALLOW", "UNCHECKED", trace,
                            route=old["id"], effects=[tenant + "/O17"],
-                           metrics={"cents": old["cents"], "dispatch": 1}), state
+                           metrics={"cents": old["cents"], "dispatch": 1,
+                                    "scope": tenant + "/O17",
+                                    "restricted": restricted}), state
+    if operating and (label != "restricted" or not restricted
+                      or scope != "A/O17" or route != "internal"):
+        decision, route, cents, dispatch = "HOLD", "-", 0, 0
     rejected = {}
     for candidate in routes:
         reasons = []
@@ -80,6 +89,8 @@ def evaluate_case(inputs, policy, state):
                        trace, route=route,
                        effects=["dispatch"] if dispatch else [],
                        metrics={"cents": cents, "dispatch": dispatch,
+                                "scope": scope if dispatch else None,
+                                "restricted": restricted,
                                 "rejected": rejected}), state
 
 

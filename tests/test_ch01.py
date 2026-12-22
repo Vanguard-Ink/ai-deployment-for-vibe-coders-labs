@@ -31,6 +31,20 @@ class TestCh01Placement(unittest.TestCase):
         with self.assertRaises(ValueError):
             ch01_placement.choose([ch01_placement.INTERNAL, ch01_placement.INTERNAL], True)
 
+    def test_operating_gate_rejects_demo_and_cleared_route(self):
+        policy = {"context": {"tenant": "A", "order": "O17"}}
+        routes = [ch01_placement.API, ch01_placement.INTERNAL]
+        context = {"operating": True}
+        candidate = dict(label="restricted", restricted=True, routes=routes)
+        result, _ = ch01_placement.evaluate_case(candidate, policy, context)
+        self.assertEqual((result["route"], result["metrics"]["scope"]), ("internal", "A/O17"))
+        for changed in (dict(candidate, label="naive"),
+                        dict(candidate, restricted=False)):
+            with self.subTest(changed=changed):
+                result, _ = ch01_placement.evaluate_case(changed, policy, context)
+                self.assertEqual(result["decision"], "HOLD")
+                self.assertEqual(result["effects"], [])
+
     def test_paper_and_campaign_reports(self):
         fixtures = common.load_fixtures()
         for mode in ("paper", "campaign"):

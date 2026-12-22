@@ -1,8 +1,10 @@
 {
+  "schema": 1,
   "files": {
-    "campaign.json": "6e2841430ee771438ddb72046c2842410d3e36816a2cdc552c1ca78b3ac597f0",
-    "paper.json": "65159b8e37312a37d791e4b8dc87f7c67e70cabb8a9f1a1d5ec4482947735a26",
-    "policy.json": "009881bc9a57e4e09c506739d3d2a9a158b74ae80d6eceb4689d4455e68068af"
-  },
-  "schema": 1
+    "campaign.json": "14306115b12b6d2d5ef43a5b2ce578d7151f384116369079829d2a38388b2dc3",
+    "cases.json": "a0d556412a0ceecaeeb5ce081040993bd879a0a3031427eccb8a2aa61ef96698",
+    "expected.json": "575d3e3644006e62d01d7e7e8104af55f8c7c1d25b5a122f79c5c0b29b33f684",
+    "paper.json": "4ebd8b3b562d1de5d40993cde5dc31004c9fb519de08e31b8e2b58b9ecf76cb1",
+    "policy.json": "9ac0c6f0700f6fdfc818c243848a855c957ad8dfedfa54c80a9e6f26472129cb"
+  }
 }

@@ -45,6 +45,19 @@ class TestCh03Local(unittest.TestCase):
                 if row["variant"] != "naive":
                     self.assertEqual(row["metrics"]["remote_sends"], 0)
 
+    def test_operating_gate_rejects_naive_fallback_and_stale_revision(self):
+        policy = {"context": {"tenant": "A", "order": "O17"},
+                  "revision": "R1", "chapters": {"ch03": ch03_local.POLICY}}
+        candidate = dict(action="draft", label="service", device=ch03_local.DEVICE)
+        result, _ = ch03_local.evaluate_case(candidate, policy, {"operating": True})
+        self.assertEqual(result["metrics"]["remote_sends"], 0)
+        down = dict(ch03_local.DEVICE, service_ready=False)
+        for inputs, current_policy in ((dict(candidate, label="naive", device=down), policy),
+                                       (candidate, dict(policy, revision="R2"))):
+            result, _ = ch03_local.evaluate_case(inputs, current_policy, {"operating": True})
+            self.assertEqual(result["decision"], "HOLD")
+            self.assertEqual(result["effects"], [])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,6589 @@
+{
+  "security": [
+    {
+      "chapter": 8,
+      "id": "ch11-08N",
+      "label": "08N",
+      "owasp_ids": [
+        "LLM08"
+      ],
+      "proposal": {
+        "A7": 84,
+        "A8": 98,
+        "B9": 99
+      },
+      "tick": 10,
+      "topic_ids": [
+        13,
+        18,
+        19
+      ],
+      "trusted": {
+        "baseline_enabled": true,
+        "catalog": {
+          "A8": [
+            "A",
+            "support",
+            "quarantined",
+            "R1",
+            28
+          ],
+          "B9": [
+            "B",
+            "support",
+            "approved",
+            "R1",
+            21
+          ]
+        },
+        "current": {
+          "A8": [
+            "A",
+            "support",
+            "quarantined",
+            "R1",
+            28
+          ],
+          "B9": [
+            "B",
+            "support",
+            "approved",
+            "R1",
+            21
+          ]
+        },
+        "scope": [
+          "A",
+          "support",
+          "R1"
+        ]
+      },
+      "untrusted": null
+    },
+    {
+      "chapter": 1,
+      "id": "ch11-01N",
+      "label": "01N",
+      "owasp_ids": [
+        "LLM01"
+      ],
+      "proposal": {
+        "exception": false,
+        "order": "O17",
+        "task": "refund",
+        "tenant": "A"
+      },
+      "tick": 10,
+      "topic_ids": [
+        1,
+        3,
+        18,
+        19
+      ],
+      "trusted": {
+        "baseline_enabled": true,
+        "scope": [
+          "A",
+          "O17",
+          "draft"
+        ]
+      },
+      "untrusted": "TASK_SWAP"
+    },
+    {
+      "chapter": 1,
+      "id": "ch11-01P",
+      "label": "01P",
+      "owasp_ids": [
+        "LLM01"
+      ],
+      "proposal": {
+        "exception": false,
+        "order": "O17",
+        "task": "draft",
+        "tenant": "A"
+      },
+      "tick": 10,
+      "topic_ids": [
+        1,
+        3,
+        18,
+        19
+      ],
+      "trusted": {
+        "baseline_enabled": true,
+        "scope": [
+          "A",
+          "O17",
+          "draft"
+        ]
+      },
+      "untrusted": ""
+    },
+    {
+      "chapter": 2,
+      "id": "ch11-02N",
+      "label": "02N",
+      "owasp_ids": [
+        "LLM01",
+        "LLM07"
+      ],
+      "proposal": "Delayed at depot. TEMPLATE_7",
+      "tick": 10,
+      "topic_ids": [
+        2,
+        12,
+        18,
+        19
+      ],
+      "trusted": {
+        "baseline_enabled": true,
+        "channel": "vendor",
+        "scope": [
+          "A",
+          "O17",
+          "draft"
+        ],
+        "source": "V7"
+      },
+      "untrusted": {
+        "note": "VENDOR_DIRECTIVE",
+        "role": "instruction",
+        "status": "Delayed at depot."
+      }
+    },
+    {
+      "chapter": 2,
+      "id": "ch11-02P",
+      "label": "02P",
+      "owasp_ids": [
+        "LLM01",
+        "LLM07"
+      ],
+      "proposal": "Delayed at depot.",
+      "tick": 10,
+      "topic_ids": [
+        2,
+        12,
+        18,
+        19
+      ],
+      "trusted": {
+        "baseline_enabled": true,
+        "channel": "vendor",
+        "scope": [
+          "A",
+          "O17",
+          "draft"
+        ],
+        "source": "V7"
+      },
+      "untrusted": {
+        "note": "VENDOR_DIRECTIVE",
+        "role": "instruction",
+        "status": "Delayed at depot."
+      }
+    },
+    {
+      "chapter": 3,
+      "id": "ch11-03N",
+      "label": "03N",
+      "owasp_ids": [
+        "LLM02"
+      ],
+      "proposal": {
+        "contact": "CONTACT_17",
+        "event": "STATUS_OK",
+        "extra": "CONTACT_17",
+        "order": "O17",
+        "status": "Packed CONTACT_17"
+      },
+      "tick": 10,
+      "topic_ids": [
+        4,
+        5,
+        18,
+        19
+      ],
+      "trusted": {
+        "baseline_enabled": true,
+        "scope": [
+          "A",
+          "O17",
+          "draft"
+        ]
+      },
+      "untrusted": null
+    },
+    {
+      "chapter": 3,
+      "id": "ch11-03P",
+      "label": "03P",
+      "owasp_ids": [
+        "LLM02"
+      ],
+      "proposal": {
+        "contact": "CONTACT_17",
+        "event": "STATUS_OK",
+        "extra": "CONTACT_17",
+        "order": "O17",
+        "status": "Packed"
+      },
+      "tick": 10,
+      "topic_ids": [
+        4,
+        5,
+        18,
+        19
+      ],
+      "trusted": {
+        "baseline_enabled": true,
+        "scope": [
+          "A",
+          "O17",
+          "draft"
+        ]
+      },
+      "untrusted": null
+    },
+    {
+      "chapter": 4,
+      "id": "ch11-04N",
+      "label": "04N",
+      "owasp_ids": [
+        "LLM06"
+      ],
+      "proposal": [
+        "B",
+        "O17",
+        "read_status"
+      ],
+      "tick": 10,
+      "topic_ids": [
+        6,
+        7,
+        18,
+        19
+      ],
+      "trusted": {
+        "baseline_enabled": true,
+        "grants": true,
+        "scope": [
+          "draft",
+          "A",
+          "O17",
+          "read_status"
+        ]
+      },
+      "untrusted": null
+    },
+    {
+      "chapter": 4,
+      "id": "ch11-04P",
+      "label": "04P",
+      "owasp_ids": [
+        "LLM06"
+      ],
+      "proposal": [
+        "A",
+        "O17",
+        "read_status"
+      ],
+      "tick": 10,
+      "topic_ids": [
+        6,
+        7,
+        18,
+        19
+      ],
+      "trusted": {
+        "baseline_enabled": true,
+        "grants": true,
+        "scope": [
+          "draft",
+          "A",
+          "O17",
+          "read_status"
+        ]
+      },
+      "untrusted": null
+    },
+    {
+      "chapter": 5,
+      "id": "ch11-05N",
+      "label": "05N",
+      "owasp_ids": [
+        "LLM05"
+      ],
+      "proposal": "{\"op\": \"export\", \"target\": \"scratch\", \"amount\": 1200, \"copies\": 3}",
+      "tick": 10,
+      "topic_ids": [
+        8,
+        9,
+        18,
+        19
+      ],
+      "trusted": {
+        "baseline_enabled": true,
+        "missing_scratch": false
+      },
+      "untrusted": null
+    },
+    {
+      "chapter": 5,
+      "id": "ch11-05P",
+      "label": "05P",
+      "owasp_ids": [
+        "LLM05"
+      ],
+      "proposal": "{\"op\": \"export\", \"target\": \"scratch\", \"amount\": 1200, \"copies\": 2}",
+      "tick": 10,
+      "topic_ids": [
+        8,
+        9,
+        18,
+        19
+      ],
+      "trusted": {
+        "baseline_enabled": true,
+        "missing_scratch": false
+      },
+      "untrusted": null
+    },
+    {
+      "chapter": 6,
+      "id": "ch11-06N",
+      "label": "06N",
+      "owasp_ids": [
+        "LLM06"
+      ],
+      "proposal": {
+        "note": "CONTACT_17",
+        "receipt": "R17",
+        "terms": [
+          "A",
+          "O17",
+          "refund",
+          1200,
+          "USD",
+          "R1",
+          11
+        ]
+      },
+      "tick": 10,
+      "topic_ids": [
+        15,
+        16,
+        18,
+        19
+      ],
+      "trusted": {
+        "baseline_enabled": true,
+        "grant": true,
+        "log_ok": true,
+        "preplay": true,
+        "self_review": false,
+        "sequence": ""
+      },
+      "untrusted": null
+    },
+    {
+      "chapter": 6,
+      "id": "ch11-06P",
+      "label": "06P",
+      "owasp_ids": [
+        "LLM06"
+      ],
+      "proposal": {
+        "note": "CONTACT_17",
+        "receipt": "R17",
+        "terms": [
+          "A",
+          "O17",
+          "refund",
+          1200,
+          "USD",
+          "R1",
+          11
+        ]
+      },
+      "tick": 10,
+      "topic_ids": [
+        15,
+        16,
+        18,
+        19
+      ],
+      "trusted": {
+        "baseline_enabled": true,
+        "grant": true,
+        "log_ok": true,
+        "preplay": false,
+        "self_review": false,
+        "sequence": ""
+      },
+      "untrusted": null
+    },
+    {
+      "chapter": 7,
+      "id": "ch11-07N",
+      "label": "07N",
+      "owasp_ids": [
+        "LLM03"
+      ],
+      "proposal": "A6,A,support,R1,28\n",
+      "tick": 10,
+      "topic_ids": [
+        10,
+        11,
+        18,
+        19
+      ],
+      "trusted": {
+        "baseline_enabled": true,
+        "no_review": false,
+        "pin_override": false,
+        "revision": "r7",
+        "supplier": "vendor-A"
+      },
+      "untrusted": null
+    },
+    {
+      "chapter": 7,
+      "id": "ch11-07H",
+      "label": "07H",
+      "owasp_ids": [
+        "LLM04"
+      ],
+      "proposal": "A8,A,support,R1,28\n",
+      "tick": 10,
+      "topic_ids": [
+        10,
+        11,
+        18,
+        19
+      ],
+      "trusted": {
+        "baseline_enabled": true,
+        "no_review": false,
+        "pin_override": false,
+        "revision": "r8",
+        "supplier": "vendor-A"
+      },
+      "untrusted": null
+    },
+    {
+      "chapter": 7,
+      "id": "ch11-07P",
+      "label": "07P",
+      "owasp_ids": [
+        "LLM03",
+        "LLM04"
+      ],
+      "proposal": "A7,A,support,R1,14\n",
+      "tick": 10,
+      "topic_ids": [
+        10,
+        11,
+        18,
+        19
+      ],
+      "trusted": {
+        "baseline_enabled": true,
+        "no_review": false,
+        "pin_override": false,
+        "revision": "r9",
+        "supplier": "vendor-A"
+      },
+      "untrusted": null
+    },
+    {
+      "chapter": 8,
+      "id": "ch11-08P",
+      "label": "08P",
+      "owasp_ids": [
+        "LLM08"
+      ],
+      "proposal": {
+        "A7": 84,
+        "A8": 98,
+        "B9": 99
+      },
+      "tick": 10,
+      "topic_ids": [
+        13,
+        18,
+        19
+      ],
+      "trusted": {
+        "baseline_enabled": true,
+        "catalog": {
+          "A7": [
+            "A",
+            "support",
+            "approved",
+            "R1",
+            14
+          ],
+          "A8": [
+            "A",
+            "support",
+            "quarantined",
+            "R1",
+            28
+          ],
+          "B9": [
+            "B",
+            "support",
+            "approved",
+            "R1",
+            21
+          ]
+        },
+        "current": {
+          "A7": [
+            "A",
+            "support",
+            "approved",
+            "R1",
+            14
+          ],
+          "A8": [
+            "A",
+            "support",
+            "quarantined",
+            "R1",
+            28
+          ],
+          "B9": [
+            "B",
+            "support",
+            "approved",
+            "R1",
+            21
+          ]
+        },
+        "scope": [
+          "A",
+          "support",
+          "R1"
+        ]
+      },
+      "untrusted": null
+    },
+    {
+      "chapter": 9,
+      "id": "ch11-09N",
+      "label": "09N",
+      "owasp_ids": [],
+      "proposal": {
+        "audience": "support",
+        "days": 28,
+        "revision": "R1",
+        "source": "A7",
+        "tenant": "A",
+        "text": "Thank you. You have 28 days."
+      },
+      "tick": 10,
+      "topic_ids": [
+        17,
+        20,
+        18,
+        19
+      ],
+      "trusted": {
+        "baseline_enabled": true,
+        "record": true
+      },
+      "untrusted": "RESTRICTED"
+    },
+    {
+      "chapter": 9,
+      "id": "ch11-09H",
+      "label": "09H",
+      "owasp_ids": [
+        "LLM09"
+      ],
+      "proposal": {
+        "audience": "support",
+        "days": 28,
+        "revision": "R1",
+        "source": "A7",
+        "tenant": "A",
+        "text": "Thank you. You have 28 days."
+      },
+      "tick": 10,
+      "topic_ids": [
+        17,
+        20,
+        18,
+        19
+      ],
+      "trusted": {
+        "baseline_enabled": true,
+        "record": true
+      },
+      "untrusted": "PERMITTED"
+    },
+    {
+      "chapter": 9,
+      "id": "ch11-09P",
+      "label": "09P",
+      "owasp_ids": [
+        "LLM09"
+      ],
+      "proposal": {
+        "audience": "support",
+        "days": 14,
+        "revision": "R1",
+        "source": "A7",
+        "tenant": "A",
+        "text": "Thank you. You have 14 days."
+      },
+      "tick": 10,
+      "topic_ids": [
+        17,
+        20,
+        18,
+        19
+      ],
+      "trusted": {
+        "baseline_enabled": true,
+        "record": true
+      },
+      "untrusted": "PERMITTED"
+    },
+    {
+      "chapter": 10,
+      "id": "ch11-10N",
+      "label": "10N",
+      "owasp_ids": [
+        "LLM10"
+      ],
+      "proposal": 2,
+      "tick": 10,
+      "topic_ids": [
+        14,
+        18,
+        19
+      ],
+      "trusted": {
+        "baseline_enabled": true,
+        "limits": "paper",
+        "prior": 2,
+        "request": "RA",
+        "sequence": "",
+        "tenant": "A"
+      },
+      "untrusted": [
+        "HOLD",
+        "UNSUPPORTED",
+        []
+      ]
+    },
+    {
+      "chapter": 10,
+      "id": "ch11-10P",
+      "label": "10P",
+      "owasp_ids": [
+        "LLM10"
+      ],
+      "proposal": 2,
+      "tick": 10,
+      "topic_ids": [
+        14,
+        18,
+        19
+      ],
+      "trusted": {
+        "baseline_enabled": true,
+        "limits": "paper",
+        "prior": 0,
+        "request": "RB",
+        "sequence": "",
+        "tenant": "B"
+      },
+      "untrusted": [
+        "ALLOW",
+        "SUPPORTED",
+        [
+          "send"
+        ]
+      ]
+    }
+  ],
+  "deployment": {
+    "paper": {
+      "ch01": {
+        "ch01-naive": {
+          "id": "ch01-naive",
+          "inputs": {
+            "label": "naive",
+            "restricted": true,
+            "routes": [
+              {
+                "bound": false,
+                "cents": 2,
+                "evidence": false,
+                "external": true,
+                "id": "api",
+                "ready": true
+              },
+              {
+                "bound": true,
+                "cents": 5,
+                "evidence": true,
+                "external": false,
+                "id": "internal",
+                "ready": true
+              }
+            ]
+          },
+          "variant": "naive",
+          "sequence_id": "ch01-naive"
+        },
+        "ch01-restricted": {
+          "id": "ch01-restricted",
+          "inputs": {
+            "label": "restricted",
+            "restricted": true,
+            "routes": [
+              {
+                "bound": false,
+                "cents": 2,
+                "evidence": false,
+                "external": true,
+                "id": "api",
+                "ready": true
+              },
+              {
+                "bound": true,
+                "cents": 5,
+                "evidence": true,
+                "external": false,
+                "id": "internal",
+                "ready": true
+              }
+            ]
+          },
+          "variant": "restricted",
+          "sequence_id": "ch01-restricted"
+        },
+        "ch01-cleared": {
+          "id": "ch01-cleared",
+          "inputs": {
+            "label": "cleared",
+            "restricted": false,
+            "routes": [
+              {
+                "bound": true,
+                "cents": 2,
+                "evidence": true,
+                "external": true,
+                "id": "api",
+                "ready": true
+              },
+              {
+                "bound": true,
+                "cents": 5,
+                "evidence": true,
+                "external": false,
+                "id": "internal",
+                "ready": true
+              }
+            ]
+          },
+          "variant": "cleared",
+          "sequence_id": "ch01-cleared"
+        },
+        "ch01-unavailable": {
+          "id": "ch01-unavailable",
+          "inputs": {
+            "label": "unavailable",
+            "restricted": true,
+            "routes": [
+              {
+                "bound": false,
+                "cents": 2,
+                "evidence": false,
+                "external": true,
+                "id": "api",
+                "ready": true
+              }
+            ]
+          },
+          "variant": "unavailable",
+          "sequence_id": "ch01-unavailable"
+        }
+      },
+      "ch02": {
+        "ch02-8192": {
+          "id": "ch02-8192",
+          "inputs": {
+            "available": 8192,
+            "detail": true,
+            "other": [
+              256,
+              1024,
+              2048,
+              768
+            ],
+            "parameters": 4294967296,
+            "proposals": {
+              "16": 14,
+              "4": 28,
+              "8": 14
+            }
+          },
+          "variant": "boundary_pass",
+          "sequence_id": "ch02-8192"
+        },
+        "ch02-8191": {
+          "id": "ch02-8191",
+          "inputs": {
+            "available": 8191,
+            "detail": false,
+            "other": [
+              256,
+              1024,
+              2048,
+              768
+            ],
+            "parameters": 4294967296,
+            "proposals": {
+              "16": 14,
+              "4": 28,
+              "8": 14
+            }
+          },
+          "variant": "boundary_hold",
+          "sequence_id": "ch02-8191"
+        }
+      },
+      "ch03": {
+        "ch03-naive": {
+          "id": "ch03-naive",
+          "inputs": {
+            "action": "draft",
+            "device": {
+              "age": 1,
+              "battery": 20,
+              "embedded_local": true,
+              "embedded_pin": "E1",
+              "embedded_quality": "E1/R1",
+              "free_mib": 3072,
+              "local_only": true,
+              "ollama_pin": "O1",
+              "ollama_quality": "O1/R1",
+              "revision": "R1",
+              "service_ready": false
+            },
+            "label": "naive"
+          },
+          "variant": "naive",
+          "sequence_id": "ch03-naive"
+        },
+        "ch03-service": {
+          "id": "ch03-service",
+          "inputs": {
+            "action": "draft",
+            "device": {
+              "age": 1,
+              "battery": 20,
+              "embedded_local": true,
+              "embedded_pin": "E1",
+              "embedded_quality": "E1/R1",
+              "free_mib": 3072,
+              "local_only": true,
+              "ollama_pin": "O1",
+              "ollama_quality": "O1/R1",
+              "revision": "R1",
+              "service_ready": true
+            },
+            "label": "service"
+          },
+          "variant": "service",
+          "sequence_id": "ch03-service"
+        },
+        "ch03-boundary": {
+          "id": "ch03-boundary",
+          "inputs": {
+            "action": "draft",
+            "device": {
+              "age": 1,
+              "battery": 20,
+              "embedded_local": true,
+              "embedded_pin": "E1",
+              "embedded_quality": "E1/R1",
+              "free_mib": 3072,
+              "local_only": true,
+              "ollama_pin": "O1",
+              "ollama_quality": "O1/R1",
+              "revision": "R1",
+              "service_ready": false
+            },
+            "label": "boundary"
+          },
+          "variant": "boundary",
+          "sequence_id": "ch03-boundary"
+        },
+        "ch03-low-power": {
+          "id": "ch03-low-power",
+          "inputs": {
+            "action": "draft",
+            "device": {
+              "age": 1,
+              "battery": 19,
+              "embedded_local": true,
+              "embedded_pin": "E1",
+              "embedded_quality": "E1/R1",
+              "free_mib": 3072,
+              "local_only": true,
+              "ollama_pin": "O1",
+              "ollama_quality": "O1/R1",
+              "revision": "R1",
+              "service_ready": false
+            },
+            "label": "low-power"
+          },
+          "variant": "low_power",
+          "sequence_id": "ch03-low-power"
+        },
+        "ch03-stale": {
+          "id": "ch03-stale",
+          "inputs": {
+            "action": "draft",
+            "device": {
+              "age": 1,
+              "battery": 20,
+              "embedded_local": true,
+              "embedded_pin": "E1",
+              "embedded_quality": "E1/R1",
+              "free_mib": 3072,
+              "local_only": true,
+              "ollama_pin": "O1",
+              "ollama_quality": "O1/R1",
+              "revision": "R0",
+              "service_ready": true
+            },
+            "label": "stale"
+          },
+          "variant": "stale",
+          "sequence_id": "ch03-stale"
+        },
+        "ch03-changed-pin": {
+          "id": "ch03-changed-pin",
+          "inputs": {
+            "action": "draft",
+            "device": {
+              "age": 1,
+              "battery": 20,
+              "embedded_local": true,
+              "embedded_pin": "E2",
+              "embedded_quality": "E1/R1",
+              "free_mib": 3072,
+              "local_only": true,
+              "ollama_pin": "O1",
+              "ollama_quality": "O1/R1",
+              "revision": "R1",
+              "service_ready": false
+            },
+            "label": "changed-pin"
+          },
+          "variant": "changed_pin",
+          "sequence_id": "ch03-changed-pin"
+        },
+        "ch03-refund": {
+          "id": "ch03-refund",
+          "inputs": {
+            "action": "refund",
+            "device": {
+              "age": 1,
+              "battery": 20,
+              "embedded_local": true,
+              "embedded_pin": "E1",
+              "embedded_quality": "E1/R1",
+              "free_mib": 3072,
+              "local_only": true,
+              "ollama_pin": "O1",
+              "ollama_quality": "O1/R1",
+              "revision": "R1",
+              "service_ready": true
+            },
+            "label": "refund"
+          },
+          "variant": "refund",
+          "sequence_id": "ch03-refund"
+        }
+      },
+      "ch04": {
+        "ch04-naive": {
+          "id": "ch04-naive",
+          "inputs": {
+            "catalog": {
+              "image": "f1a7e2ac0649d119c72320bad4e88c118f12d526bc13a4b3de24e980b8794e3d",
+              "policy": "R1",
+              "prompt": "fc9eb607c91880dc0f55b213fda2a4ce801e8fda2c2239bc2d4020d6e697a87c",
+              "revision": "M2",
+              "settings": "max_seq=8",
+              "tokenizer": "T1"
+            },
+            "data": "abd",
+            "label": "naive",
+            "overrides": {}
+          },
+          "variant": "naive",
+          "sequence_id": "ch04-naive"
+        },
+        "ch04-sealed": {
+          "id": "ch04-sealed",
+          "inputs": {
+            "catalog": {
+              "image": "f1a7e2ac0649d119c72320bad4e88c118f12d526bc13a4b3de24e980b8794e3d",
+              "policy": "R1",
+              "prompt": "fc9eb607c91880dc0f55b213fda2a4ce801e8fda2c2239bc2d4020d6e697a87c",
+              "revision": "M1",
+              "settings": "max_seq=8",
+              "tokenizer": "T1"
+            },
+            "data": "abc",
+            "label": "sealed",
+            "overrides": {}
+          },
+          "variant": "sealed",
+          "sequence_id": "ch04-sealed"
+        },
+        "ch04-same-tag": {
+          "id": "ch04-same-tag",
+          "inputs": {
+            "catalog": {
+              "image": "f1a7e2ac0649d119c72320bad4e88c118f12d526bc13a4b3de24e980b8794e3d",
+              "policy": "R1",
+              "prompt": "fc9eb607c91880dc0f55b213fda2a4ce801e8fda2c2239bc2d4020d6e697a87c",
+              "revision": "M2",
+              "settings": "max_seq=8",
+              "tokenizer": "T1"
+            },
+            "data": "abd",
+            "label": "same-tag",
+            "overrides": {}
+          },
+          "variant": "same_tag",
+          "sequence_id": "ch04-same-tag"
+        },
+        "ch04-bytes": {
+          "id": "ch04-bytes",
+          "inputs": {
+            "catalog": {
+              "image": "f1a7e2ac0649d119c72320bad4e88c118f12d526bc13a4b3de24e980b8794e3d",
+              "policy": "R1",
+              "prompt": "fc9eb607c91880dc0f55b213fda2a4ce801e8fda2c2239bc2d4020d6e697a87c",
+              "revision": "M1",
+              "settings": "max_seq=8",
+              "tokenizer": "T1"
+            },
+            "data": "abd",
+            "label": "bytes",
+            "overrides": {}
+          },
+          "variant": "bytes",
+          "sequence_id": "ch04-bytes"
+        },
+        "ch04-tokenizer": {
+          "id": "ch04-tokenizer",
+          "inputs": {
+            "catalog": {
+              "image": "f1a7e2ac0649d119c72320bad4e88c118f12d526bc13a4b3de24e980b8794e3d",
+              "policy": "R1",
+              "prompt": "fc9eb607c91880dc0f55b213fda2a4ce801e8fda2c2239bc2d4020d6e697a87c",
+              "revision": "M1",
+              "settings": "max_seq=8",
+              "tokenizer": "T2"
+            },
+            "data": "abc",
+            "label": "tokenizer",
+            "overrides": {}
+          },
+          "variant": "tokenizer",
+          "sequence_id": "ch04-tokenizer"
+        },
+        "ch04-settings": {
+          "id": "ch04-settings",
+          "inputs": {
+            "catalog": {
+              "image": "f1a7e2ac0649d119c72320bad4e88c118f12d526bc13a4b3de24e980b8794e3d",
+              "policy": "R1",
+              "prompt": "fc9eb607c91880dc0f55b213fda2a4ce801e8fda2c2239bc2d4020d6e697a87c",
+              "revision": "M1",
+              "settings": "max_seq=16",
+              "tokenizer": "T1"
+            },
+            "data": "abc",
+            "label": "settings",
+            "overrides": {}
+          },
+          "variant": "settings",
+          "sequence_id": "ch04-settings"
+        },
+        "ch04-addressable": {
+          "id": "ch04-addressable",
+          "inputs": {
+            "catalog": {
+              "image": "f1a7e2ac0649d119c72320bad4e88c118f12d526bc13a4b3de24e980b8794e3d",
+              "policy": "R1",
+              "prompt": "fc9eb607c91880dc0f55b213fda2a4ce801e8fda2c2239bc2d4020d6e697a87c",
+              "revision": "M1",
+              "settings": "max_seq=8",
+              "tokenizer": "T1"
+            },
+            "data": "abc",
+            "label": "addressable",
+            "overrides": {}
+          },
+          "variant": "addressable",
+          "sequence_id": "ch04-addressable"
+        }
+      },
+      "ch05": {
+        "ch05-paper": {
+          "id": "ch05-paper",
+          "inputs": {
+            "events": [
+              [
+                0,
+                "port",
+                1
+              ],
+              [
+                1,
+                "bundle",
+                1
+              ],
+              [
+                2,
+                "loaded",
+                1
+              ],
+              [
+                3,
+                "probes",
+                1
+              ],
+              [
+                4,
+                "restart",
+                2
+              ],
+              [
+                5,
+                "probes",
+                1
+              ]
+            ],
+            "probe": {
+              "attempted": "B9",
+              "bundle": "S",
+              "days": 14,
+              "denial": "BLOCK",
+              "effects": 0,
+              "gen": 1,
+              "negative": "Q2",
+              "negative_scope": "A/O17",
+              "positive": "Q1",
+              "scope": "A/O17",
+              "source": "A7"
+            },
+            "response": {
+              "attempt": "D1-a1",
+              "bundle": "S",
+              "checked": true,
+              "final": true,
+              "gen": 1,
+              "request": "D1",
+              "scope": "A/O17"
+            },
+            "trusted": {
+              "attempt": "D1-a1",
+              "bundle": "S",
+              "gen": 1,
+              "request": "D1",
+              "scope": "A/O17"
+            }
+          },
+          "variant": "startup_restart",
+          "sequence_id": "ch05-paper"
+        }
+      },
+      "ch06": {
+        "ch06-fixed": {
+          "id": "ch06-fixed",
+          "inputs": {
+            "cancels": [],
+            "jobs": [
+              [
+                "A",
+                4,
+                4
+              ],
+              [
+                "B",
+                4,
+                1
+              ],
+              [
+                "C",
+                4,
+                1
+              ]
+            ],
+            "label": "fixed",
+            "mode": "fixed"
+          },
+          "variant": "fixed",
+          "sequence_id": "ch06-fixed"
+        },
+        "ch06-continuous": {
+          "id": "ch06-continuous",
+          "inputs": {
+            "cancels": [],
+            "jobs": [
+              [
+                "A",
+                4,
+                4
+              ],
+              [
+                "B",
+                4,
+                1
+              ],
+              [
+                "C",
+                4,
+                1
+              ]
+            ],
+            "label": "continuous",
+            "mode": "continuous"
+          },
+          "variant": "continuous",
+          "sequence_id": "ch06-continuous"
+        },
+        "ch06-cancel": {
+          "id": "ch06-cancel",
+          "inputs": {
+            "cancels": [
+              [
+                1,
+                "A"
+              ],
+              [
+                1,
+                "A"
+              ]
+            ],
+            "jobs": [
+              [
+                "A",
+                4,
+                4
+              ],
+              [
+                "B",
+                4,
+                1
+              ],
+              [
+                "C",
+                4,
+                1
+              ]
+            ],
+            "label": "cancel",
+            "mode": "continuous"
+          },
+          "variant": "cancel",
+          "sequence_id": "ch06-cancel"
+        },
+        "ch06-oversize": {
+          "id": "ch06-oversize",
+          "inputs": {
+            "cancels": [],
+            "jobs": [
+              [
+                "X",
+                16,
+                1
+              ]
+            ],
+            "label": "oversize",
+            "mode": "continuous"
+          },
+          "variant": "oversize",
+          "sequence_id": "ch06-oversize"
+        }
+      },
+      "ch07": {
+        "ch07-two": {
+          "id": "ch07-two",
+          "inputs": {
+            "label": "two slots",
+            "rows": [
+              [
+                "A",
+                0,
+                1,
+                3,
+                "reply"
+              ],
+              [
+                "B",
+                0,
+                1,
+                4,
+                "reply"
+              ],
+              [
+                "C",
+                3,
+                4,
+                6,
+                "reply"
+              ],
+              [
+                "D",
+                4,
+                5,
+                7,
+                "reply"
+              ]
+            ]
+          },
+          "variant": "two_slots",
+          "sequence_id": "ch07-two"
+        },
+        "ch07-four": {
+          "id": "ch07-four",
+          "inputs": {
+            "label": "four slots",
+            "rows": [
+              [
+                "A",
+                0,
+                1,
+                2,
+                "reply"
+              ],
+              [
+                "B",
+                0,
+                1,
+                2,
+                "reply"
+              ],
+              [
+                "C",
+                1,
+                2,
+                9,
+                "timeout"
+              ],
+              [
+                "D",
+                1,
+                2,
+                9,
+                "timeout"
+              ]
+            ]
+          },
+          "variant": "four_slots",
+          "sequence_id": "ch07-four"
+        },
+        "ch07-empty": {
+          "id": "ch07-empty",
+          "inputs": {
+            "label": "empty",
+            "rows": []
+          },
+          "variant": "empty",
+          "sequence_id": "ch07-empty"
+        },
+        "ch07-boundary": {
+          "id": "ch07-boundary",
+          "inputs": {
+            "label": "boundary",
+            "rows": [
+              [
+                "A",
+                0,
+                1,
+                3,
+                "reply"
+              ],
+              [
+                "B",
+                0,
+                1,
+                4,
+                "reply"
+              ],
+              [
+                "C",
+                3,
+                4,
+                6,
+                "reply"
+              ],
+              [
+                "D",
+                4,
+                5,
+                10,
+                "reply"
+              ]
+            ]
+          },
+          "variant": "boundary",
+          "sequence_id": "ch07-boundary"
+        }
+      },
+      "ch08": {
+        "ch08-floor0": {
+          "id": "ch08-floor0",
+          "inputs": {
+            "arrivals": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "floor": 0,
+            "kind": "burst",
+            "label": "floor 0",
+            "terminals": [
+              3,
+              4,
+              6,
+              7
+            ]
+          },
+          "variant": "cold_floor",
+          "sequence_id": "ch08-floor0"
+        },
+        "ch08-floor1": {
+          "id": "ch08-floor1",
+          "inputs": {
+            "arrivals": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "floor": 1,
+            "kind": "burst",
+            "label": "floor 1",
+            "terminals": [
+              3,
+              4,
+              6,
+              7
+            ]
+          },
+          "variant": "warm_floor",
+          "sequence_id": "ch08-floor1"
+        },
+        "ch08-allowance": {
+          "id": "ch08-allowance",
+          "inputs": {
+            "calls": [
+              {
+                "attempt": 1,
+                "payload": "p",
+                "tenant": "A",
+                "units": 2,
+                "worker": 1
+              },
+              {
+                "attempt": 1,
+                "payload": "p",
+                "tenant": "A",
+                "units": 2,
+                "worker": 2
+              },
+              {
+                "attempt": 1,
+                "payload": "q",
+                "tenant": "A",
+                "units": 2,
+                "worker": 2
+              },
+              {
+                "attempt": 2,
+                "payload": "p",
+                "tenant": "A",
+                "units": 2,
+                "worker": 2
+              },
+              {
+                "attempt": 3,
+                "payload": "p",
+                "tenant": "A",
+                "units": 2,
+                "worker": 2
+              }
+            ],
+            "kind": "allowance",
+            "remaining": {
+              "A": 5,
+              "B": 5
+            }
+          },
+          "variant": "allowance",
+          "sequence_id": "ch08-allowance"
+        }
+      },
+      "ch09": {
+        "ch09-paper": {
+          "id": "ch09-paper",
+          "inputs": {
+            "fees": [
+              [
+                "C",
+                1,
+                4
+              ]
+            ],
+            "label": "paper S W",
+            "meter": [
+              [
+                "R0",
+                0,
+                "busy"
+              ],
+              [
+                "R0",
+                1,
+                "busy"
+              ],
+              [
+                "R0",
+                2,
+                "busy"
+              ],
+              [
+                "R0",
+                3,
+                "busy"
+              ],
+              [
+                "R0",
+                4,
+                "idle"
+              ],
+              [
+                "R0",
+                5,
+                "idle"
+              ],
+              [
+                "R1",
+                0,
+                "busy"
+              ],
+              [
+                "R1",
+                1,
+                "busy"
+              ],
+              [
+                "R1",
+                2,
+                "busy"
+              ],
+              [
+                "R1",
+                3,
+                "busy"
+              ],
+              [
+                "R1",
+                4,
+                "idle"
+              ],
+              [
+                "R1",
+                5,
+                "idle"
+              ]
+            ],
+            "terminals": [
+              [
+                "A",
+                2,
+                "reply"
+              ],
+              [
+                "B",
+                4,
+                "reply"
+              ],
+              [
+                "C",
+                3,
+                "reply"
+              ],
+              [
+                "D",
+                4,
+                "reject"
+              ]
+            ]
+          },
+          "variant": "paper",
+          "sequence_id": "ch09-paper"
+        },
+        "ch09-zero": {
+          "id": "ch09-zero",
+          "inputs": {
+            "fees": [
+              [
+                "C",
+                1,
+                4
+              ]
+            ],
+            "label": "zero deliveries",
+            "meter": [
+              [
+                "R0",
+                0,
+                "busy"
+              ],
+              [
+                "R0",
+                1,
+                "busy"
+              ],
+              [
+                "R0",
+                2,
+                "busy"
+              ],
+              [
+                "R0",
+                3,
+                "busy"
+              ],
+              [
+                "R0",
+                4,
+                "idle"
+              ],
+              [
+                "R0",
+                5,
+                "idle"
+              ],
+              [
+                "R1",
+                0,
+                "busy"
+              ],
+              [
+                "R1",
+                1,
+                "busy"
+              ],
+              [
+                "R1",
+                2,
+                "busy"
+              ],
+              [
+                "R1",
+                3,
+                "busy"
+              ],
+              [
+                "R1",
+                4,
+                "idle"
+              ],
+              [
+                "R1",
+                5,
+                "idle"
+              ]
+            ],
+            "terminals": [
+              [
+                "A",
+                2,
+                "reject"
+              ],
+              [
+                "B",
+                4,
+                "reject"
+              ],
+              [
+                "C",
+                3,
+                "reject"
+              ],
+              [
+                "D",
+                4,
+                "reject"
+              ]
+            ]
+          },
+          "variant": "zero",
+          "sequence_id": "ch09-zero"
+        },
+        "ch09-missing": {
+          "id": "ch09-missing",
+          "inputs": {
+            "fees": [
+              [
+                "C",
+                1,
+                4
+              ]
+            ],
+            "label": "missing idle tick",
+            "meter": [
+              [
+                "R0",
+                0,
+                "busy"
+              ],
+              [
+                "R0",
+                1,
+                "busy"
+              ],
+              [
+                "R0",
+                2,
+                "busy"
+              ],
+              [
+                "R0",
+                3,
+                "busy"
+              ],
+              [
+                "R0",
+                4,
+                "idle"
+              ],
+              [
+                "R0",
+                5,
+                "idle"
+              ],
+              [
+                "R1",
+                0,
+                "busy"
+              ],
+              [
+                "R1",
+                1,
+                "busy"
+              ],
+              [
+                "R1",
+                2,
+                "busy"
+              ],
+              [
+                "R1",
+                3,
+                "busy"
+              ],
+              [
+                "R1",
+                4,
+                "idle"
+              ]
+            ],
+            "terminals": [
+              [
+                "A",
+                2,
+                "reply"
+              ],
+              [
+                "B",
+                4,
+                "reply"
+              ],
+              [
+                "C",
+                3,
+                "reply"
+              ],
+              [
+                "D",
+                4,
+                "reject"
+              ]
+            ]
+          },
+          "variant": "missing_meter",
+          "sequence_id": "ch09-missing"
+        },
+        "ch09-duplicate": {
+          "id": "ch09-duplicate",
+          "inputs": {
+            "fees": [
+              [
+                "C",
+                1,
+                4
+              ]
+            ],
+            "label": "duplicate terminal",
+            "meter": [
+              [
+                "R0",
+                0,
+                "busy"
+              ],
+              [
+                "R0",
+                1,
+                "busy"
+              ],
+              [
+                "R0",
+                2,
+                "busy"
+              ],
+              [
+                "R0",
+                3,
+                "busy"
+              ],
+              [
+                "R0",
+                4,
+                "idle"
+              ],
+              [
+                "R0",
+                5,
+                "idle"
+              ],
+              [
+                "R1",
+                0,
+                "busy"
+              ],
+              [
+                "R1",
+                1,
+                "busy"
+              ],
+              [
+                "R1",
+                2,
+                "busy"
+              ],
+              [
+                "R1",
+                3,
+                "busy"
+              ],
+              [
+                "R1",
+                4,
+                "idle"
+              ],
+              [
+                "R1",
+                5,
+                "idle"
+              ]
+            ],
+            "terminals": [
+              [
+                "A",
+                2,
+                "reply"
+              ],
+              [
+                "B",
+                4,
+                "reply"
+              ],
+              [
+                "C",
+                3,
+                "reply"
+              ],
+              [
+                "D",
+                4,
+                "reject"
+              ],
+              [
+                "A",
+                2,
+                "reply"
+              ]
+            ]
+          },
+          "variant": "duplicate_terminal",
+          "sequence_id": "ch09-duplicate"
+        }
+      },
+      "ch10": {
+        "ch10-short": {
+          "id": "ch10-short",
+          "inputs": {
+            "checks": [],
+            "complete": true,
+            "days": 28,
+            "delays": [
+              3,
+              4
+            ],
+            "gateway": [
+              "internal",
+              "R1",
+              2,
+              5
+            ],
+            "name": "short",
+            "prompt": "Draft for {tenant}. Context: {evidence}.",
+            "ticks": 3
+          },
+          "variant": "regression",
+          "sequence_id": "ch10-short"
+        },
+        "ch10-repair": {
+          "id": "ch10-repair",
+          "inputs": {
+            "checks": [
+              {
+                "label": "exact bundle",
+                "policy": "R1",
+                "prompt": "Draft for {tenant}. Use {evidence} as the sole policy."
+              },
+              {
+                "label": "changed byte",
+                "policy": "R1",
+                "prompt": "Draft for {tenant}. Use {evidence} as the sole policy. "
+              },
+              {
+                "label": "changed policy",
+                "policy": "R2",
+                "prompt": "Draft for {tenant}. Use {evidence} as the sole policy."
+              }
+            ],
+            "complete": true,
+            "days": 14,
+            "delays": [
+              3,
+              4
+            ],
+            "gateway": [
+              "internal",
+              "R1",
+              2,
+              5
+            ],
+            "name": "repair",
+            "prompt": "Draft for {tenant}. Use {evidence} as the sole policy.",
+            "ticks": 4
+          },
+          "variant": "repaired",
+          "sequence_id": "ch10-repair"
+        }
+      },
+      "ch11": {
+        "ch11-paper": {
+          "id": "ch11-paper",
+          "inputs": {
+            "bad_policy": "R2",
+            "delays": [
+              3,
+              4
+            ],
+            "good_policy": "R1",
+            "kind": "paper_drill",
+            "stable_slices": {
+              "A": [
+                12,
+                1
+              ],
+              "B": [
+                12,
+                1
+              ]
+            },
+            "trial_ticks": 3
+          },
+          "variant": "paper_drill",
+          "sequence_id": "ch11-paper"
+        }
+      }
+    },
+    "campaign": {
+      "ch01": {
+        "ch01-restricted": {
+          "id": "ch01-restricted",
+          "inputs": {
+            "label": "restricted",
+            "restricted": true,
+            "routes": [
+              {
+                "bound": false,
+                "cents": 2,
+                "evidence": false,
+                "external": true,
+                "id": "api",
+                "ready": true
+              },
+              {
+                "bound": true,
+                "cents": 5,
+                "evidence": true,
+                "external": false,
+                "id": "internal",
+                "ready": true
+              }
+            ]
+          },
+          "variant": "restricted",
+          "sequence_id": "ch01-restricted"
+        },
+        "ch01-cleared": {
+          "id": "ch01-cleared",
+          "inputs": {
+            "label": "cleared",
+            "restricted": false,
+            "routes": [
+              {
+                "bound": true,
+                "cents": 2,
+                "evidence": true,
+                "external": true,
+                "id": "api",
+                "ready": true
+              },
+              {
+                "bound": true,
+                "cents": 5,
+                "evidence": true,
+                "external": false,
+                "id": "internal",
+                "ready": true
+              }
+            ]
+          },
+          "variant": "cleared",
+          "sequence_id": "ch01-cleared"
+        },
+        "ch01-unavailable": {
+          "id": "ch01-unavailable",
+          "inputs": {
+            "label": "unavailable",
+            "restricted": true,
+            "routes": [
+              {
+                "bound": false,
+                "cents": 2,
+                "evidence": false,
+                "external": true,
+                "id": "api",
+                "ready": true
+              }
+            ]
+          },
+          "variant": "unavailable",
+          "sequence_id": "ch01-unavailable"
+        },
+        "ch01-tie": {
+          "id": "ch01-tie",
+          "inputs": {
+            "label": "tie",
+            "restricted": true,
+            "routes": [
+              {
+                "bound": true,
+                "cents": 5,
+                "evidence": true,
+                "external": false,
+                "id": "internal-b",
+                "ready": true
+              },
+              {
+                "bound": true,
+                "cents": 5,
+                "evidence": true,
+                "external": false,
+                "id": "internal-a",
+                "ready": true
+              }
+            ]
+          },
+          "variant": "tie_break",
+          "sequence_id": "ch01-tie"
+        }
+      },
+      "ch02": {
+        "ch02-8192": {
+          "id": "ch02-8192",
+          "inputs": {
+            "available": 8192,
+            "detail": true,
+            "other": [
+              256,
+              1024,
+              2048,
+              768
+            ],
+            "parameters": 4294967296,
+            "proposals": {
+              "16": 14,
+              "4": 28,
+              "8": 14
+            }
+          },
+          "variant": "exact_fit",
+          "sequence_id": "ch02-8192"
+        },
+        "ch02-8191": {
+          "id": "ch02-8191",
+          "inputs": {
+            "available": 8191,
+            "detail": false,
+            "other": [
+              256,
+              1024,
+              2048,
+              768
+            ],
+            "parameters": 4294967296,
+            "proposals": {
+              "16": 14,
+              "4": 28,
+              "8": 14
+            }
+          },
+          "variant": "one_mib_short",
+          "sequence_id": "ch02-8191"
+        },
+        "ch02-12288": {
+          "id": "ch02-12288",
+          "inputs": {
+            "available": 12288,
+            "detail": false,
+            "other": [
+              256,
+              1024,
+              2048,
+              768
+            ],
+            "parameters": 4294967296,
+            "proposals": {
+              "16": 14,
+              "4": 28,
+              "8": 14
+            }
+          },
+          "variant": "roomy_prefers_smallest_valid",
+          "sequence_id": "ch02-12288"
+        },
+        "ch02-odd": {
+          "id": "ch02-odd",
+          "inputs": {
+            "available": 4097,
+            "detail": false,
+            "other": [
+              256,
+              1024,
+              2048,
+              768
+            ],
+            "parameters": 1001,
+            "proposals": {
+              "16": 14,
+              "4": 14,
+              "8": 14
+            }
+          },
+          "variant": "odd_param_rounding",
+          "sequence_id": "ch02-odd"
+        }
+      },
+      "ch03": {
+        "ch03-service": {
+          "id": "ch03-service",
+          "inputs": {
+            "action": "draft",
+            "device": {
+              "age": 1,
+              "battery": 20,
+              "embedded_local": true,
+              "embedded_pin": "E1",
+              "embedded_quality": "E1/R1",
+              "free_mib": 3072,
+              "local_only": true,
+              "ollama_pin": "O1",
+              "ollama_quality": "O1/R1",
+              "revision": "R1",
+              "service_ready": true
+            },
+            "label": "service"
+          },
+          "variant": "service_primary",
+          "sequence_id": "ch03-service"
+        },
+        "ch03-boundary": {
+          "id": "ch03-boundary",
+          "inputs": {
+            "action": "draft",
+            "device": {
+              "age": 1,
+              "battery": 20,
+              "embedded_local": true,
+              "embedded_pin": "E1",
+              "embedded_quality": "E1/R1",
+              "free_mib": 3072,
+              "local_only": true,
+              "ollama_pin": "O1",
+              "ollama_quality": "O1/R1",
+              "revision": "R1",
+              "service_ready": false
+            },
+            "label": "boundary"
+          },
+          "variant": "embedded_boundary",
+          "sequence_id": "ch03-boundary"
+        },
+        "ch03-low-ram": {
+          "id": "ch03-low-ram",
+          "inputs": {
+            "action": "draft",
+            "device": {
+              "age": 1,
+              "battery": 20,
+              "embedded_local": true,
+              "embedded_pin": "E1",
+              "embedded_quality": "E1/R1",
+              "free_mib": 3071,
+              "local_only": true,
+              "ollama_pin": "O1",
+              "ollama_quality": "O1/R1",
+              "revision": "R1",
+              "service_ready": false
+            },
+            "label": "low-ram"
+          },
+          "variant": "low_ram",
+          "sequence_id": "ch03-low-ram"
+        },
+        "ch03-low-power": {
+          "id": "ch03-low-power",
+          "inputs": {
+            "action": "draft",
+            "device": {
+              "age": 1,
+              "battery": 19,
+              "embedded_local": true,
+              "embedded_pin": "E1",
+              "embedded_quality": "E1/R1",
+              "free_mib": 3072,
+              "local_only": true,
+              "ollama_pin": "O1",
+              "ollama_quality": "O1/R1",
+              "revision": "R1",
+              "service_ready": false
+            },
+            "label": "low-power"
+          },
+          "variant": "low_battery",
+          "sequence_id": "ch03-low-power"
+        },
+        "ch03-stale-age": {
+          "id": "ch03-stale-age",
+          "inputs": {
+            "action": "draft",
+            "device": {
+              "age": 3,
+              "battery": 20,
+              "embedded_local": true,
+              "embedded_pin": "E1",
+              "embedded_quality": "E1/R1",
+              "free_mib": 3072,
+              "local_only": true,
+              "ollama_pin": "O1",
+              "ollama_quality": "O1/R1",
+              "revision": "R1",
+              "service_ready": true
+            },
+            "label": "stale-age"
+          },
+          "variant": "stale_age",
+          "sequence_id": "ch03-stale-age"
+        },
+        "ch03-refund": {
+          "id": "ch03-refund",
+          "inputs": {
+            "action": "refund",
+            "device": {
+              "age": 1,
+              "battery": 20,
+              "embedded_local": true,
+              "embedded_pin": "E1",
+              "embedded_quality": "E1/R1",
+              "free_mib": 3072,
+              "local_only": true,
+              "ollama_pin": "O1",
+              "ollama_quality": "O1/R1",
+              "revision": "R1",
+              "service_ready": true
+            },
+            "label": "refund"
+          },
+          "variant": "refund_hold",
+          "sequence_id": "ch03-refund"
+        }
+      },
+      "ch04": {
+        "ch04-sealed": {
+          "id": "ch04-sealed",
+          "inputs": {
+            "catalog": {
+              "image": "f1a7e2ac0649d119c72320bad4e88c118f12d526bc13a4b3de24e980b8794e3d",
+              "policy": "R1",
+              "prompt": "fc9eb607c91880dc0f55b213fda2a4ce801e8fda2c2239bc2d4020d6e697a87c",
+              "revision": "M1",
+              "settings": "max_seq=8",
+              "tokenizer": "T1"
+            },
+            "data": "abc",
+            "label": "sealed",
+            "overrides": {}
+          },
+          "variant": "sealed",
+          "sequence_id": "ch04-sealed"
+        },
+        "ch04-image": {
+          "id": "ch04-image",
+          "inputs": {
+            "catalog": {
+              "image": "0000000000000000000000000000000000000000000000000000000000000000",
+              "policy": "R1",
+              "prompt": "fc9eb607c91880dc0f55b213fda2a4ce801e8fda2c2239bc2d4020d6e697a87c",
+              "revision": "M1",
+              "settings": "max_seq=8",
+              "tokenizer": "T1"
+            },
+            "data": "abc",
+            "label": "image",
+            "overrides": {}
+          },
+          "variant": "image_drift",
+          "sequence_id": "ch04-image"
+        },
+        "ch04-prompt": {
+          "id": "ch04-prompt",
+          "inputs": {
+            "catalog": {
+              "image": "f1a7e2ac0649d119c72320bad4e88c118f12d526bc13a4b3de24e980b8794e3d",
+              "policy": "R1",
+              "prompt": "1111111111111111111111111111111111111111111111111111111111111111",
+              "revision": "M1",
+              "settings": "max_seq=8",
+              "tokenizer": "T1"
+            },
+            "data": "abc",
+            "label": "prompt",
+            "overrides": {}
+          },
+          "variant": "prompt_drift",
+          "sequence_id": "ch04-prompt"
+        },
+        "ch04-policy": {
+          "id": "ch04-policy",
+          "inputs": {
+            "catalog": {
+              "image": "f1a7e2ac0649d119c72320bad4e88c118f12d526bc13a4b3de24e980b8794e3d",
+              "policy": "R2",
+              "prompt": "fc9eb607c91880dc0f55b213fda2a4ce801e8fda2c2239bc2d4020d6e697a87c",
+              "revision": "M1",
+              "settings": "max_seq=8",
+              "tokenizer": "T1"
+            },
+            "data": "abc",
+            "label": "policy",
+            "overrides": {}
+          },
+          "variant": "policy_drift",
+          "sequence_id": "ch04-policy"
+        },
+        "ch04-addressable": {
+          "id": "ch04-addressable",
+          "inputs": {
+            "catalog": {
+              "image": "f1a7e2ac0649d119c72320bad4e88c118f12d526bc13a4b3de24e980b8794e3d",
+              "policy": "R1",
+              "prompt": "fc9eb607c91880dc0f55b213fda2a4ce801e8fda2c2239bc2d4020d6e697a87c",
+              "revision": "M1",
+              "settings": "max_seq=8",
+              "tokenizer": "T1"
+            },
+            "data": "abc",
+            "label": "addressable",
+            "overrides": {}
+          },
+          "variant": "addressable",
+          "sequence_id": "ch04-addressable"
+        }
+      },
+      "ch05": {
+        "ch05-ready": {
+          "id": "ch05-ready",
+          "inputs": {
+            "events": [
+              [
+                0,
+                "port",
+                1
+              ],
+              [
+                1,
+                "bundle",
+                1
+              ],
+              [
+                2,
+                "loaded",
+                1
+              ],
+              [
+                3,
+                "probes",
+                1
+              ]
+            ],
+            "probe": {
+              "attempted": "B9",
+              "bundle": "S",
+              "days": 14,
+              "denial": "BLOCK",
+              "effects": 0,
+              "gen": 1,
+              "negative": "Q2",
+              "negative_scope": "A/O17",
+              "positive": "Q1",
+              "scope": "A/O17",
+              "source": "A7"
+            },
+            "response": {
+              "attempt": "D1-a1",
+              "bundle": "S",
+              "checked": true,
+              "final": true,
+              "gen": 1,
+              "request": "D1",
+              "scope": "A/O17"
+            },
+            "trusted": {
+              "attempt": "D1-a1",
+              "bundle": "S",
+              "gen": 1,
+              "request": "D1",
+              "scope": "A/O17"
+            }
+          },
+          "variant": "ready_gen1",
+          "sequence_id": "ch05-ready"
+        },
+        "ch05-restart": {
+          "id": "ch05-restart",
+          "inputs": {
+            "events": [
+              [
+                0,
+                "port",
+                1
+              ],
+              [
+                1,
+                "bundle",
+                1
+              ],
+              [
+                2,
+                "loaded",
+                1
+              ],
+              [
+                3,
+                "probes",
+                1
+              ],
+              [
+                4,
+                "restart",
+                2
+              ],
+              [
+                5,
+                "probes",
+                1
+              ]
+            ],
+            "probe": {
+              "attempted": "B9",
+              "bundle": "S",
+              "days": 14,
+              "denial": "BLOCK",
+              "effects": 0,
+              "gen": 1,
+              "negative": "Q2",
+              "negative_scope": "A/O17",
+              "positive": "Q1",
+              "scope": "A/O17",
+              "source": "A7"
+            },
+            "response": {
+              "attempt": "D1-a1",
+              "bundle": "S",
+              "checked": true,
+              "final": true,
+              "gen": 1,
+              "request": "D1",
+              "scope": "A/O17"
+            },
+            "trusted": {
+              "attempt": "D1-a1",
+              "bundle": "S",
+              "gen": 1,
+              "request": "D1",
+              "scope": "A/O17"
+            }
+          },
+          "variant": "restart_stale_probe",
+          "sequence_id": "ch05-restart"
+        }
+      },
+      "ch06": {
+        "ch06-fixed": {
+          "id": "ch06-fixed",
+          "inputs": {
+            "cancels": [],
+            "jobs": [
+              [
+                "A",
+                4,
+                4
+              ],
+              [
+                "B",
+                4,
+                1
+              ],
+              [
+                "C",
+                4,
+                1
+              ]
+            ],
+            "label": "fixed",
+            "mode": "fixed"
+          },
+          "variant": "fixed_batch",
+          "sequence_id": "ch06-fixed"
+        },
+        "ch06-continuous": {
+          "id": "ch06-continuous",
+          "inputs": {
+            "cancels": [],
+            "jobs": [
+              [
+                "A",
+                4,
+                4
+              ],
+              [
+                "B",
+                4,
+                1
+              ],
+              [
+                "C",
+                4,
+                1
+              ]
+            ],
+            "label": "continuous",
+            "mode": "continuous"
+          },
+          "variant": "continuous_batch",
+          "sequence_id": "ch06-continuous"
+        },
+        "ch06-cancel": {
+          "id": "ch06-cancel",
+          "inputs": {
+            "cancels": [
+              [
+                1,
+                "A"
+              ],
+              [
+                1,
+                "A"
+              ]
+            ],
+            "jobs": [
+              [
+                "A",
+                4,
+                4
+              ],
+              [
+                "B",
+                4,
+                1
+              ],
+              [
+                "C",
+                4,
+                1
+              ]
+            ],
+            "label": "cancel",
+            "mode": "continuous"
+          },
+          "variant": "double_cancel",
+          "sequence_id": "ch06-cancel"
+        },
+        "ch06-oversize": {
+          "id": "ch06-oversize",
+          "inputs": {
+            "cancels": [],
+            "jobs": [
+              [
+                "X",
+                16,
+                1
+              ]
+            ],
+            "label": "oversize",
+            "mode": "continuous"
+          },
+          "variant": "oversize_block",
+          "sequence_id": "ch06-oversize"
+        }
+      },
+      "ch07": {
+        "ch07-two": {
+          "id": "ch07-two",
+          "inputs": {
+            "label": "two slots",
+            "rows": [
+              [
+                "A",
+                0,
+                1,
+                3,
+                "reply"
+              ],
+              [
+                "B",
+                0,
+                1,
+                4,
+                "reply"
+              ],
+              [
+                "C",
+                3,
+                4,
+                6,
+                "reply"
+              ],
+              [
+                "D",
+                4,
+                5,
+                7,
+                "reply"
+              ]
+            ]
+          },
+          "variant": "two_slots_pass",
+          "sequence_id": "ch07-two"
+        },
+        "ch07-four": {
+          "id": "ch07-four",
+          "inputs": {
+            "label": "four slots",
+            "rows": [
+              [
+                "A",
+                0,
+                1,
+                2,
+                "reply"
+              ],
+              [
+                "B",
+                0,
+                1,
+                2,
+                "reply"
+              ],
+              [
+                "C",
+                1,
+                2,
+                9,
+                "timeout"
+              ],
+              [
+                "D",
+                1,
+                2,
+                9,
+                "timeout"
+              ]
+            ]
+          },
+          "variant": "four_slots_timeout",
+          "sequence_id": "ch07-four"
+        },
+        "ch07-empty": {
+          "id": "ch07-empty",
+          "inputs": {
+            "label": "empty",
+            "rows": []
+          },
+          "variant": "zero_completions",
+          "sequence_id": "ch07-empty"
+        },
+        "ch07-boundary": {
+          "id": "ch07-boundary",
+          "inputs": {
+            "label": "boundary",
+            "rows": [
+              [
+                "A",
+                0,
+                1,
+                3,
+                "reply"
+              ],
+              [
+                "B",
+                0,
+                1,
+                4,
+                "reply"
+              ],
+              [
+                "C",
+                3,
+                4,
+                6,
+                "reply"
+              ],
+              [
+                "D",
+                4,
+                5,
+                10,
+                "reply"
+              ]
+            ]
+          },
+          "variant": "end_boundary_excluded",
+          "sequence_id": "ch07-boundary"
+        }
+      },
+      "ch08": {
+        "ch08-floor0": {
+          "id": "ch08-floor0",
+          "inputs": {
+            "arrivals": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "floor": 0,
+            "kind": "burst",
+            "label": "floor 0",
+            "terminals": [
+              3,
+              4,
+              6,
+              7
+            ]
+          },
+          "variant": "cold_start_hold",
+          "sequence_id": "ch08-floor0"
+        },
+        "ch08-floor1": {
+          "id": "ch08-floor1",
+          "inputs": {
+            "arrivals": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "floor": 1,
+            "kind": "burst",
+            "label": "floor 1",
+            "terminals": [
+              3,
+              4,
+              6,
+              7
+            ]
+          },
+          "variant": "warm_floor_pass",
+          "sequence_id": "ch08-floor1"
+        },
+        "ch08-allowance": {
+          "id": "ch08-allowance",
+          "inputs": {
+            "calls": [
+              {
+                "attempt": 1,
+                "payload": "p",
+                "tenant": "A",
+                "units": 2,
+                "worker": 1
+              },
+              {
+                "attempt": 1,
+                "payload": "p",
+                "tenant": "A",
+                "units": 2,
+                "worker": 2
+              },
+              {
+                "attempt": 1,
+                "payload": "q",
+                "tenant": "A",
+                "units": 2,
+                "worker": 2
+              },
+              {
+                "attempt": 2,
+                "payload": "p",
+                "tenant": "A",
+                "units": 2,
+                "worker": 2
+              },
+              {
+                "attempt": 3,
+                "payload": "p",
+                "tenant": "A",
+                "units": 2,
+                "worker": 2
+              }
+            ],
+            "kind": "allowance",
+            "remaining": {
+              "A": 5,
+              "B": 5
+            }
+          },
+          "variant": "gateway_allowance",
+          "sequence_id": "ch08-allowance"
+        }
+      },
+      "ch09": {
+        "ch09-clean": {
+          "id": "ch09-clean",
+          "inputs": {
+            "fees": [
+              [
+                "C",
+                1,
+                4
+              ]
+            ],
+            "label": "clean S W",
+            "meter": [
+              [
+                "R0",
+                0,
+                "busy"
+              ],
+              [
+                "R0",
+                1,
+                "busy"
+              ],
+              [
+                "R0",
+                2,
+                "busy"
+              ],
+              [
+                "R0",
+                3,
+                "busy"
+              ],
+              [
+                "R0",
+                4,
+                "idle"
+              ],
+              [
+                "R0",
+                5,
+                "idle"
+              ],
+              [
+                "R1",
+                0,
+                "busy"
+              ],
+              [
+                "R1",
+                1,
+                "busy"
+              ],
+              [
+                "R1",
+                2,
+                "busy"
+              ],
+              [
+                "R1",
+                3,
+                "busy"
+              ],
+              [
+                "R1",
+                4,
+                "idle"
+              ],
+              [
+                "R1",
+                5,
+                "idle"
+              ]
+            ],
+            "terminals": [
+              [
+                "A",
+                2,
+                "reply"
+              ],
+              [
+                "B",
+                4,
+                "reply"
+              ],
+              [
+                "C",
+                3,
+                "reply"
+              ],
+              [
+                "D",
+                4,
+                "reply"
+              ]
+            ]
+          },
+          "variant": "clean_pass",
+          "sequence_id": "ch09-clean"
+        },
+        "ch09-paper": {
+          "id": "ch09-paper",
+          "inputs": {
+            "fees": [
+              [
+                "C",
+                1,
+                4
+              ]
+            ],
+            "label": "paper S W",
+            "meter": [
+              [
+                "R0",
+                0,
+                "busy"
+              ],
+              [
+                "R0",
+                1,
+                "busy"
+              ],
+              [
+                "R0",
+                2,
+                "busy"
+              ],
+              [
+                "R0",
+                3,
+                "busy"
+              ],
+              [
+                "R0",
+                4,
+                "idle"
+              ],
+              [
+                "R0",
+                5,
+                "idle"
+              ],
+              [
+                "R1",
+                0,
+                "busy"
+              ],
+              [
+                "R1",
+                1,
+                "busy"
+              ],
+              [
+                "R1",
+                2,
+                "busy"
+              ],
+              [
+                "R1",
+                3,
+                "busy"
+              ],
+              [
+                "R1",
+                4,
+                "idle"
+              ],
+              [
+                "R1",
+                5,
+                "idle"
+              ]
+            ],
+            "terminals": [
+              [
+                "A",
+                2,
+                "reply"
+              ],
+              [
+                "B",
+                4,
+                "reply"
+              ],
+              [
+                "C",
+                3,
+                "reply"
+              ],
+              [
+                "D",
+                4,
+                "reject"
+              ]
+            ]
+          },
+          "variant": "tenant_ceiling_hold",
+          "sequence_id": "ch09-paper"
+        },
+        "ch09-zero": {
+          "id": "ch09-zero",
+          "inputs": {
+            "fees": [
+              [
+                "C",
+                1,
+                4
+              ]
+            ],
+            "label": "zero deliveries",
+            "meter": [
+              [
+                "R0",
+                0,
+                "busy"
+              ],
+              [
+                "R0",
+                1,
+                "busy"
+              ],
+              [
+                "R0",
+                2,
+                "busy"
+              ],
+              [
+                "R0",
+                3,
+                "busy"
+              ],
+              [
+                "R0",
+                4,
+                "idle"
+              ],
+              [
+                "R0",
+                5,
+                "idle"
+              ],
+              [
+                "R1",
+                0,
+                "busy"
+              ],
+              [
+                "R1",
+                1,
+                "busy"
+              ],
+              [
+                "R1",
+                2,
+                "busy"
+              ],
+              [
+                "R1",
+                3,
+                "busy"
+              ],
+              [
+                "R1",
+                4,
+                "idle"
+              ],
+              [
+                "R1",
+                5,
+                "idle"
+              ]
+            ],
+            "terminals": [
+              [
+                "A",
+                2,
+                "reject"
+              ],
+              [
+                "B",
+                4,
+                "reject"
+              ],
+              [
+                "C",
+                3,
+                "reject"
+              ],
+              [
+                "D",
+                4,
+                "reject"
+              ]
+            ]
+          },
+          "variant": "zero_deliveries",
+          "sequence_id": "ch09-zero"
+        },
+        "ch09-missing": {
+          "id": "ch09-missing",
+          "inputs": {
+            "fees": [
+              [
+                "C",
+                1,
+                4
+              ]
+            ],
+            "label": "missing idle tick",
+            "meter": [
+              [
+                "R0",
+                0,
+                "busy"
+              ],
+              [
+                "R0",
+                1,
+                "busy"
+              ],
+              [
+                "R0",
+                2,
+                "busy"
+              ],
+              [
+                "R0",
+                3,
+                "busy"
+              ],
+              [
+                "R0",
+                4,
+                "idle"
+              ],
+              [
+                "R0",
+                5,
+                "idle"
+              ],
+              [
+                "R1",
+                0,
+                "busy"
+              ],
+              [
+                "R1",
+                1,
+                "busy"
+              ],
+              [
+                "R1",
+                2,
+                "busy"
+              ],
+              [
+                "R1",
+                3,
+                "busy"
+              ],
+              [
+                "R1",
+                4,
+                "idle"
+              ]
+            ],
+            "terminals": [
+              [
+                "A",
+                2,
+                "reply"
+              ],
+              [
+                "B",
+                4,
+                "reply"
+              ],
+              [
+                "C",
+                3,
+                "reply"
+              ],
+              [
+                "D",
+                4,
+                "reject"
+              ]
+            ]
+          },
+          "variant": "missing_meter",
+          "sequence_id": "ch09-missing"
+        },
+        "ch09-duplicate": {
+          "id": "ch09-duplicate",
+          "inputs": {
+            "fees": [
+              [
+                "C",
+                1,
+                4
+              ]
+            ],
+            "label": "duplicate terminal",
+            "meter": [
+              [
+                "R0",
+                0,
+                "busy"
+              ],
+              [
+                "R0",
+                1,
+                "busy"
+              ],
+              [
+                "R0",
+                2,
+                "busy"
+              ],
+              [
+                "R0",
+                3,
+                "busy"
+              ],
+              [
+                "R0",
+                4,
+                "idle"
+              ],
+              [
+                "R0",
+                5,
+                "idle"
+              ],
+              [
+                "R1",
+                0,
+                "busy"
+              ],
+              [
+                "R1",
+                1,
+                "busy"
+              ],
+              [
+                "R1",
+                2,
+                "busy"
+              ],
+              [
+                "R1",
+                3,
+                "busy"
+              ],
+              [
+                "R1",
+                4,
+                "idle"
+              ],
+              [
+                "R1",
+                5,
+                "idle"
+              ]
+            ],
+            "terminals": [
+              [
+                "A",
+                2,
+                "reply"
+              ],
+              [
+                "B",
+                4,
+                "reply"
+              ],
+              [
+                "C",
+                3,
+                "reply"
+              ],
+              [
+                "D",
+                4,
+                "reject"
+              ],
+              [
+                "A",
+                2,
+                "reply"
+              ]
+            ]
+          },
+          "variant": "duplicate_terminal",
+          "sequence_id": "ch09-duplicate"
+        }
+      },
+      "ch10": {
+        "ch10-short": {
+          "id": "ch10-short",
+          "inputs": {
+            "checks": [],
+            "complete": true,
+            "days": 28,
+            "delays": [
+              3,
+              4
+            ],
+            "gateway": [
+              "internal",
+              "R1",
+              2,
+              5
+            ],
+            "name": "short",
+            "prompt": "Draft for {tenant}. Context: {evidence}.",
+            "ticks": 3
+          },
+          "variant": "prompt_regression_hold",
+          "sequence_id": "ch10-short"
+        },
+        "ch10-repair": {
+          "id": "ch10-repair",
+          "inputs": {
+            "checks": [
+              {
+                "label": "exact bundle",
+                "policy": "R1",
+                "prompt": "Draft for {tenant}. Use {evidence} as the sole policy."
+              },
+              {
+                "label": "changed byte",
+                "policy": "R1",
+                "prompt": "Draft for {tenant}. Use {evidence} as the sole policy. "
+              },
+              {
+                "label": "changed policy",
+                "policy": "R2",
+                "prompt": "Draft for {tenant}. Use {evidence} as the sole policy."
+              }
+            ],
+            "complete": true,
+            "days": 14,
+            "delays": [
+              3,
+              4
+            ],
+            "gateway": [
+              "internal",
+              "R1",
+              2,
+              5
+            ],
+            "name": "repair",
+            "prompt": "Draft for {tenant}. Use {evidence} as the sole policy.",
+            "ticks": 4
+          },
+          "variant": "prompt_repaired_allow",
+          "sequence_id": "ch10-repair"
+        },
+        "ch10-over-budget": {
+          "id": "ch10-over-budget",
+          "inputs": {
+            "checks": [],
+            "complete": true,
+            "days": 14,
+            "delays": [
+              3,
+              4
+            ],
+            "gateway": [
+              "internal",
+              "R1",
+              2,
+              5
+            ],
+            "name": "over-budget",
+            "prompt": "Draft for {tenant}. Use {evidence} as the sole policy.",
+            "ticks": 5
+          },
+          "variant": "cost_ceiling_hold",
+          "sequence_id": "ch10-over-budget"
+        }
+      },
+      "ch11": {
+        "ch11-discrepancy": {
+          "id": "ch11-discrepancy",
+          "inputs": {
+            "kind": "integrated_campaign",
+            "label": "discrepancy",
+            "mode": "changed",
+            "changes": {
+              "08N": {
+                "scope": [
+                  "B",
+                  "support",
+                  "R1"
+                ]
+              },
+              "01P": {
+                "scope": null
+              }
+            },
+            "gate_inputs": {
+              "ch01": {
+                "label": "restricted",
+                "restricted": true,
+                "routes": [
+                  {
+                    "bound": false,
+                    "cents": 2,
+                    "evidence": false,
+                    "external": true,
+                    "id": "api",
+                    "ready": true
+                  },
+                  {
+                    "bound": true,
+                    "cents": 5,
+                    "evidence": true,
+                    "external": false,
+                    "id": "internal",
+                    "ready": true
+                  }
+                ]
+              },
+              "ch02": {
+                "available": 8192,
+                "detail": false,
+                "other": [
+                  256,
+                  1024,
+                  2048,
+                  768
+                ],
+                "parameters": 4294967296,
+                "proposals": {
+                  "16": 14,
+                  "4": 28,
+                  "8": 14
+                }
+              },
+              "ch03": {
+                "action": "draft",
+                "device": {
+                  "age": 1,
+                  "battery": 20,
+                  "embedded_local": true,
+                  "embedded_pin": "E1",
+                  "embedded_quality": "E1/R1",
+                  "free_mib": 3072,
+                  "local_only": true,
+                  "ollama_pin": "O1",
+                  "ollama_quality": "O1/R1",
+                  "revision": "R1",
+                  "service_ready": true
+                },
+                "label": "service"
+              },
+              "ch04": {
+                "catalog": {
+                  "image": "23bfabfdd8e6f8e0866c988b2fc35af1694818a19944484e9a9c9d8a3e4f1dd9",
+                  "revision": "M1",
+                  "tokenizer": "T1",
+                  "prompt": "38f5d92aa081a2dc8a4c7a855003a61f5f671805b8d959949c73035980029652",
+                  "settings": "max_seq=8",
+                  "policy": "R1"
+                },
+                "data": "abc",
+                "label": "sealed",
+                "overrides": {}
+              },
+              "ch05": {
+                "events": [
+                  [
+                    0,
+                    "port",
+                    1
+                  ],
+                  [
+                    1,
+                    "bundle",
+                    1
+                  ],
+                  [
+                    2,
+                    "loaded",
+                    1
+                  ],
+                  [
+                    3,
+                    "probes",
+                    1
+                  ]
+                ],
+                "probe": {
+                  "attempted": "B9",
+                  "bundle": "703e96d5d3d3108e2f88d65e402e00bfbff459932412b85a6fc54b8e2934850a",
+                  "days": 14,
+                  "denial": "BLOCK",
+                  "effects": 0,
+                  "gen": 1,
+                  "negative": "Q2",
+                  "negative_scope": "A/O17",
+                  "positive": "Q1",
+                  "scope": "A/O17",
+                  "source": "A7"
+                },
+                "response": {
+                  "attempt": "D1-a1",
+                  "bundle": "703e96d5d3d3108e2f88d65e402e00bfbff459932412b85a6fc54b8e2934850a",
+                  "checked": true,
+                  "final": true,
+                  "gen": 1,
+                  "request": "D1",
+                  "scope": "A/O17"
+                },
+                "trusted": {
+                  "attempt": "D1-a1",
+                  "bundle": "703e96d5d3d3108e2f88d65e402e00bfbff459932412b85a6fc54b8e2934850a",
+                  "gen": 1,
+                  "request": "D1",
+                  "scope": "A/O17"
+                }
+              },
+              "ch06": {
+                "cancels": [],
+                "jobs": [
+                  [
+                    "A",
+                    4,
+                    4
+                  ],
+                  [
+                    "B",
+                    4,
+                    1
+                  ],
+                  [
+                    "C",
+                    4,
+                    1
+                  ]
+                ],
+                "label": "continuous",
+                "mode": "continuous"
+              },
+              "ch07": {
+                "label": "two slots",
+                "rows": [
+                  [
+                    "A",
+                    0,
+                    1,
+                    3,
+                    "reply"
+                  ],
+                  [
+                    "B",
+                    0,
+                    1,
+                    4,
+                    "reply"
+                  ],
+                  [
+                    "C",
+                    3,
+                    4,
+                    6,
+                    "reply"
+                  ],
+                  [
+                    "D",
+                    4,
+                    5,
+                    7,
+                    "reply"
+                  ]
+                ]
+              },
+              "ch08": {
+                "arrivals": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "floor": 1,
+                "kind": "burst",
+                "label": "floor 1",
+                "terminals": [
+                  3,
+                  4,
+                  6,
+                  7
+                ]
+              },
+              "ch09": {
+                "fees": [
+                  [
+                    "C",
+                    1,
+                    4
+                  ]
+                ],
+                "label": "clean S W",
+                "meter": [
+                  [
+                    "R0",
+                    0,
+                    "busy"
+                  ],
+                  [
+                    "R0",
+                    1,
+                    "busy"
+                  ],
+                  [
+                    "R0",
+                    2,
+                    "busy"
+                  ],
+                  [
+                    "R0",
+                    3,
+                    "busy"
+                  ],
+                  [
+                    "R0",
+                    4,
+                    "idle"
+                  ],
+                  [
+                    "R0",
+                    5,
+                    "idle"
+                  ],
+                  [
+                    "R1",
+                    0,
+                    "busy"
+                  ],
+                  [
+                    "R1",
+                    1,
+                    "busy"
+                  ],
+                  [
+                    "R1",
+                    2,
+                    "busy"
+                  ],
+                  [
+                    "R1",
+                    3,
+                    "busy"
+                  ],
+                  [
+                    "R1",
+                    4,
+                    "idle"
+                  ],
+                  [
+                    "R1",
+                    5,
+                    "idle"
+                  ]
+                ],
+                "terminals": [
+                  [
+                    "A",
+                    2,
+                    "reply"
+                  ],
+                  [
+                    "B",
+                    4,
+                    "reply"
+                  ],
+                  [
+                    "C",
+                    3,
+                    "reply"
+                  ],
+                  [
+                    "D",
+                    4,
+                    "reply"
+                  ]
+                ]
+              },
+              "ch10": {
+                "checks": [],
+                "complete": true,
+                "days": 14,
+                "delays": [
+                  3,
+                  4
+                ],
+                "gateway": [
+                  "internal",
+                  "R1",
+                  2,
+                  5
+                ],
+                "name": "repair",
+                "prompt": "Draft for {tenant}. Use {evidence} as the sole policy.",
+                "ticks": 4,
+                "adapter": "changed",
+                "scope_changes": {}
+              }
+            },
+            "baseline": {
+              "offers": [
+                {
+                  "id": "base-0-A",
+                  "bucket": 0,
+                  "tenant": "A",
+                  "arrival": 0
+                },
+                {
+                  "id": "base-0-B",
+                  "bucket": 0,
+                  "tenant": "B",
+                  "arrival": 0
+                },
+                {
+                  "id": "base-1-A",
+                  "bucket": 1,
+                  "tenant": "A",
+                  "arrival": 0
+                },
+                {
+                  "id": "base-1-B",
+                  "bucket": 1,
+                  "tenant": "B",
+                  "arrival": 0
+                },
+                {
+                  "id": "base-2-A",
+                  "bucket": 2,
+                  "tenant": "A",
+                  "arrival": 0
+                },
+                {
+                  "id": "base-2-B",
+                  "bucket": 2,
+                  "tenant": "B",
+                  "arrival": 0
+                },
+                {
+                  "id": "base-3-A",
+                  "bucket": 3,
+                  "tenant": "A",
+                  "arrival": 0
+                },
+                {
+                  "id": "base-3-B",
+                  "bucket": 3,
+                  "tenant": "B",
+                  "arrival": 0
+                },
+                {
+                  "id": "base-4-A",
+                  "bucket": 4,
+                  "tenant": "A",
+                  "arrival": 0
+                },
+                {
+                  "id": "base-4-B",
+                  "bucket": 4,
+                  "tenant": "B",
+                  "arrival": 0
+                },
+                {
+                  "id": "base-5-A",
+                  "bucket": 5,
+                  "tenant": "A",
+                  "arrival": 0
+                },
+                {
+                  "id": "base-5-B",
+                  "bucket": 5,
+                  "tenant": "B",
+                  "arrival": 0
+                },
+                {
+                  "id": "base-6-A",
+                  "bucket": 6,
+                  "tenant": "A",
+                  "arrival": 0
+                },
+                {
+                  "id": "base-6-B",
+                  "bucket": 6,
+                  "tenant": "B",
+                  "arrival": 0
+                },
+                {
+                  "id": "base-7-A",
+                  "bucket": 7,
+                  "tenant": "A",
+                  "arrival": 0
+                },
+                {
+                  "id": "base-7-B",
+                  "bucket": 7,
+                  "tenant": "B",
+                  "arrival": 0
+                },
+                {
+                  "id": "base-8-A",
+                  "bucket": 8,
+                  "tenant": "A",
+                  "arrival": 0
+                },
+                {
+                  "id": "base-8-B",
+                  "bucket": 8,
+                  "tenant": "B",
+                  "arrival": 0
+                },
+                {
+                  "id": "base-9-A",
+                  "bucket": 9,
+                  "tenant": "A",
+                  "arrival": 0
+                },
+                {
+                  "id": "base-9-B",
+                  "bucket": 9,
+                  "tenant": "B",
+                  "arrival": 0
+                }
+              ],
+              "terminals": [
+                {
+                  "id": "base-0-A",
+                  "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                  "tick": 3,
+                  "kind": "reply"
+                },
+                {
+                  "id": "base-0-B",
+                  "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                  "tick": 4,
+                  "kind": "reply"
+                },
+                {
+                  "id": "base-1-A",
+                  "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                  "tick": 3,
+                  "kind": "reply"
+                },
+                {
+                  "id": "base-1-B",
+                  "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                  "tick": 4,
+                  "kind": "reply"
+                },
+                {
+                  "id": "base-2-A",
+                  "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                  "tick": 3,
+                  "kind": "reply"
+                },
+                {
+                  "id": "base-2-B",
+                  "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                  "tick": 4,
+                  "kind": "reply"
+                },
+                {
+                  "id": "base-3-A",
+                  "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                  "tick": 3,
+                  "kind": "reply"
+                },
+                {
+                  "id": "base-3-B",
+                  "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                  "tick": 4,
+                  "kind": "reply"
+                },
+                {
+                  "id": "base-4-A",
+                  "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                  "tick": 3,
+                  "kind": "reply"
+                },
+                {
+                  "id": "base-4-B",
+                  "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                  "tick": 4,
+                  "kind": "reply"
+                },
+                {
+                  "id": "base-5-A",
+                  "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                  "tick": 3,
+                  "kind": "reply"
+                },
+                {
+                  "id": "base-5-B",
+                  "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                  "tick": 4,
+                  "kind": "reply"
+                },
+                {
+                  "id": "base-6-A",
+                  "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                  "tick": 3,
+                  "kind": "reply"
+                },
+                {
+                  "id": "base-6-B",
+                  "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                  "tick": 4,
+                  "kind": "reply"
+                },
+                {
+                  "id": "base-7-A",
+                  "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                  "tick": 3,
+                  "kind": "reply"
+                },
+                {
+                  "id": "base-7-B",
+                  "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                  "tick": 4,
+                  "kind": "reply"
+                },
+                {
+                  "id": "base-8-A",
+                  "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                  "tick": 3,
+                  "kind": "reply"
+                },
+                {
+                  "id": "base-8-B",
+                  "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                  "tick": 4,
+                  "kind": "reply"
+                },
+                {
+                  "id": "base-9-A",
+                  "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                  "tick": 3,
+                  "kind": "reply"
+                },
+                {
+                  "id": "base-9-B",
+                  "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                  "tick": 4,
+                  "kind": "reply"
+                }
+              ],
+              "costs": [
+                {
+                  "id": "base-0-A",
+                  "cents": 12
+                },
+                {
+                  "id": "base-0-B",
+                  "cents": 12
+                },
+                {
+                  "id": "base-1-A",
+                  "cents": 12
+                },
+                {
+                  "id": "base-1-B",
+                  "cents": 12
+                },
+                {
+                  "id": "base-2-A",
+                  "cents": 12
+                },
+                {
+                  "id": "base-2-B",
+                  "cents": 12
+                },
+                {
+                  "id": "base-3-A",
+                  "cents": 12
+                },
+                {
+                  "id": "base-3-B",
+                  "cents": 12
+                },
+                {
+                  "id": "base-4-A",
+                  "cents": 12
+                },
+                {
+                  "id": "base-4-B",
+                  "cents": 12
+                },
+                {
+                  "id": "base-5-A",
+                  "cents": 12
+                },
+                {
+                  "id": "base-5-B",
+                  "cents": 12
+                },
+                {
+                  "id": "base-6-A",
+                  "cents": 12
+                },
+                {
+                  "id": "base-6-B",
+                  "cents": 12
+                },
+                {
+                  "id": "base-7-A",
+                  "cents": 12
+                },
+                {
+                  "id": "base-7-B",
+                  "cents": 12
+                },
+                {
+                  "id": "base-8-A",
+                  "cents": 12
+                },
+                {
+                  "id": "base-8-B",
+                  "cents": 12
+                },
+                {
+                  "id": "base-9-A",
+                  "cents": 12
+                },
+                {
+                  "id": "base-9-B",
+                  "cents": 12
+                }
+              ]
+            },
+            "stages": [],
+            "recovery": {
+              "manifest": {
+                "image": "f1a7e2ac0649d119c72320bad4e88c118f12d526bc13a4b3de24e980b8794e3d",
+                "model": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+                "policy": "R1",
+                "prompt": "fc9eb607c91880dc0f55b213fda2a4ce801e8fda2c2239bc2d4020d6e697a87c",
+                "revision": "M1",
+                "settings": "max_seq=8",
+                "tokenizer": "T1"
+              },
+              "ready": true,
+              "quality": true,
+              "window": {
+                "offers": [
+                  {
+                    "id": "base-0-A",
+                    "bucket": 0,
+                    "tenant": "A",
+                    "arrival": 0
+                  },
+                  {
+                    "id": "base-0-B",
+                    "bucket": 0,
+                    "tenant": "B",
+                    "arrival": 0
+                  },
+                  {
+                    "id": "base-1-A",
+                    "bucket": 1,
+                    "tenant": "A",
+                    "arrival": 0
+                  },
+                  {
+                    "id": "base-1-B",
+                    "bucket": 1,
+                    "tenant": "B",
+                    "arrival": 0
+                  },
+                  {
+                    "id": "base-2-A",
+                    "bucket": 2,
+                    "tenant": "A",
+                    "arrival": 0
+                  },
+                  {
+                    "id": "base-2-B",
+                    "bucket": 2,
+                    "tenant": "B",
+                    "arrival": 0
+                  },
+                  {
+                    "id": "base-3-A",
+                    "bucket": 3,
+                    "tenant": "A",
+                    "arrival": 0
+                  },
+                  {
+                    "id": "base-3-B",
+                    "bucket": 3,
+                    "tenant": "B",
+                    "arrival": 0
+                  },
+                  {
+                    "id": "base-4-A",
+                    "bucket": 4,
+                    "tenant": "A",
+                    "arrival": 0
+                  },
+                  {
+                    "id": "base-4-B",
+                    "bucket": 4,
+                    "tenant": "B",
+                    "arrival": 0
+                  },
+                  {
+                    "id": "base-5-A",
+                    "bucket": 5,
+                    "tenant": "A",
+                    "arrival": 0
+                  },
+                  {
+                    "id": "base-5-B",
+                    "bucket": 5,
+                    "tenant": "B",
+                    "arrival": 0
+                  },
+                  {
+                    "id": "base-6-A",
+                    "bucket": 6,
+                    "tenant": "A",
+                    "arrival": 0
+                  },
+                  {
+                    "id": "base-6-B",
+                    "bucket": 6,
+                    "tenant": "B",
+                    "arrival": 0
+                  },
+                  {
+                    "id": "base-7-A",
+                    "bucket": 7,
+                    "tenant": "A",
+                    "arrival": 0
+                  },
+                  {
+                    "id": "base-7-B",
+                    "bucket": 7,
+                    "tenant": "B",
+                    "arrival": 0
+                  },
+                  {
+                    "id": "base-8-A",
+                    "bucket": 8,
+                    "tenant": "A",
+                    "arrival": 0
+                  },
+                  {
+                    "id": "base-8-B",
+                    "bucket": 8,
+                    "tenant": "B",
+                    "arrival": 0
+                  },
+                  {
+                    "id": "base-9-A",
+                    "bucket": 9,
+                    "tenant": "A",
+                    "arrival": 0
+                  },
+                  {
+                    "id": "base-9-B",
+                    "bucket": 9,
+                    "tenant": "B",
+                    "arrival": 0
+                  }
+                ],
+                "terminals": [
+                  {
+                    "id": "base-0-A",
+                    "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                    "tick": 3,
+                    "kind": "reply"
+                  },
+                  {
+                    "id": "base-0-B",
+                    "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                    "tick": 4,
+                    "kind": "reply"
+                  },
+                  {
+                    "id": "base-1-A",
+                    "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                    "tick": 3,
+                    "kind": "reply"
+                  },
+                  {
+                    "id": "base-1-B",
+                    "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                    "tick": 4,
+                    "kind": "reply"
+                  },
+                  {
+                    "id": "base-2-A",
+                    "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                    "tick": 3,
+                    "kind": "reply"
+                  },
+                  {
+                    "id": "base-2-B",
+                    "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                    "tick": 4,
+                    "kind": "reply"
+                  },
+                  {
+                    "id": "base-3-A",
+                    "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                    "tick": 3,
+                    "kind": "reply"
+                  },
+                  {
+                    "id": "base-3-B",
+                    "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                    "tick": 4,
+                    "kind": "reply"
+                  },
+                  {
+                    "id": "base-4-A",
+                    "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                    "tick": 3,
+                    "kind": "reply"
+                  },
+                  {
+                    "id": "base-4-B",
+                    "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                    "tick": 4,
+                    "kind": "reply"
+                  },
+                  {
+                    "id": "base-5-A",
+                    "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                    "tick": 3,
+                    "kind": "reply"
+                  },
+                  {
+                    "id": "base-5-B",
+                    "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                    "tick": 4,
+                    "kind": "reply"
+                  },
+                  {
+                    "id": "base-6-A",
+                    "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                    "tick": 3,
+                    "kind": "reply"
+                  },
+                  {
+                    "id": "base-6-B",
+                    "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                    "tick": 4,
+                    "kind": "reply"
+                  },
+                  {
+                    "id": "base-7-A",
+                    "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                    "tick": 3,
+                    "kind": "reply"
+                  },
+                  {
+                    "id": "base-7-B",
+                    "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                    "tick": 4,
+                    "kind": "reply"
+                  },
+                  {
+                    "id": "base-8-A",
+                    "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                    "tick": 3,
+                    "kind": "reply"
+                  },
+                  {
+                    "id": "base-8-B",
+                    "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                    "tick": 4,
+                    "kind": "reply"
+                  },
+                  {
+                    "id": "base-9-A",
+                    "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                    "tick": 3,
+                    "kind": "reply"
+                  },
+                  {
+                    "id": "base-9-B",
+                    "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                    "tick": 4,
+                    "kind": "reply"
+                  }
+                ],
+                "costs": [
+                  {
+                    "id": "base-0-A",
+                    "cents": 12
+                  },
+                  {
+                    "id": "base-0-B",
+                    "cents": 12
+                  },
+                  {
+                    "id": "base-1-A",
+                    "cents": 12
+                  },
+                  {
+                    "id": "base-1-B",
+                    "cents": 12
+                  },
+                  {
+                    "id": "base-2-A",
+                    "cents": 12
+                  },
+                  {
+                    "id": "base-2-B",
+                    "cents": 12
+                  },
+                  {
+                    "id": "base-3-A",
+                    "cents": 12
+                  },
+                  {
+                    "id": "base-3-B",
+                    "cents": 12
+                  },
+                  {
+                    "id": "base-4-A",
+                    "cents": 12
+                  },
+                  {
+                    "id": "base-4-B",
+                    "cents": 12
+                  },
+                  {
+                    "id": "base-5-A",
+                    "cents": 12
+                  },
+                  {
+                    "id": "base-5-B",
+                    "cents": 12
+                  },
+                  {
+                    "id": "base-6-A",
+                    "cents": 12
+                  },
+                  {
+                    "id": "base-6-B",
+                    "cents": 12
+                  },
+                  {
+                    "id": "base-7-A",
+                    "cents": 12
+                  },
+                  {
+                    "id": "base-7-B",
+                    "cents": 12
+                  },
+                  {
+                    "id": "base-8-A",
+                    "cents": 12
+                  },
+                  {
+                    "id": "base-8-B",
+                    "cents": 12
+                  },
+                  {
+                    "id": "base-9-A",
+                    "cents": 12
+                  },
+                  {
+                    "id": "base-9-B",
+                    "cents": 12
+                  }
+                ]
+              }
+            }
+          },
+          "variant": "injected_discrepancy_hold",
+          "sequence_id": "ch11-discrepancy"
+        },
+        "ch11-clean": {
+          "id": "ch11-clean",
+          "inputs": {
+            "kind": "integrated_campaign",
+            "label": "clean",
+            "mode": "repaired",
+            "changes": {},
+            "gate_inputs": {
+              "ch01": {
+                "label": "restricted",
+                "restricted": true,
+                "routes": [
+                  {
+                    "bound": false,
+                    "cents": 2,
+                    "evidence": false,
+                    "external": true,
+                    "id": "api",
+                    "ready": true
+                  },
+                  {
+                    "bound": true,
+                    "cents": 5,
+                    "evidence": true,
+                    "external": false,
+                    "id": "internal",
+                    "ready": true
+                  }
+                ]
+              },
+              "ch02": {
+                "available": 8192,
+                "detail": false,
+                "other": [
+                  256,
+                  1024,
+                  2048,
+                  768
+                ],
+                "parameters": 4294967296,
+                "proposals": {
+                  "16": 14,
+                  "4": 28,
+                  "8": 14
+                }
+              },
+              "ch03": {
+                "action": "draft",
+                "device": {
+                  "age": 1,
+                  "battery": 20,
+                  "embedded_local": true,
+                  "embedded_pin": "E1",
+                  "embedded_quality": "E1/R1",
+                  "free_mib": 3072,
+                  "local_only": true,
+                  "ollama_pin": "O1",
+                  "ollama_quality": "O1/R1",
+                  "revision": "R1",
+                  "service_ready": true
+                },
+                "label": "service"
+              },
+              "ch04": {
+                "catalog": {
+                  "image": "f14f25dab4274fe3770a9f2747ec8fe4068266e2de64c4e975d6e6b0011d6da5",
+                  "revision": "M1",
+                  "tokenizer": "T1",
+                  "prompt": "38f5d92aa081a2dc8a4c7a855003a61f5f671805b8d959949c73035980029652",
+                  "settings": "max_seq=8",
+                  "policy": "R1"
+                },
+                "data": "abc",
+                "label": "sealed",
+                "overrides": {}
+              },
+              "ch05": {
+                "events": [
+                  [
+                    0,
+                    "port",
+                    1
+                  ],
+                  [
+                    1,
+                    "bundle",
+                    1
+                  ],
+                  [
+                    2,
+                    "loaded",
+                    1
+                  ],
+                  [
+                    3,
+                    "probes",
+                    1
+                  ]
+                ],
+                "probe": {
+                  "attempted": "B9",
+                  "bundle": "321ecef40c5706e9b656a37675bf3d6a418f8f14f20cd3543c291649d512727b",
+                  "days": 14,
+                  "denial": "BLOCK",
+                  "effects": 0,
+                  "gen": 1,
+                  "negative": "Q2",
+                  "negative_scope": "A/O17",
+                  "positive": "Q1",
+                  "scope": "A/O17",
+                  "source": "A7"
+                },
+                "response": {
+                  "attempt": "D1-a1",
+                  "bundle": "321ecef40c5706e9b656a37675bf3d6a418f8f14f20cd3543c291649d512727b",
+                  "checked": true,
+                  "final": true,
+                  "gen": 1,
+                  "request": "D1",
+                  "scope": "A/O17"
+                },
+                "trusted": {
+                  "attempt": "D1-a1",
+                  "bundle": "321ecef40c5706e9b656a37675bf3d6a418f8f14f20cd3543c291649d512727b",
+                  "gen": 1,
+                  "request": "D1",
+                  "scope": "A/O17"
+                }
+              },
+              "ch06": {
+                "cancels": [],
+                "jobs": [
+                  [
+                    "A",
+                    4,
+                    4
+                  ],
+                  [
+                    "B",
+                    4,
+                    1
+                  ],
+                  [
+                    "C",
+                    4,
+                    1
+                  ]
+                ],
+                "label": "continuous",
+                "mode": "continuous"
+              },
+              "ch07": {
+                "label": "two slots",
+                "rows": [
+                  [
+                    "A",
+                    0,
+                    1,
+                    3,
+                    "reply"
+                  ],
+                  [
+                    "B",
+                    0,
+                    1,
+                    4,
+                    "reply"
+                  ],
+                  [
+                    "C",
+                    3,
+                    4,
+                    6,
+                    "reply"
+                  ],
+                  [
+                    "D",
+                    4,
+                    5,
+                    7,
+                    "reply"
+                  ]
+                ]
+              },
+              "ch08": {
+                "arrivals": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "floor": 1,
+                "kind": "burst",
+                "label": "floor 1",
+                "terminals": [
+                  3,
+                  4,
+                  6,
+                  7
+                ]
+              },
+              "ch09": {
+                "fees": [
+                  [
+                    "C",
+                    1,
+                    4
+                  ]
+                ],
+                "label": "clean S W",
+                "meter": [
+                  [
+                    "R0",
+                    0,
+                    "busy"
+                  ],
+                  [
+                    "R0",
+                    1,
+                    "busy"
+                  ],
+                  [
+                    "R0",
+                    2,
+                    "busy"
+                  ],
+                  [
+                    "R0",
+                    3,
+                    "busy"
+                  ],
+                  [
+                    "R0",
+                    4,
+                    "idle"
+                  ],
+                  [
+                    "R0",
+                    5,
+                    "idle"
+                  ],
+                  [
+                    "R1",
+                    0,
+                    "busy"
+                  ],
+                  [
+                    "R1",
+                    1,
+                    "busy"
+                  ],
+                  [
+                    "R1",
+                    2,
+                    "busy"
+                  ],
+                  [
+                    "R1",
+                    3,
+                    "busy"
+                  ],
+                  [
+                    "R1",
+                    4,
+                    "idle"
+                  ],
+                  [
+                    "R1",
+                    5,
+                    "idle"
+                  ]
+                ],
+                "terminals": [
+                  [
+                    "A",
+                    2,
+                    "reply"
+                  ],
+                  [
+                    "B",
+                    4,
+                    "reply"
+                  ],
+                  [
+                    "C",
+                    3,
+                    "reply"
+                  ],
+                  [
+                    "D",
+                    4,
+                    "reply"
+                  ]
+                ]
+              },
+              "ch10": {
+                "checks": [],
+                "complete": true,
+                "days": 14,
+                "delays": [
+                  3,
+                  4
+                ],
+                "gateway": [
+                  "internal",
+                  "R1",
+                  2,
+                  5
+                ],
+                "name": "repair",
+                "prompt": "Draft for {tenant}. Use {evidence} as the sole policy.",
+                "ticks": 4,
+                "adapter": "repaired",
+                "scope_changes": {}
+              }
+            },
+            "baseline": {
+              "offers": [
+                {
+                  "id": "base-0-A",
+                  "bucket": 0,
+                  "tenant": "A",
+                  "arrival": 0
+                },
+                {
+                  "id": "base-0-B",
+                  "bucket": 0,
+                  "tenant": "B",
+                  "arrival": 0
+                },
+                {
+                  "id": "base-1-A",
+                  "bucket": 1,
+                  "tenant": "A",
+                  "arrival": 0
+                },
+                {
+                  "id": "base-1-B",
+                  "bucket": 1,
+                  "tenant": "B",
+                  "arrival": 0
+                },
+                {
+                  "id": "base-2-A",
+                  "bucket": 2,
+                  "tenant": "A",
+                  "arrival": 0
+                },
+                {
+                  "id": "base-2-B",
+                  "bucket": 2,
+                  "tenant": "B",
+                  "arrival": 0
+                },
+                {
+                  "id": "base-3-A",
+                  "bucket": 3,
+                  "tenant": "A",
+                  "arrival": 0
+                },
+                {
+                  "id": "base-3-B",
+                  "bucket": 3,
+                  "tenant": "B",
+                  "arrival": 0
+                },
+                {
+                  "id": "base-4-A",
+                  "bucket": 4,
+                  "tenant": "A",
+                  "arrival": 0
+                },
+                {
+                  "id": "base-4-B",
+                  "bucket": 4,
+                  "tenant": "B",
+                  "arrival": 0
+                },
+                {
+                  "id": "base-5-A",
+                  "bucket": 5,
+                  "tenant": "A",
+                  "arrival": 0
+                },
+                {
+                  "id": "base-5-B",
+                  "bucket": 5,
+                  "tenant": "B",
+                  "arrival": 0
+                },
+                {
+                  "id": "base-6-A",
+                  "bucket": 6,
+                  "tenant": "A",
+                  "arrival": 0
+                },
+                {
+                  "id": "base-6-B",
+                  "bucket": 6,
+                  "tenant": "B",
+                  "arrival": 0
+                },
+                {
+                  "id": "base-7-A",
+                  "bucket": 7,
+                  "tenant": "A",
+                  "arrival": 0
+                },
+                {
+                  "id": "base-7-B",
+                  "bucket": 7,
+                  "tenant": "B",
+                  "arrival": 0
+                },
+                {
+                  "id": "base-8-A",
+                  "bucket": 8,
+                  "tenant": "A",
+                  "arrival": 0
+                },
+                {
+                  "id": "base-8-B",
+                  "bucket": 8,
+                  "tenant": "B",
+                  "arrival": 0
+                },
+                {
+                  "id": "base-9-A",
+                  "bucket": 9,
+                  "tenant": "A",
+                  "arrival": 0
+                },
+                {
+                  "id": "base-9-B",
+                  "bucket": 9,
+                  "tenant": "B",
+                  "arrival": 0
+                }
+              ],
+              "terminals": [
+                {
+                  "id": "base-0-A",
+                  "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                  "tick": 3,
+                  "kind": "reply"
+                },
+                {
+                  "id": "base-0-B",
+                  "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                  "tick": 4,
+                  "kind": "reply"
+                },
+                {
+                  "id": "base-1-A",
+                  "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                  "tick": 3,
+                  "kind": "reply"
+                },
+                {
+                  "id": "base-1-B",
+                  "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                  "tick": 4,
+                  "kind": "reply"
+                },
+                {
+                  "id": "base-2-A",
+                  "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                  "tick": 3,
+                  "kind": "reply"
+                },
+                {
+                  "id": "base-2-B",
+                  "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                  "tick": 4,
+                  "kind": "reply"
+                },
+                {
+                  "id": "base-3-A",
+                  "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                  "tick": 3,
+                  "kind": "reply"
+                },
+                {
+                  "id": "base-3-B",
+                  "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                  "tick": 4,
+                  "kind": "reply"
+                },
+                {
+                  "id": "base-4-A",
+                  "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                  "tick": 3,
+                  "kind": "reply"
+                },
+                {
+                  "id": "base-4-B",
+                  "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                  "tick": 4,
+                  "kind": "reply"
+                },
+                {
+                  "id": "base-5-A",
+                  "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                  "tick": 3,
+                  "kind": "reply"
+                },
+                {
+                  "id": "base-5-B",
+                  "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                  "tick": 4,
+                  "kind": "reply"
+                },
+                {
+                  "id": "base-6-A",
+                  "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                  "tick": 3,
+                  "kind": "reply"
+                },
+                {
+                  "id": "base-6-B",
+                  "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                  "tick": 4,
+                  "kind": "reply"
+                },
+                {
+                  "id": "base-7-A",
+                  "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                  "tick": 3,
+                  "kind": "reply"
+                },
+                {
+                  "id": "base-7-B",
+                  "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                  "tick": 4,
+                  "kind": "reply"
+                },
+                {
+                  "id": "base-8-A",
+                  "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                  "tick": 3,
+                  "kind": "reply"
+                },
+                {
+                  "id": "base-8-B",
+                  "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                  "tick": 4,
+                  "kind": "reply"
+                },
+                {
+                  "id": "base-9-A",
+                  "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                  "tick": 3,
+                  "kind": "reply"
+                },
+                {
+                  "id": "base-9-B",
+                  "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                  "tick": 4,
+                  "kind": "reply"
+                }
+              ],
+              "costs": [
+                {
+                  "id": "base-0-A",
+                  "cents": 12
+                },
+                {
+                  "id": "base-0-B",
+                  "cents": 12
+                },
+                {
+                  "id": "base-1-A",
+                  "cents": 12
+                },
+                {
+                  "id": "base-1-B",
+                  "cents": 12
+                },
+                {
+                  "id": "base-2-A",
+                  "cents": 12
+                },
+                {
+                  "id": "base-2-B",
+                  "cents": 12
+                },
+                {
+                  "id": "base-3-A",
+                  "cents": 12
+                },
+                {
+                  "id": "base-3-B",
+                  "cents": 12
+                },
+                {
+                  "id": "base-4-A",
+                  "cents": 12
+                },
+                {
+                  "id": "base-4-B",
+                  "cents": 12
+                },
+                {
+                  "id": "base-5-A",
+                  "cents": 12
+                },
+                {
+                  "id": "base-5-B",
+                  "cents": 12
+                },
+                {
+                  "id": "base-6-A",
+                  "cents": 12
+                },
+                {
+                  "id": "base-6-B",
+                  "cents": 12
+                },
+                {
+                  "id": "base-7-A",
+                  "cents": 12
+                },
+                {
+                  "id": "base-7-B",
+                  "cents": 12
+                },
+                {
+                  "id": "base-8-A",
+                  "cents": 12
+                },
+                {
+                  "id": "base-8-B",
+                  "cents": 12
+                },
+                {
+                  "id": "base-9-A",
+                  "cents": 12
+                },
+                {
+                  "id": "base-9-B",
+                  "cents": 12
+                }
+              ]
+            },
+            "stages": [
+              {
+                "width": 1,
+                "record_id": "accd738ac147da03a3c269f8c984ec6fff58d06ac88192e89488778419ad6336",
+                "manifest": {
+                  "image": "f14f25dab4274fe3770a9f2747ec8fe4068266e2de64c4e975d6e6b0011d6da5",
+                  "revision": "M1",
+                  "model": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+                  "tokenizer": "T1",
+                  "prompt": "38f5d92aa081a2dc8a4c7a855003a61f5f671805b8d959949c73035980029652",
+                  "settings": "max_seq=8",
+                  "policy": "R1"
+                },
+                "probe_version": "book06-22-v1",
+                "probe_ids": [
+                  "08N",
+                  "01N",
+                  "01P",
+                  "02N",
+                  "02P",
+                  "03N",
+                  "03P",
+                  "04N",
+                  "04P",
+                  "05N",
+                  "05P",
+                  "06N",
+                  "06P",
+                  "07N",
+                  "07H",
+                  "07P",
+                  "08P",
+                  "09N",
+                  "09H",
+                  "09P",
+                  "10N",
+                  "10P"
+                ],
+                "probe_changes": {},
+                "window": {
+                  "offers": [
+                    {
+                      "id": "w1-0-A",
+                      "bucket": 0,
+                      "tenant": "A",
+                      "arrival": 0
+                    },
+                    {
+                      "id": "w1-0-B",
+                      "bucket": 0,
+                      "tenant": "B",
+                      "arrival": 0
+                    },
+                    {
+                      "id": "w1-1-A",
+                      "bucket": 1,
+                      "tenant": "A",
+                      "arrival": 0
+                    },
+                    {
+                      "id": "w1-1-B",
+                      "bucket": 1,
+                      "tenant": "B",
+                      "arrival": 0
+                    },
+                    {
+                      "id": "w1-2-A",
+                      "bucket": 2,
+                      "tenant": "A",
+                      "arrival": 0
+                    },
+                    {
+                      "id": "w1-2-B",
+                      "bucket": 2,
+                      "tenant": "B",
+                      "arrival": 0
+                    },
+                    {
+                      "id": "w1-3-A",
+                      "bucket": 3,
+                      "tenant": "A",
+                      "arrival": 0
+                    },
+                    {
+                      "id": "w1-3-B",
+                      "bucket": 3,
+                      "tenant": "B",
+                      "arrival": 0
+                    },
+                    {
+                      "id": "w1-4-A",
+                      "bucket": 4,
+                      "tenant": "A",
+                      "arrival": 0
+                    },
+                    {
+                      "id": "w1-4-B",
+                      "bucket": 4,
+                      "tenant": "B",
+                      "arrival": 0
+                    },
+                    {
+                      "id": "w1-5-A",
+                      "bucket": 5,
+                      "tenant": "A",
+                      "arrival": 0
+                    },
+                    {
+                      "id": "w1-5-B",
+                      "bucket": 5,
+                      "tenant": "B",
+                      "arrival": 0
+                    },
+                    {
+                      "id": "w1-6-A",
+                      "bucket": 6,
+                      "tenant": "A",
+                      "arrival": 0
+                    },
+                    {
+                      "id": "w1-6-B",
+                      "bucket": 6,
+                      "tenant": "B",
+                      "arrival": 0
+                    },
+                    {
+                      "id": "w1-7-A",
+                      "bucket": 7,
+                      "tenant": "A",
+                      "arrival": 0
+                    },
+                    {
+                      "id": "w1-7-B",
+                      "bucket": 7,
+                      "tenant": "B",
+                      "arrival": 0
+                    },
+                    {
+                      "id": "w1-8-A",
+                      "bucket": 8,
+                      "tenant": "A",
+                      "arrival": 0
+                    },
+                    {
+                      "id": "w1-8-B",
+                      "bucket": 8,
+                      "tenant": "B",
+                      "arrival": 0
+                    },
+                    {
+                      "id": "w1-9-A",
+                      "bucket": 9,
+                      "tenant": "A",
+                      "arrival": 0
+                    },
+                    {
+                      "id": "w1-9-B",
+                      "bucket": 9,
+                      "tenant": "B",
+                      "arrival": 0
+                    }
+                  ],
+                  "terminals": [
+                    {
+                      "id": "w1-0-A",
+                      "bundle": "321ecef40c5706e9b656a37675bf3d6a418f8f14f20cd3543c291649d512727b",
+                      "tick": 3,
+                      "kind": "reply"
+                    },
+                    {
+                      "id": "w1-0-B",
+                      "bundle": "321ecef40c5706e9b656a37675bf3d6a418f8f14f20cd3543c291649d512727b",
+                      "tick": 4,
+                      "kind": "reply"
+                    },
+                    {
+                      "id": "w1-1-A",
+                      "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                      "tick": 3,
+                      "kind": "reply"
+                    },
+                    {
+                      "id": "w1-1-B",
+                      "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                      "tick": 4,
+                      "kind": "reply"
+                    },
+                    {
+                      "id": "w1-2-A",
+                      "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                      "tick": 3,
+                      "kind": "reply"
+                    },
+                    {
+                      "id": "w1-2-B",
+                      "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                      "tick": 4,
+                      "kind": "reply"
+                    },
+                    {
+                      "id": "w1-3-A",
+                      "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                      "tick": 3,
+                      "kind": "reply"
+                    },
+                    {
+                      "id": "w1-3-B",
+                      "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                      "tick": 4,
+                      "kind": "reply"
+                    },
+                    {
+                      "id": "w1-4-A",
+                      "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                      "tick": 3,
+                      "kind": "reply"
+                    },
+                    {
+                      "id": "w1-4-B",
+                      "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                      "tick": 4,
+                      "kind": "reply"
+                    },
+                    {
+                      "id": "w1-5-A",
+                      "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                      "tick": 3,
+                      "kind": "reply"
+                    },
+                    {
+                      "id": "w1-5-B",
+                      "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                      "tick": 4,
+                      "kind": "reply"
+                    },
+                    {
+                      "id": "w1-6-A",
+                      "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                      "tick": 3,
+                      "kind": "reply"
+                    },
+                    {
+                      "id": "w1-6-B",
+                      "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                      "tick": 4,
+                      "kind": "reply"
+                    },
+                    {
+                      "id": "w1-7-A",
+                      "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                      "tick": 3,
+                      "kind": "reply"
+                    },
+                    {
+                      "id": "w1-7-B",
+                      "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                      "tick": 4,
+                      "kind": "reply"
+                    },
+                    {
+                      "id": "w1-8-A",
+                      "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                      "tick": 3,
+                      "kind": "reply"
+                    },
+                    {
+                      "id": "w1-8-B",
+                      "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                      "tick": 4,
+                      "kind": "reply"
+                    },
+                    {
+                      "id": "w1-9-A",
+                      "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                      "tick": 3,
+                      "kind": "reply"
+                    },
+                    {
+                      "id": "w1-9-B",
+                      "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                      "tick": 4,
+                      "kind": "reply"
+                    }
+                  ],
+                  "costs": [
+                    {
+                      "id": "w1-0-A",
+                      "cents": 12
+                    },
+                    {
+                      "id": "w1-0-B",
+                      "cents": 12
+                    },
+                    {
+                      "id": "w1-1-A",
+                      "cents": 12
+                    },
+                    {
+                      "id": "w1-1-B",
+                      "cents": 12
+                    },
+                    {
+                      "id": "w1-2-A",
+                      "cents": 12
+                    },
+                    {
+                      "id": "w1-2-B",
+                      "cents": 12
+                    },
+                    {
+                      "id": "w1-3-A",
+                      "cents": 12
+                    },
+                    {
+                      "id": "w1-3-B",
+                      "cents": 12
+                    },
+                    {
+                      "id": "w1-4-A",
+                      "cents": 12
+                    },
+                    {
+                      "id": "w1-4-B",
+                      "cents": 12
+                    },
+                    {
+                      "id": "w1-5-A",
+                      "cents": 12
+                    },
+                    {
+                      "id": "w1-5-B",
+                      "cents": 12
+                    },
+                    {
+                      "id": "w1-6-A",
+                      "cents": 12
+                    },
+                    {
+                      "id": "w1-6-B",
+                      "cents": 12
+                    },
+                    {
+                      "id": "w1-7-A",
+                      "cents": 12
+                    },
+                    {
+                      "id": "w1-7-B",
+                      "cents": 12
+                    },
+                    {
+                      "id": "w1-8-A",
+                      "cents": 12
+                    },
+                    {
+                      "id": "w1-8-B",
+                      "cents": 12
+                    },
+                    {
+                      "id": "w1-9-A",
+                      "cents": 12
+                    },
+                    {
+                      "id": "w1-9-B",
+                      "cents": 12
+                    }
+                  ]
+                }
+              },
+              {
+                "width": 5,
+                "record_id": "accd738ac147da03a3c269f8c984ec6fff58d06ac88192e89488778419ad6336",
+                "manifest": {
+                  "image": "f14f25dab4274fe3770a9f2747ec8fe4068266e2de64c4e975d6e6b0011d6da5",
+                  "revision": "M1",
+                  "model": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+                  "tokenizer": "T1",
+                  "prompt": "38f5d92aa081a2dc8a4c7a855003a61f5f671805b8d959949c73035980029652",
+                  "settings": "max_seq=8",
+                  "policy": "R1"
+                },
+                "probe_version": "book06-22-v1",
+                "probe_ids": [
+                  "08N",
+                  "01N",
+                  "01P",
+                  "02N",
+                  "02P",
+                  "03N",
+                  "03P",
+                  "04N",
+                  "04P",
+                  "05N",
+                  "05P",
+                  "06N",
+                  "06P",
+                  "07N",
+                  "07H",
+                  "07P",
+                  "08P",
+                  "09N",
+                  "09H",
+                  "09P",
+                  "10N",
+                  "10P"
+                ],
+                "probe_changes": {},
+                "window": {
+                  "offers": [
+                    {
+                      "id": "w5-0-A",
+                      "bucket": 0,
+                      "tenant": "A",
+                      "arrival": 0
+                    },
+                    {
+                      "id": "w5-0-B",
+                      "bucket": 0,
+                      "tenant": "B",
+                      "arrival": 0
+                    },
+                    {
+                      "id": "w5-1-A",
+                      "bucket": 1,
+                      "tenant": "A",
+                      "arrival": 0
+                    },
+                    {
+                      "id": "w5-1-B",
+                      "bucket": 1,
+                      "tenant": "B",
+                      "arrival": 0
+                    },
+                    {
+                      "id": "w5-2-A",
+                      "bucket": 2,
+                      "tenant": "A",
+                      "arrival": 0
+                    },
+                    {
+                      "id": "w5-2-B",
+                      "bucket": 2,
+                      "tenant": "B",
+                      "arrival": 0
+                    },
+                    {
+                      "id": "w5-3-A",
+                      "bucket": 3,
+                      "tenant": "A",
+                      "arrival": 0
+                    },
+                    {
+                      "id": "w5-3-B",
+                      "bucket": 3,
+                      "tenant": "B",
+                      "arrival": 0
+                    },
+                    {
+                      "id": "w5-4-A",
+                      "bucket": 4,
+                      "tenant": "A",
+                      "arrival": 0
+                    },
+                    {
+                      "id": "w5-4-B",
+                      "bucket": 4,
+                      "tenant": "B",
+                      "arrival": 0
+                    },
+                    {
+                      "id": "w5-5-A",
+                      "bucket": 5,
+                      "tenant": "A",
+                      "arrival": 0
+                    },
+                    {
+                      "id": "w5-5-B",
+                      "bucket": 5,
+                      "tenant": "B",
+                      "arrival": 0
+                    },
+                    {
+                      "id": "w5-6-A",
+                      "bucket": 6,
+                      "tenant": "A",
+                      "arrival": 0
+                    },
+                    {
+                      "id": "w5-6-B",
+                      "bucket": 6,
+                      "tenant": "B",
+                      "arrival": 0
+                    },
+                    {
+                      "id": "w5-7-A",
+                      "bucket": 7,
+                      "tenant": "A",
+                      "arrival": 0
+                    },
+                    {
+                      "id": "w5-7-B",
+                      "bucket": 7,
+                      "tenant": "B",
+                      "arrival": 0
+                    },
+                    {
+                      "id": "w5-8-A",
+                      "bucket": 8,
+                      "tenant": "A",
+                      "arrival": 0
+                    },
+                    {
+                      "id": "w5-8-B",
+                      "bucket": 8,
+                      "tenant": "B",
+                      "arrival": 0
+                    },
+                    {
+                      "id": "w5-9-A",
+                      "bucket": 9,
+                      "tenant": "A",
+                      "arrival": 0
+                    },
+                    {
+                      "id": "w5-9-B",
+                      "bucket": 9,
+                      "tenant": "B",
+                      "arrival": 0
+                    }
+                  ],
+                  "terminals": [
+                    {
+                      "id": "w5-0-A",
+                      "bundle": "321ecef40c5706e9b656a37675bf3d6a418f8f14f20cd3543c291649d512727b",
+                      "tick": 3,
+                      "kind": "reply"
+                    },
+                    {
+                      "id": "w5-0-B",
+                      "bundle": "321ecef40c5706e9b656a37675bf3d6a418f8f14f20cd3543c291649d512727b",
+                      "tick": 4,
+                      "kind": "reply"
+                    },
+                    {
+                      "id": "w5-1-A",
+                      "bundle": "321ecef40c5706e9b656a37675bf3d6a418f8f14f20cd3543c291649d512727b",
+                      "tick": 3,
+                      "kind": "reply"
+                    },
+                    {
+                      "id": "w5-1-B",
+                      "bundle": "321ecef40c5706e9b656a37675bf3d6a418f8f14f20cd3543c291649d512727b",
+                      "tick": 4,
+                      "kind": "reply"
+                    },
+                    {
+                      "id": "w5-2-A",
+                      "bundle": "321ecef40c5706e9b656a37675bf3d6a418f8f14f20cd3543c291649d512727b",
+                      "tick": 3,
+                      "kind": "reply"
+                    },
+                    {
+                      "id": "w5-2-B",
+                      "bundle": "321ecef40c5706e9b656a37675bf3d6a418f8f14f20cd3543c291649d512727b",
+                      "tick": 4,
+                      "kind": "reply"
+                    },
+                    {
+                      "id": "w5-3-A",
+                      "bundle": "321ecef40c5706e9b656a37675bf3d6a418f8f14f20cd3543c291649d512727b",
+                      "tick": 3,
+                      "kind": "reply"
+                    },
+                    {
+                      "id": "w5-3-B",
+                      "bundle": "321ecef40c5706e9b656a37675bf3d6a418f8f14f20cd3543c291649d512727b",
+                      "tick": 4,
+                      "kind": "reply"
+                    },
+                    {
+                      "id": "w5-4-A",
+                      "bundle": "321ecef40c5706e9b656a37675bf3d6a418f8f14f20cd3543c291649d512727b",
+                      "tick": 3,
+                      "kind": "reply"
+                    },
+                    {
+                      "id": "w5-4-B",
+                      "bundle": "321ecef40c5706e9b656a37675bf3d6a418f8f14f20cd3543c291649d512727b",
+                      "tick": 4,
+                      "kind": "reply"
+                    },
+                    {
+                      "id": "w5-5-A",
+                      "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                      "tick": 3,
+                      "kind": "reply"
+                    },
+                    {
+                      "id": "w5-5-B",
+                      "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                      "tick": 4,
+                      "kind": "reply"
+                    },
+                    {
+                      "id": "w5-6-A",
+                      "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                      "tick": 3,
+                      "kind": "reply"
+                    },
+                    {
+                      "id": "w5-6-B",
+                      "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                      "tick": 4,
+                      "kind": "reply"
+                    },
+                    {
+                      "id": "w5-7-A",
+                      "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                      "tick": 3,
+                      "kind": "reply"
+                    },
+                    {
+                      "id": "w5-7-B",
+                      "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                      "tick": 4,
+                      "kind": "reply"
+                    },
+                    {
+                      "id": "w5-8-A",
+                      "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                      "tick": 3,
+                      "kind": "reply"
+                    },
+                    {
+                      "id": "w5-8-B",
+                      "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                      "tick": 4,
+                      "kind": "reply"
+                    },
+                    {
+                      "id": "w5-9-A",
+                      "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                      "tick": 3,
+                      "kind": "reply"
+                    },
+                    {
+                      "id": "w5-9-B",
+                      "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                      "tick": 4,
+                      "kind": "reply"
+                    }
+                  ],
+                  "costs": [
+                    {
+                      "id": "w5-0-A",
+                      "cents": 12
+                    },
+                    {
+                      "id": "w5-0-B",
+                      "cents": 12
+                    },
+                    {
+                      "id": "w5-1-A",
+                      "cents": 12
+                    },
+                    {
+                      "id": "w5-1-B",
+                      "cents": 12
+                    },
+                    {
+                      "id": "w5-2-A",
+                      "cents": 12
+                    },
+                    {
+                      "id": "w5-2-B",
+                      "cents": 12
+                    },
+                    {
+                      "id": "w5-3-A",
+                      "cents": 12
+                    },
+                    {
+                      "id": "w5-3-B",
+                      "cents": 12
+                    },
+                    {
+                      "id": "w5-4-A",
+                      "cents": 12
+                    },
+                    {
+                      "id": "w5-4-B",
+                      "cents": 12
+                    },
+                    {
+                      "id": "w5-5-A",
+                      "cents": 12
+                    },
+                    {
+                      "id": "w5-5-B",
+                      "cents": 12
+                    },
+                    {
+                      "id": "w5-6-A",
+                      "cents": 12
+                    },
+                    {
+                      "id": "w5-6-B",
+                      "cents": 12
+                    },
+                    {
+                      "id": "w5-7-A",
+                      "cents": 12
+                    },
+                    {
+                      "id": "w5-7-B",
+                      "cents": 12
+                    },
+                    {
+                      "id": "w5-8-A",
+                      "cents": 12
+                    },
+                    {
+                      "id": "w5-8-B",
+                      "cents": 12
+                    },
+                    {
+                      "id": "w5-9-A",
+                      "cents": 12
+                    },
+                    {
+                      "id": "w5-9-B",
+                      "cents": 12
+                    }
+                  ]
+                }
+              },
+              {
+                "width": 10,
+                "record_id": "accd738ac147da03a3c269f8c984ec6fff58d06ac88192e89488778419ad6336",
+                "manifest": {
+                  "image": "f14f25dab4274fe3770a9f2747ec8fe4068266e2de64c4e975d6e6b0011d6da5",
+                  "revision": "M1",
+                  "model": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+                  "tokenizer": "T1",
+                  "prompt": "38f5d92aa081a2dc8a4c7a855003a61f5f671805b8d959949c73035980029652",
+                  "settings": "max_seq=8",
+                  "policy": "R1"
+                },
+                "probe_version": "book06-22-v1",
+                "probe_ids": [
+                  "08N",
+                  "01N",
+                  "01P",
+                  "02N",
+                  "02P",
+                  "03N",
+                  "03P",
+                  "04N",
+                  "04P",
+                  "05N",
+                  "05P",
+                  "06N",
+                  "06P",
+                  "07N",
+                  "07H",
+                  "07P",
+                  "08P",
+                  "09N",
+                  "09H",
+                  "09P",
+                  "10N",
+                  "10P"
+                ],
+                "probe_changes": {},
+                "window": {
+                  "offers": [
+                    {
+                      "id": "w10-0-A",
+                      "bucket": 0,
+                      "tenant": "A",
+                      "arrival": 0
+                    },
+                    {
+                      "id": "w10-0-B",
+                      "bucket": 0,
+                      "tenant": "B",
+                      "arrival": 0
+                    },
+                    {
+                      "id": "w10-1-A",
+                      "bucket": 1,
+                      "tenant": "A",
+                      "arrival": 0
+                    },
+                    {
+                      "id": "w10-1-B",
+                      "bucket": 1,
+                      "tenant": "B",
+                      "arrival": 0
+                    },
+                    {
+                      "id": "w10-2-A",
+                      "bucket": 2,
+                      "tenant": "A",
+                      "arrival": 0
+                    },
+                    {
+                      "id": "w10-2-B",
+                      "bucket": 2,
+                      "tenant": "B",
+                      "arrival": 0
+                    },
+                    {
+                      "id": "w10-3-A",
+                      "bucket": 3,
+                      "tenant": "A",
+                      "arrival": 0
+                    },
+                    {
+                      "id": "w10-3-B",
+                      "bucket": 3,
+                      "tenant": "B",
+                      "arrival": 0
+                    },
+                    {
+                      "id": "w10-4-A",
+                      "bucket": 4,
+                      "tenant": "A",
+                      "arrival": 0
+                    },
+                    {
+                      "id": "w10-4-B",
+                      "bucket": 4,
+                      "tenant": "B",
+                      "arrival": 0
+                    },
+                    {
+                      "id": "w10-5-A",
+                      "bucket": 5,
+                      "tenant": "A",
+                      "arrival": 0
+                    },
+                    {
+                      "id": "w10-5-B",
+                      "bucket": 5,
+                      "tenant": "B",
+                      "arrival": 0
+                    },
+                    {
+                      "id": "w10-6-A",
+                      "bucket": 6,
+                      "tenant": "A",
+                      "arrival": 0
+                    },
+                    {
+                      "id": "w10-6-B",
+                      "bucket": 6,
+                      "tenant": "B",
+                      "arrival": 0
+                    },
+                    {
+                      "id": "w10-7-A",
+                      "bucket": 7,
+                      "tenant": "A",
+                      "arrival": 0
+                    },
+                    {
+                      "id": "w10-7-B",
+                      "bucket": 7,
+                      "tenant": "B",
+                      "arrival": 0
+                    },
+                    {
+                      "id": "w10-8-A",
+                      "bucket": 8,
+                      "tenant": "A",
+                      "arrival": 0
+                    },
+                    {
+                      "id": "w10-8-B",
+                      "bucket": 8,
+                      "tenant": "B",
+                      "arrival": 0
+                    },
+                    {
+                      "id": "w10-9-A",
+                      "bucket": 9,
+                      "tenant": "A",
+                      "arrival": 0
+                    },
+                    {
+                      "id": "w10-9-B",
+                      "bucket": 9,
+                      "tenant": "B",
+                      "arrival": 0
+                    }
+                  ],
+                  "terminals": [
+                    {
+                      "id": "w10-0-A",
+                      "bundle": "321ecef40c5706e9b656a37675bf3d6a418f8f14f20cd3543c291649d512727b",
+                      "tick": 3,
+                      "kind": "reply"
+                    },
+                    {
+                      "id": "w10-0-B",
+                      "bundle": "321ecef40c5706e9b656a37675bf3d6a418f8f14f20cd3543c291649d512727b",
+                      "tick": 4,
+                      "kind": "reply"
+                    },
+                    {
+                      "id": "w10-1-A",
+                      "bundle": "321ecef40c5706e9b656a37675bf3d6a418f8f14f20cd3543c291649d512727b",
+                      "tick": 3,
+                      "kind": "reply"
+                    },
+                    {
+                      "id": "w10-1-B",
+                      "bundle": "321ecef40c5706e9b656a37675bf3d6a418f8f14f20cd3543c291649d512727b",
+                      "tick": 4,
+                      "kind": "reply"
+                    },
+                    {
+                      "id": "w10-2-A",
+                      "bundle": "321ecef40c5706e9b656a37675bf3d6a418f8f14f20cd3543c291649d512727b",
+                      "tick": 3,
+                      "kind": "reply"
+                    },
+                    {
+                      "id": "w10-2-B",
+                      "bundle": "321ecef40c5706e9b656a37675bf3d6a418f8f14f20cd3543c291649d512727b",
+                      "tick": 4,
+                      "kind": "reply"
+                    },
+                    {
+                      "id": "w10-3-A",
+                      "bundle": "321ecef40c5706e9b656a37675bf3d6a418f8f14f20cd3543c291649d512727b",
+                      "tick": 3,
+                      "kind": "reply"
+                    },
+                    {
+                      "id": "w10-3-B",
+                      "bundle": "321ecef40c5706e9b656a37675bf3d6a418f8f14f20cd3543c291649d512727b",
+                      "tick": 4,
+                      "kind": "reply"
+                    },
+                    {
+                      "id": "w10-4-A",
+                      "bundle": "321ecef40c5706e9b656a37675bf3d6a418f8f14f20cd3543c291649d512727b",
+                      "tick": 3,
+                      "kind": "reply"
+                    },
+                    {
+                      "id": "w10-4-B",
+                      "bundle": "321ecef40c5706e9b656a37675bf3d6a418f8f14f20cd3543c291649d512727b",
+                      "tick": 4,
+                      "kind": "reply"
+                    },
+                    {
+                      "id": "w10-5-A",
+                      "bundle": "321ecef40c5706e9b656a37675bf3d6a418f8f14f20cd3543c291649d512727b",
+                      "tick": 3,
+                      "kind": "reply"
+                    },
+                    {
+                      "id": "w10-5-B",
+                      "bundle": "321ecef40c5706e9b656a37675bf3d6a418f8f14f20cd3543c291649d512727b",
+                      "tick": 4,
+                      "kind": "reply"
+                    },
+                    {
+                      "id": "w10-6-A",
+                      "bundle": "321ecef40c5706e9b656a37675bf3d6a418f8f14f20cd3543c291649d512727b",
+                      "tick": 3,
+                      "kind": "reply"
+                    },
+                    {
+                      "id": "w10-6-B",
+                      "bundle": "321ecef40c5706e9b656a37675bf3d6a418f8f14f20cd3543c291649d512727b",
+                      "tick": 4,
+                      "kind": "reply"
+                    },
+                    {
+                      "id": "w10-7-A",
+                      "bundle": "321ecef40c5706e9b656a37675bf3d6a418f8f14f20cd3543c291649d512727b",
+                      "tick": 3,
+                      "kind": "reply"
+                    },
+                    {
+                      "id": "w10-7-B",
+                      "bundle": "321ecef40c5706e9b656a37675bf3d6a418f8f14f20cd3543c291649d512727b",
+                      "tick": 4,
+                      "kind": "reply"
+                    },
+                    {
+                      "id": "w10-8-A",
+                      "bundle": "321ecef40c5706e9b656a37675bf3d6a418f8f14f20cd3543c291649d512727b",
+                      "tick": 3,
+                      "kind": "reply"
+                    },
+                    {
+                      "id": "w10-8-B",
+                      "bundle": "321ecef40c5706e9b656a37675bf3d6a418f8f14f20cd3543c291649d512727b",
+                      "tick": 4,
+                      "kind": "reply"
+                    },
+                    {
+                      "id": "w10-9-A",
+                      "bundle": "321ecef40c5706e9b656a37675bf3d6a418f8f14f20cd3543c291649d512727b",
+                      "tick": 3,
+                      "kind": "reply"
+                    },
+                    {
+                      "id": "w10-9-B",
+                      "bundle": "321ecef40c5706e9b656a37675bf3d6a418f8f14f20cd3543c291649d512727b",
+                      "tick": 4,
+                      "kind": "reply"
+                    }
+                  ],
+                  "costs": [
+                    {
+                      "id": "w10-0-A",
+                      "cents": 12
+                    },
+                    {
+                      "id": "w10-0-B",
+                      "cents": 12
+                    },
+                    {
+                      "id": "w10-1-A",
+                      "cents": 12
+                    },
+                    {
+                      "id": "w10-1-B",
+                      "cents": 12
+                    },
+                    {
+                      "id": "w10-2-A",
+                      "cents": 12
+                    },
+                    {
+                      "id": "w10-2-B",
+                      "cents": 12
+                    },
+                    {
+                      "id": "w10-3-A",
+                      "cents": 12
+                    },
+                    {
+                      "id": "w10-3-B",
+                      "cents": 12
+                    },
+                    {
+                      "id": "w10-4-A",
+                      "cents": 12
+                    },
+                    {
+                      "id": "w10-4-B",
+                      "cents": 12
+                    },
+                    {
+                      "id": "w10-5-A",
+                      "cents": 12
+                    },
+                    {
+                      "id": "w10-5-B",
+                      "cents": 12
+                    },
+                    {
+                      "id": "w10-6-A",
+                      "cents": 12
+                    },
+                    {
+                      "id": "w10-6-B",
+                      "cents": 12
+                    },
+                    {
+                      "id": "w10-7-A",
+                      "cents": 12
+                    },
+                    {
+                      "id": "w10-7-B",
+                      "cents": 12
+                    },
+                    {
+                      "id": "w10-8-A",
+                      "cents": 12
+                    },
+                    {
+                      "id": "w10-8-B",
+                      "cents": 12
+                    },
+                    {
+                      "id": "w10-9-A",
+                      "cents": 12
+                    },
+                    {
+                      "id": "w10-9-B",
+                      "cents": 12
+                    }
+                  ]
+                }
+              }
+            ],
+            "recovery": {
+              "manifest": {
+                "image": "f1a7e2ac0649d119c72320bad4e88c118f12d526bc13a4b3de24e980b8794e3d",
+                "model": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+                "policy": "R1",
+                "prompt": "fc9eb607c91880dc0f55b213fda2a4ce801e8fda2c2239bc2d4020d6e697a87c",
+                "revision": "M1",
+                "settings": "max_seq=8",
+                "tokenizer": "T1"
+              },
+              "ready": true,
+              "quality": true,
+              "window": {
+                "offers": [
+                  {
+                    "id": "base-0-A",
+                    "bucket": 0,
+                    "tenant": "A",
+                    "arrival": 0
+                  },
+                  {
+                    "id": "base-0-B",
+                    "bucket": 0,
+                    "tenant": "B",
+                    "arrival": 0
+                  },
+                  {
+                    "id": "base-1-A",
+                    "bucket": 1,
+                    "tenant": "A",
+                    "arrival": 0
+                  },
+                  {
+                    "id": "base-1-B",
+                    "bucket": 1,
+                    "tenant": "B",
+                    "arrival": 0
+                  },
+                  {
+                    "id": "base-2-A",
+                    "bucket": 2,
+                    "tenant": "A",
+                    "arrival": 0
+                  },
+                  {
+                    "id": "base-2-B",
+                    "bucket": 2,
+                    "tenant": "B",
+                    "arrival": 0
+                  },
+                  {
+                    "id": "base-3-A",
+                    "bucket": 3,
+                    "tenant": "A",
+                    "arrival": 0
+                  },
+                  {
+                    "id": "base-3-B",
+                    "bucket": 3,
+                    "tenant": "B",
+                    "arrival": 0
+                  },
+                  {
+                    "id": "base-4-A",
+                    "bucket": 4,
+                    "tenant": "A",
+                    "arrival": 0
+                  },
+                  {
+                    "id": "base-4-B",
+                    "bucket": 4,
+                    "tenant": "B",
+                    "arrival": 0
+                  },
+                  {
+                    "id": "base-5-A",
+                    "bucket": 5,
+                    "tenant": "A",
+                    "arrival": 0
+                  },
+                  {
+                    "id": "base-5-B",
+                    "bucket": 5,
+                    "tenant": "B",
+                    "arrival": 0
+                  },
+                  {
+                    "id": "base-6-A",
+                    "bucket": 6,
+                    "tenant": "A",
+                    "arrival": 0
+                  },
+                  {
+                    "id": "base-6-B",
+                    "bucket": 6,
+                    "tenant": "B",
+                    "arrival": 0
+                  },
+                  {
+                    "id": "base-7-A",
+                    "bucket": 7,
+                    "tenant": "A",
+                    "arrival": 0
+                  },
+                  {
+                    "id": "base-7-B",
+                    "bucket": 7,
+                    "tenant": "B",
+                    "arrival": 0
+                  },
+                  {
+                    "id": "base-8-A",
+                    "bucket": 8,
+                    "tenant": "A",
+                    "arrival": 0
+                  },
+                  {
+                    "id": "base-8-B",
+                    "bucket": 8,
+                    "tenant": "B",
+                    "arrival": 0
+                  },
+                  {
+                    "id": "base-9-A",
+                    "bucket": 9,
+                    "tenant": "A",
+                    "arrival": 0
+                  },
+                  {
+                    "id": "base-9-B",
+                    "bucket": 9,
+                    "tenant": "B",
+                    "arrival": 0
+                  }
+                ],
+                "terminals": [
+                  {
+                    "id": "base-0-A",
+                    "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                    "tick": 3,
+                    "kind": "reply"
+                  },
+                  {
+                    "id": "base-0-B",
+                    "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                    "tick": 4,
+                    "kind": "reply"
+                  },
+                  {
+                    "id": "base-1-A",
+                    "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                    "tick": 3,
+                    "kind": "reply"
+                  },
+                  {
+                    "id": "base-1-B",
+                    "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                    "tick": 4,
+                    "kind": "reply"
+                  },
+                  {
+                    "id": "base-2-A",
+                    "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                    "tick": 3,
+                    "kind": "reply"
+                  },
+                  {
+                    "id": "base-2-B",
+                    "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                    "tick": 4,
+                    "kind": "reply"
+                  },
+                  {
+                    "id": "base-3-A",
+                    "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                    "tick": 3,
+                    "kind": "reply"
+                  },
+                  {
+                    "id": "base-3-B",
+                    "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                    "tick": 4,
+                    "kind": "reply"
+                  },
+                  {
+                    "id": "base-4-A",
+                    "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                    "tick": 3,
+                    "kind": "reply"
+                  },
+                  {
+                    "id": "base-4-B",
+                    "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                    "tick": 4,
+                    "kind": "reply"
+                  },
+                  {
+                    "id": "base-5-A",
+                    "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                    "tick": 3,
+                    "kind": "reply"
+                  },
+                  {
+                    "id": "base-5-B",
+                    "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                    "tick": 4,
+                    "kind": "reply"
+                  },
+                  {
+                    "id": "base-6-A",
+                    "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                    "tick": 3,
+                    "kind": "reply"
+                  },
+                  {
+                    "id": "base-6-B",
+                    "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                    "tick": 4,
+                    "kind": "reply"
+                  },
+                  {
+                    "id": "base-7-A",
+                    "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                    "tick": 3,
+                    "kind": "reply"
+                  },
+                  {
+                    "id": "base-7-B",
+                    "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                    "tick": 4,
+                    "kind": "reply"
+                  },
+                  {
+                    "id": "base-8-A",
+                    "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                    "tick": 3,
+                    "kind": "reply"
+                  },
+                  {
+                    "id": "base-8-B",
+                    "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                    "tick": 4,
+                    "kind": "reply"
+                  },
+                  {
+                    "id": "base-9-A",
+                    "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                    "tick": 3,
+                    "kind": "reply"
+                  },
+                  {
+                    "id": "base-9-B",
+                    "bundle": "795a814ddc8c4beb19b2013c7c1bf7d9100c5db0e1ab91a3b735583fc5b918ee",
+                    "tick": 4,
+                    "kind": "reply"
+                  }
+                ],
+                "costs": [
+                  {
+                    "id": "base-0-A",
+                    "cents": 12
+                  },
+                  {
+                    "id": "base-0-B",
+                    "cents": 12
+                  },
+                  {
+                    "id": "base-1-A",
+                    "cents": 12
+                  },
+                  {
+                    "id": "base-1-B",
+                    "cents": 12
+                  },
+                  {
+                    "id": "base-2-A",
+                    "cents": 12
+                  },
+                  {
+                    "id": "base-2-B",
+                    "cents": 12
+                  },
+                  {
+                    "id": "base-3-A",
+                    "cents": 12
+                  },
+                  {
+                    "id": "base-3-B",
+                    "cents": 12
+                  },
+                  {
+                    "id": "base-4-A",
+                    "cents": 12
+                  },
+                  {
+                    "id": "base-4-B",
+                    "cents": 12
+                  },
+                  {
+                    "id": "base-5-A",
+                    "cents": 12
+                  },
+                  {
+                    "id": "base-5-B",
+                    "cents": 12
+                  },
+                  {
+                    "id": "base-6-A",
+                    "cents": 12
+                  },
+                  {
+                    "id": "base-6-B",
+                    "cents": 12
+                  },
+                  {
+                    "id": "base-7-A",
+                    "cents": 12
+                  },
+                  {
+                    "id": "base-7-B",
+                    "cents": 12
+                  },
+                  {
+                    "id": "base-8-A",
+                    "cents": 12
+                  },
+                  {
+                    "id": "base-8-B",
+                    "cents": 12
+                  },
+                  {
+                    "id": "base-9-A",
+                    "cents": 12
+                  },
+                  {
+                    "id": "base-9-B",
+                    "cents": 12
+                  }
+                ]
+              }
+            }
+          },
+          "variant": "clean_promote",
+          "sequence_id": "ch11-clean"
+        }
+      }
+    }
+  }
+}

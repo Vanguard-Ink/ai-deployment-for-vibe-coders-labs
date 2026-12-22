@@ -31,6 +31,16 @@ class TestCh04Bundle(unittest.TestCase):
         prev = dict(base, revision="M0")
         self.assertNotEqual(ch04_bundle.bundle_id(base), ch04_bundle.bundle_id(prev))
 
+    def test_payload_override_cannot_hide_actual_digest(self):
+        policy = {"revision": "R1", "chapters": {
+            "ch04": {"pins": ch04_bundle.PINS}}}
+        candidate = dict(label="sealed", catalog=ch04_bundle.RESOLVED,
+                         data="abd", overrides={"model": ch04_bundle.PINS["model"]})
+        result, _ = ch04_bundle.evaluate_case(candidate, policy, {"operating": True})
+        self.assertEqual(result["decision"], "BLOCK")
+        self.assertEqual(result["effects"], [])
+        self.assertEqual(result["metrics"]["manifest"]["model"], ch04_bundle.digest(b"abd"))
+
     def test_paper_and_campaign_reports(self):
         fixtures = common.load_fixtures()
         for mode in ("paper", "campaign"):

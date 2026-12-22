@@ -57,23 +57,34 @@ def choose(device, action, policy=POLICY):
     return "HOLD", "-", "NO_LOCAL_ROUTE", 0
 
 
-from .common import line, main, observation, require_fields
+from .common import line, main, observation, require_fields, string
 
 
 def evaluate_case(inputs, policy, state):
     require_fields(inputs, {"label", "device", "action"})
-    label, device, action = inputs["label"], inputs["device"], inputs["action"]
-    decision, route, reason, remote = choose(device, action, policy["chapters"]["ch03"])
+    label = string(inputs["label"])
+    device, action = inputs["device"], inputs["action"]
+    limits = dict(policy["chapters"]["ch03"], revision=policy["revision"])
+    decision, route, reason, remote = choose(device, action, limits)
+    scope = policy["context"]["tenant"] + "/" + policy["context"]["order"]
     if label == "naive":
+        if state.get("operating", False):
+            return observation("HOLD", "DEMO_ONLY", ["naive HOLD"]), state
         route = "ollama" if device["service_ready"] else "remote"
         remote = int(route == "remote")
         decision, reason = "ALLOW", "UNCHECKED"
         trace = [line(label, route, remote)]
     else:
+        if state.get("operating", False) and (
+                label not in ("service", "boundary") or scope != "A/O17"
+                or action != "draft"):
+            decision, route, reason, remote = "HOLD", "-", "SCOPE", 0
         trace = [line(label, decision, route, reason, remote)]
     effects = ["remote"] if remote else (["draft"] if decision == "ALLOW" else [])
     return observation(decision, reason, trace, route=route,
-                       effects=effects, metrics={"remote_sends": remote}), state
+                       effects=effects, metrics={"remote_sends": remote,
+                                                "scope": scope if effects else None,
+                                                "action": action}), state
 
 
 if __name__ == "__main__":

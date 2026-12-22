@@ -32,6 +32,16 @@ class TestCh08Scale(unittest.TestCase):
         self.assertEqual(remaining["A"], 1)
         self.assertEqual(remaining["B"], 5)
 
+    def test_extra_offer_unfinished_at_window_boundary_holds(self):
+        arrivals = [0, 0, 1, 1, 1]
+        terminals = [3, 4, 6, 7, 10]
+        passed, replies, tail, _, metrics = ch08_scale._load_analysis(arrivals, terminals)
+        self.assertFalse(passed)
+        self.assertEqual(replies, 4)
+        self.assertEqual(tail, 6)
+        self.assertEqual(metrics["offered"], 5)
+        self.assertEqual(len(metrics["unfinished"]), 1)
+
     def test_paper_and_campaign_reports(self):
         fixtures = common.load_fixtures()
         for mode in ("paper", "campaign"):

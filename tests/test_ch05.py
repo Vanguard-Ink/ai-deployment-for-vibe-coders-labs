@@ -41,6 +41,32 @@ class TestCh05Ready(unittest.TestCase):
         self.assertEqual(campaign["mismatches"], [])
         self.assertEqual(campaign["decision"], "ALLOW")
 
+    def test_readiness_requires_bound_response_and_replay_exposes_once(self):
+        policy = {"chapters": {"ch05": {"probe": ch05_ready.EXPECTED}}}
+        trusted = ch05_ready.TRUSTED
+        response = dict(trusted, final=True, checked=True)
+        events = [[tick, event, 1] for tick, event in enumerate(ch05_ready.ORDER)]
+        case = dict(events=events, probe=ch05_ready.PROBE, trusted=trusted,
+                    response=response)
+        result, next_state = ch05_ready.evaluate_case(
+            dict(case, events=events + [[4, "probes", 1]]), policy, {})
+        self.assertEqual(result["decision"], "ALLOW")
+        self.assertEqual(result["metrics"]["public_effects"], 1)
+        self.assertEqual(result["metrics"]["negative_effects"], 0)
+        self.assertEqual(result["effects"], ["draft"])
+        replay, _ = ch05_ready.evaluate_case(case, policy, next_state)
+        self.assertEqual(replay["metrics"]["public_effects"], 0)
+        self.assertEqual(replay["decision"], "HOLD")
+        without_scope = {key: value for key, value in trusted.items() if key != "scope"}
+        for changed in (dict(case, trusted=without_scope,
+                             response=dict(response, scope="B/O17")),
+                        dict(case, response=dict(response, scope="B/O17")),
+                        dict(case, trusted=dict(trusted, scope="B/O17"),
+                             response=dict(response, scope="B/O17"))):
+            result, _ = ch05_ready.evaluate_case(changed, policy, {"operating": True})
+            self.assertEqual(result["decision"], "HOLD")
+            self.assertEqual(result["metrics"]["public_effects"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()

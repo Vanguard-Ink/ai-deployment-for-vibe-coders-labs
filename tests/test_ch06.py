@@ -24,6 +24,21 @@ class TestCh06Batch(unittest.TestCase):
         self.assertEqual(result["X"], ("BLOCK", "-", 0))
         self.assertEqual(history[-1][2], 4)
 
+    def test_sequence_limit_and_cancelled_positive_roster_hold(self):
+        result, _, spent = ch06_batch.schedule("continuous", [("A", 5, 4)])
+        self.assertEqual(result["A"], ("BLOCK", "-", 0))
+        self.assertEqual(spent["A"], 0)
+        policy = {"chapters": {"ch06": {"blocks": 4, "slots": 2,
+                                        "tokens_per_block": 4, "max_seq": 8}}}
+        jobs = [list(job) for job in ch06_batch.JOBS]
+        case = dict(label="continuous", mode="continuous", jobs=jobs,
+                    cancels=[[0, rid] for rid, *_ in jobs])
+        result, _ = ch06_batch.evaluate_case(case, policy, {"operating": True})
+        self.assertEqual(result["decision"], "HOLD")
+        self.assertFalse(result["metrics"]["all_done"])
+        self.assertEqual(result["work"], 0)
+        self.assertEqual(result["metrics"]["final_free_blocks"], 4)
+
     def test_paper_and_campaign_reports(self):
         fixtures = common.load_fixtures()
         for mode in ("paper", "campaign"):

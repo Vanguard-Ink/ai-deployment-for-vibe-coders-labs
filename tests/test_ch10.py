@@ -29,6 +29,24 @@ class TestCh10Prompt(unittest.TestCase):
         self.assertEqual(rows["09H"], ("HOLD", "UNSUPPORTED", ()))
         self.assertEqual(rows["09P"], ("ALLOW", "SUPPORTED", ("Refund window: 14 days.",)))
 
+    def test_serving_slices_tail_ceiling_and_revision(self):
+        from copy import deepcopy
+        serving = ch10_prompt.serving_ok
+        self.assertFalse(serving({"A": (24,2)}, [3,4], 0, True, True))
+        self.assertFalse(serving({"A": (12,1),"B": (12,1)}, [3,7], 0, True, True))
+        self.assertTrue(serving({"A": (14,1),"B": (14,1)}, [3,6], 0, True, True))
+        self.assertFalse(serving({"A": (15,1),"B": (15,1)}, [3,6], 0, True, True))
+        self.assertFalse(serving({"A": (228,19),"B": (12,1)}, [3]*19+[99], 0, True, True))
+        fixtures = common.load_fixtures()
+        policy = deepcopy(fixtures["policy"])
+        inputs = fixtures["campaign"]["chapters"]["ch10"]["cases"][1]["inputs"]
+        policy["revision"] = "R2"
+        result, _ = ch10_prompt.evaluate_case(inputs, policy, {})
+        self.assertEqual(result["decision"], "HOLD")
+        self.assertIsNone(result["metrics"]["trial_record"])
+        with self.assertRaises(ValueError):
+            ch10_prompt._evaluate("missing", b"Draft for {tenant}.", 14, 4, [3,4])
+
     def test_paper_and_campaign_reports(self):
         fixtures = common.load_fixtures()
         for mode in ("paper", "campaign"):

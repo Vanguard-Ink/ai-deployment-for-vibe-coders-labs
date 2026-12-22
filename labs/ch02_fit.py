@@ -66,6 +66,13 @@ def evaluate_case(inputs, policy, state):
     rows, decision, chosen = evaluate(
         inputs["parameters"], inputs["other"], available, proposals,
         policy["context"]["days"])
+    if state.get("operating", False):
+        limits = policy["chapters"]["ch02"]
+        if (inputs["parameters"] != PARAMETERS
+                or inputs["other"] != limits["other_mib"]
+                or limits["formats"] != list(FORMATS)
+                or available != 8192 or chosen != 8):
+            decision, chosen = "HOLD", None
     trace = []
     if inputs["detail"] is True:
         old = weight_mib(inputs["parameters"], 16)
@@ -75,6 +82,8 @@ def evaluate_case(inputs, policy, state):
         raise ValueError("invalid detail")
     trace.append(line(available, decision, chosen))
     metrics = {"available_mib": available, "chosen_bits": chosen,
+               "parameters": inputs["parameters"],
+               "allowance_mib": sum(inputs["other"]),
                "representations": [dict(bits=b, weight_mib=w, total_mib=t,
                                         fits=f, quality=q)
                                    for b, w, t, f, q in rows]}

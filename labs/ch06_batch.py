@@ -3,6 +3,7 @@
 JOBS = [("A", 4, 4), ("B", 4, 1), ("C", 4, 1)]
 POOL = set(range(1, 5))
 SLOTS = 2
+MAX_SEQ = 8
 
 
 def blocks(prompt, output):
@@ -12,9 +13,11 @@ def blocks(prompt, output):
     return (prompt + output + 3) // 4
 
 
-def schedule(mode, jobs, cancels=()):
+def schedule(mode, jobs, cancels=(), max_seq=MAX_SEQ):
     if mode not in ("fixed", "continuous"):
         raise ValueError("invalid schedule")
+    if type(max_seq) is not int or max_seq <= 0:
+        raise ValueError("invalid sequence limit")
     free = POOL.copy()
     queue, active, result, history = [], {}, {}, []
     spent = {}
@@ -25,7 +28,7 @@ def schedule(mode, jobs, cancels=()):
         seen.add(rid)
         spent[rid] = 0
         need = blocks(prompt, output)
-        if need > len(POOL):
+        if prompt + output > max_seq or need > len(POOL):
             result[rid] = ("BLOCK", "-", 0)
         else:
             queue.append((rid, output, need))
@@ -37,7 +40,8 @@ def schedule(mode, jobs, cancels=()):
     def retire(rid, tick, reason):
         if rid in active:
             start, owned, left = active.pop(rid)
-            assert free.isdisjoint(owned)
+            if not free.isdisjoint(owned):
+                raise ValueError("duplicate block release")
             free.update(owned)
             result[rid] = (reason, start, tick)
 
@@ -66,9 +70,9 @@ def schedule(mode, jobs, cancels=()):
         all_blocks = list(free)
         for start, owned, left in active.values():
             all_blocks.extend(owned)
-        assert set(all_blocks) == POOL
-        assert len(all_blocks) == len(POOL)
-        assert len(active) <= SLOTS
+        if (set(all_blocks) != POOL or len(all_blocks) != len(POOL)
+                or len(active) > SLOTS):
+            raise ValueError("block or slot conservation failure")
         history.append((tick, "".join(active) or "-", len(free)))
         if not active and not queue:
             break
@@ -76,7 +80,8 @@ def schedule(mode, jobs, cancels=()):
             active[rid] = (start, owned, left - 1)
             spent[rid] += 1
         tick += 1
-    assert set(result) == seen and free == POOL
+    if set(result) != seen or free != POOL:
+        raise ValueError("unreconciled work or blocks")
     return result, history, spent
 
 
@@ -86,7 +91,10 @@ from .common import line, main, observation, require_fields
 def evaluate_case(inputs, policy, state):
     require_fields(inputs, {"label", "mode", "jobs", "cancels"})
     label = inputs["label"]
-    result, history, spent = schedule(inputs["mode"], inputs["jobs"], inputs["cancels"])
+    limits = policy["chapters"]["ch06"]
+    max_seq = limits.get("max_seq", MAX_SEQ)
+    result, history, spent = schedule(inputs["mode"], inputs["jobs"],
+                                      inputs["cancels"], max_seq)
     if label == "cancel":
         trace = [line("cancel", "A", *result["A"], "work", spent["A"]),
                  line("cancel", "final-free", history[-1][2])]
@@ -96,9 +104,22 @@ def evaluate_case(inputs, policy, state):
         trace = [line(label, "C", *result["C"])]
         trace.extend(line(*row) for row in history)
     decision = "BLOCK" if any(row[0] == "BLOCK" for row in result.values()) else "ALLOW"
+    completed = [rid for rid, row in result.items() if row[0] == "DONE"]
+    all_done = (len(completed) == len(inputs["jobs"])
+                and all(spent[rid] == output for rid, _, output in inputs["jobs"]))
+    if decision == "ALLOW" and label != "cancel" and not all_done:
+        decision = "HOLD"
+    if state.get("operating", False) and decision == "ALLOW":
+        if (inputs["label"] != "continuous" or inputs["mode"] != "continuous"
+                or not all_done or inputs["jobs"] != [list(job) for job in JOBS]
+                or max_seq != MAX_SEQ or limits["blocks"] != len(POOL)
+                or limits["slots"] != SLOTS or limits["tokens_per_block"] != 4):
+            decision = "HOLD"
     return observation(decision, "SCHEDULE", trace, work=sum(spent.values()),
                        metrics={"results": result, "history": history, "spent_tokens": spent,
-                                "final_free_blocks": history[-1][2]}), state
+                                "final_free_blocks": history[-1][2],
+                                "completed": completed, "all_done": all_done,
+                                "max_seq": max_seq}), state
 
 
 if __name__ == "__main__":

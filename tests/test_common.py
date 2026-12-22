@@ -1,6 +1,8 @@
 """Tests for labs.common fixture integrity, validation, and CLI contracts."""
 
 import json
+import re
+from copy import deepcopy
 import shutil
 import subprocess
 import sys
@@ -29,7 +31,7 @@ MODULES = [
 class TestCommonFixtures(unittest.TestCase):
     def test_manifest_and_fixtures_load_cleanly(self):
         data = common.load_fixtures()
-        self.assertEqual(set(data), {"paper", "campaign", "policy"})
+        self.assertEqual(set(data), {"paper", "campaign", "policy", "cases", "expected"})
         self.assertEqual(data["policy"]["schema"], 1)
 
     def test_duplicate_key_rejected(self):
@@ -99,15 +101,15 @@ class TestCommonFixtures(unittest.TestCase):
                 with self.subTest(module=module, mode=mode):
                     p1 = subprocess.run(
                         [sys.executable, "-B", "-m", module, "--case", mode, "--json"],
-                        cwd=REPO, capture_output=True, text=True,
+                        cwd=REPO, capture_output=True,
                     )
                     p2 = subprocess.run(
                         [sys.executable, "-B", "-m", module, "--case", mode, "--json"],
-                        cwd=REPO, capture_output=True, text=True,
+                        cwd=REPO, capture_output=True,
                     )
                     self.assertEqual(p1.returncode, 0, p1.stderr)
                     self.assertEqual(p1.stdout, p2.stdout)
-                    self.assertTrue(p1.stdout.endswith("\n"))
+                    self.assertTrue(p1.stdout.endswith(b"\n"))
                     report = json.loads(p1.stdout)
                     self.assertEqual(report["chapter"], chapter)
                     self.assertEqual(report["mode"], mode)
@@ -115,10 +117,63 @@ class TestCommonFixtures(unittest.TestCase):
 
                     ptxt = subprocess.run(
                         [sys.executable, "-B", "-m", module, "--case", mode],
-                        cwd=REPO, capture_output=True, text=True,
+                        cwd=REPO, capture_output=True,
                     )
                     self.assertEqual(ptxt.returncode, 0, ptxt.stderr)
-                    self.assertEqual(ptxt.stdout, common.render_text(report))
+                    self.assertEqual(ptxt.stdout, common.render_text(report).encode("utf-8"))
+                    self.assertNotIn(b"\r", p1.stdout)
+                    self.assertNotIn(b"\r", ptxt.stdout)
+
+    def test_structured_expected_mutations_and_sequence_state(self):
+        fixtures = common.load_fixtures()
+        spec = fixtures["paper"]["chapters"]["ch01"]
+        case = spec["cases"][0]
+        cid = case["id"]
+        original = spec["expected"][cid]
+        # Same printed trace, different work/effect still fails.
+        for key, value in (("work", original["work"] + 1),
+                           ("effects", original["effects"] + ["extra"])):
+            modified = deepcopy(fixtures)
+            def evaluator(inputs, policy, state):
+                from labs.ch01_placement import evaluate_case
+                result, state = evaluate_case(inputs, policy, state)
+                if inputs == case["inputs"]:
+                    result[key] = value
+                return result, state
+            report = common.run_chapter("ch01", "paper", modified, evaluator)
+            self.assertIn(cid, report["mismatches"])
+            self.assertEqual(report["decision"], "HOLD")
+
+        with self.assertRaises(common.FixtureError):
+            common.validate_observation(dict(original, audit={"raw_prompt": "secret"}))
+
+        # The state returned by one step is the input of the next step.
+        mini = deepcopy(fixtures)
+        spec = mini["paper"]["chapters"]["ch01"]
+        for case in spec["cases"]:
+            case["sequence_id"] = "single-sequence"
+        counters = []
+        def evaluator(inputs, policy, state):
+            from labs.ch01_placement import evaluate_case
+            counters.append(state.get("step", 0))
+            result, _ = evaluate_case(inputs, policy, {})
+            return result, {"step": state.get("step", 0) + 1}
+        common.run_chapter("ch01", "paper", mini, evaluator)
+        self.assertEqual(counters, list(range(len(spec["cases"]))))
+
+    def test_manuscript_paper_raw_bytes_when_available(self):
+        chapters = REPO.parent / "chapters"
+        if not chapters.is_dir():
+            self.skipTest("manuscript is outside the standalone checkout")
+        for chapter, module in MODULES:
+            with self.subTest(chapter=chapter):
+                source = next(chapters.glob(chapter + "-*.md")).read_text(encoding="utf-8")
+                traces = re.findall(r"```text\n(.*?)```", source, flags=re.S)
+                self.assertEqual(len(traces), 1)
+                proc = subprocess.run([sys.executable, "-B", "-m", module, "--case", "paper"],
+                                      cwd=REPO, capture_output=True)
+                self.assertEqual(proc.returncode, 0, proc.stderr)
+                self.assertEqual(proc.stdout, traces[0].encode("utf-8"))
 
 
 if __name__ == "__main__":

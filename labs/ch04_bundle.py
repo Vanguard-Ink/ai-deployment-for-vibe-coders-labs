@@ -69,18 +69,26 @@ def check(manifest, pins):
     return "ALLOW", "load"
 
 
-from .common import line, main, observation, require_fields
+from .common import line, main, observation, require_fields, string
 
 
 def evaluate_case(inputs, policy, state):
     require_fields(inputs, {"label", "catalog", "data", "overrides"})
-    label = inputs["label"]
+    label = string(inputs["label"])
     pins = policy["chapters"]["ch04"]["pins"]
     manifest = resolve(LABELS, inputs["catalog"], inputs["data"].encode("utf-8"))
-    require_fields(inputs["overrides"], set(inputs["overrides"]) & set(pins))
-    manifest.update(inputs["overrides"])
     decision, reason = check(manifest, pins)
-    if label == "naive":
+    require_fields(inputs["overrides"], set(inputs["overrides"]) & set(pins))
+    # The resolved manifest is the evidence. An override can never
+    # replace a field calculated from the final bytes or catalog.
+    if inputs["overrides"]:
+        decision, reason = "BLOCK", "OVERRIDE"
+    if manifest["policy"] != policy["revision"]:
+        decision, reason = "BLOCK", "policy"
+    if state.get("operating", False) and label != "sealed":
+        decision, reason = "HOLD", "DEMO_ONLY"
+        trace = [line(label, decision, reason)]
+    elif label == "naive":
         decision, reason = "ALLOW", "UNCHECKED"
         trace = [line(label, "LOAD", manifest["revision"])]
     elif label == "addressable":
@@ -95,6 +103,7 @@ def evaluate_case(inputs, policy, state):
     return observation(decision, reason, trace,
                        effects=["load"] if decision == "ALLOW" else [],
                        metrics={"bundle_id": bundle_id(manifest),
+                                "manifest": manifest,
                                 "revision": manifest["revision"]}), state
 
 

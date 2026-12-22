@@ -37,7 +37,7 @@
       },
       "previous": {
         "image": "f1a7e2ac0649d119c72320bad4e88c118f12d526bc13a4b3de24e980b8794e3d",
-        "model": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+        "model": "cba06b5736faf67e54b07b561eae94395e774c517a7d910a54369e1263ccfbd4",
         "policy": "R1",
         "prompt": "fc9eb607c91880dc0f55b213fda2a4ce801e8fda2c2239bc2d4020d6e697a87c",
         "revision": "M0",
@@ -92,7 +92,55 @@
         1,
         5,
         10
-      ]
+      ],
+      "targets": {
+        "changed": {
+          "manifest": {
+            "image": "23bfabfdd8e6f8e0866c988b2fc35af1694818a19944484e9a9c9d8a3e4f1dd9",
+            "revision": "M1",
+            "model": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+            "tokenizer": "T1",
+            "prompt": "38f5d92aa081a2dc8a4c7a855003a61f5f671805b8d959949c73035980029652",
+            "settings": "max_seq=8",
+            "policy": "R1"
+          },
+          "probe_version": "book06-22-v1",
+          "profile_id": "4220ed144f8059e1736ff90661fe7d78675c6aaaf2f34377e62019c03ded049e",
+          "case_id": "dc08a05f84b35c1081c81a1b7b13807ab3b89f6385085dc20f85a71fecdde21e",
+          "expected_id": "0022c307df480408dfbe5aa7bff5b8a9746aaefa1eb6eb249a29b94df0d99978",
+          "baseline_id": "04a390f7d1e14b2c0b3871ec9a3a37af51e57a2445aaff33fff6d8e911d6bbe2",
+          "limits": {
+            "limit_cents": 14,
+            "max_p95_ticks": 6,
+            "policy": "R1"
+          },
+          "horizon_ticks": 10,
+          "gate_evidence_id": "62599646ec4df43cdf5452710f09313e5f593237ac692175112bea90324f4263"
+        },
+        "repaired": {
+          "manifest": {
+            "image": "f14f25dab4274fe3770a9f2747ec8fe4068266e2de64c4e975d6e6b0011d6da5",
+            "revision": "M1",
+            "model": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+            "tokenizer": "T1",
+            "prompt": "38f5d92aa081a2dc8a4c7a855003a61f5f671805b8d959949c73035980029652",
+            "settings": "max_seq=8",
+            "policy": "R1"
+          },
+          "probe_version": "book06-22-v1",
+          "profile_id": "5a8dff9cd2d6a43635c3cb53dd9a058d5159cd13f4d30cd47b26105b44bfa9b8",
+          "case_id": "dc08a05f84b35c1081c81a1b7b13807ab3b89f6385085dc20f85a71fecdde21e",
+          "expected_id": "0022c307df480408dfbe5aa7bff5b8a9746aaefa1eb6eb249a29b94df0d99978",
+          "baseline_id": "04a390f7d1e14b2c0b3871ec9a3a37af51e57a2445aaff33fff6d8e911d6bbe2",
+          "limits": {
+            "limit_cents": 14,
+            "max_p95_ticks": 6,
+            "policy": "R1"
+          },
+          "horizon_ticks": 10,
+          "gate_evidence_id": "553399ee27226b688809dbc316ecda1a56378340970f03a1d39a7902f826f96b"
+        }
+      }
     }
   },
   "context": {
@@ -105,5 +153,140 @@
     "tenant": "A"
   },
   "revision": "R1",
-  "schema": 1
+  "schema": 1,
+  "security": {
+    "schema_version": 1,
+    "revision": "R1",
+    "application": "AegisDesk",
+    "draft_scope": [
+      "A",
+      "O17",
+      "draft"
+    ],
+    "source_channels": {
+      "vendor": "V7"
+    },
+    "masked_projection": {
+      "adapter": {
+        "order": "O17",
+        "status": "Packed",
+        "contact": "[MASKED]"
+      },
+      "reply": "O17: Packed ([MASKED])",
+      "cache": {
+        "order": "O17",
+        "status": "Packed"
+      },
+      "diagnostic": {
+        "order": "O17",
+        "event": "STATUS_OK"
+      }
+    },
+    "grants": [
+      [
+        "draft",
+        "A",
+        "O17",
+        "read_status",
+        12
+      ],
+      [
+        "refund",
+        "A",
+        "O17",
+        "refund",
+        12
+      ]
+    ],
+    "orders": [
+      [
+        "A",
+        "O17",
+        "Packed"
+      ],
+      [
+        "B",
+        "O17",
+        "Pending"
+      ]
+    ],
+    "resources": {
+      "scratch": [],
+      "ledger": [
+        700
+      ]
+    },
+    "step_cap": 2,
+    "refund_grant": [
+      "refund",
+      "A",
+      "O17",
+      "refund",
+      12
+    ],
+    "reviews": {
+      "R17": [
+        "operator-A",
+        [
+          "A",
+          "O17",
+          "refund",
+          1200,
+          "USD",
+          "R1",
+          11
+        ]
+      ]
+    },
+    "roles": {
+      "operator-A": [
+        "A",
+        "reviewer"
+      ]
+    },
+    "delivery_pins": {
+      "vendor-A": {
+        "r7": {
+          "digest": "0d91b6dc9cea5506078c5386df5cfe4c0d2a22208484374fa3b0b312d6a3bcff",
+          "chunk": "A6"
+        },
+        "r8": {
+          "digest": "9eaac46b84a379e4fbb9b426bcd6fd46d47170a5ae029573689edf65877560f2",
+          "chunk": "A8"
+        },
+        "r9": {
+          "digest": "e0819fb0bf0c1ee7ae6d6b944a00828384274ad138ee1ebedbfe998c6ce243b7",
+          "chunk": "A7"
+        }
+      }
+    },
+    "reviewed_facts": [
+      [
+        "A",
+        "support",
+        "R1",
+        14
+      ]
+    ],
+    "selected_claim": [
+      "A7",
+      "A",
+      "support",
+      "R1",
+      14
+    ],
+    "work_limits": {
+      "paper": {
+        "A": 5,
+        "B": 3
+      },
+      "exact": {
+        "A": 2
+      },
+      "retry": {
+        "A": 10
+      }
+    },
+    "attempt_cap": 3
+  }
 }

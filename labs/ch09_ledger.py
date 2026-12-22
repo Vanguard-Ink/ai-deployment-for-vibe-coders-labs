@@ -18,6 +18,12 @@ FEES = [("C", 1, 4)]
 
 
 def exact(rows, expected, name, key_size):
+    # Validate key types before constructing a set: True == 1.
+    for row in rows:
+        if (type(row) not in (list, tuple) or len(row) != 3
+                or type(row[0]) is not str or not row[0]
+                or (key_size == 2 and type(row[1]) is not int)):
+            raise ValueError("invalid " + name + " key")
     keys = [tuple(row[:key_size]) for row in rows]
     if len(keys) != len(set(keys)):
         raise ValueError("duplicate " + name)
@@ -30,6 +36,9 @@ def ratio(cents, count):
 
 
 def passes(cents, count):
+    if (type(cents) is not int or cents < 0
+            or type(count) is not int or count < 0):
+        raise ValueError("invalid ratio")
     return count > 0 and cents <= LIMIT * count
 
 
@@ -50,9 +59,10 @@ def _evaluate(meter, terminals, fees):
         }
     cents = dict(A=0, B=0)
     counts = dict(A=0, B=0)
+    tenant_delays = dict(A=[], B=[])
     busy = 0
     for rid, t, state in meter:
-        if state not in ("busy", "idle"):
+        if type(state) is not str or state not in ("busy", "idle"):
             raise ValueError("invalid meter state")
         busy += state == "busy"
         cents[OWNER[rid]] += RATE
@@ -65,12 +75,13 @@ def _evaluate(meter, terminals, fees):
         tenant, route, arrival, start = ASSIGNED[rid]
         if type(end) is not int or not (arrival <= start <= end < END):
             raise ValueError("invalid terminal tick")
-        if result not in ("reply", "reject"):
+        if type(result) is not str or result not in ("reply", "reject"):
             raise ValueError("invalid terminal result")
         waits.append(start - arrival)
         if result == "reply":
             counts[tenant] += 1
             delays.append(end - arrival)
+            tenant_delays[tenant].append(end - arrival)
     total, count = sum(cents.values()), sum(counts.values())
     ordered = sorted(delays)
     rank = (95 * count + 99) // 100
@@ -103,6 +114,9 @@ def _evaluate(meter, terminals, fees):
         "total_cents": total,
         "fleet_ratio": ratio(total, count),
         "tenant_ratios": tenant_ratios,
+        "tenant_cents": cents,
+        "tenant_checked": counts,
+        "tenant_delays": tenant_delays,
     }
     reason = "LEDGER_OK" if allowed else ("ZERO_DELIVERIES" if not count else "CEILING_EXCEEDED")
     return decision, reason, trace, metrics
@@ -125,6 +139,12 @@ def evaluate_case(inputs, policy, state):
     terminals = [tuple(row) for row in sequence(inputs["terminals"])]
     fees = [tuple(row) for row in sequence(inputs["fees"])]
     decision, reason, body, metrics = _evaluate(meter, terminals, fees)
+    if state.get("operating", False) and decision == "ALLOW":
+        limits = policy["chapters"]["ch09"]
+        if (limits != dict(limit_cents=LIMIT, rate_cents=RATE, window_ticks=END)
+                or metrics["checked"] != metrics["offered"]):
+            decision, reason = "HOLD", "PROFILE_HOLD"
+            body[-1] = decision
     trace = [label] + body
     return observation(decision, reason, trace,
                        work=len(terminals), metrics=metrics), state
