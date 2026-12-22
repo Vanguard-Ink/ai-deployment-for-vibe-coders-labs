@@ -1,0 +1,9 @@
+[project]
+name = "ai-deployment-for-vibe-coders-labs"
+version = "1.0.0"
+description = "Offline Python 3.11+ standard-library companion labs for AI Deployment for Vibe Coders by Nathan Tran"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Nathan Tran"}]
+requires-python = ">=3.11"
+dependencies = []

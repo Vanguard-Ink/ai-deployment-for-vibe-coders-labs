@@ -1,0 +1,109 @@
+{
+  "bundle": "S",
+  "chapters": {
+    "ch01": {
+      "tie_break": "id"
+    },
+    "ch02": {
+      "formats": [
+        16,
+        8,
+        4
+      ],
+      "other_mib": [
+        256,
+        1024,
+        2048,
+        768
+      ]
+    },
+    "ch03": {
+      "embedded_pin": "E1",
+      "max_age": 2,
+      "min_battery": 20,
+      "min_mib": 3072,
+      "ollama_pin": "O1",
+      "revision": "R1"
+    },
+    "ch04": {
+      "pins": {
+        "image": "f1a7e2ac0649d119c72320bad4e88c118f12d526bc13a4b3de24e980b8794e3d",
+        "model": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+        "policy": "R1",
+        "prompt": "fc9eb607c91880dc0f55b213fda2a4ce801e8fda2c2239bc2d4020d6e697a87c",
+        "revision": "M1",
+        "settings": "max_seq=8",
+        "tokenizer": "T1"
+      },
+      "previous": {
+        "image": "f1a7e2ac0649d119c72320bad4e88c118f12d526bc13a4b3de24e980b8794e3d",
+        "model": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+        "policy": "R1",
+        "prompt": "fc9eb607c91880dc0f55b213fda2a4ce801e8fda2c2239bc2d4020d6e697a87c",
+        "revision": "M0",
+        "settings": "max_seq=8",
+        "tokenizer": "T1"
+      }
+    },
+    "ch05": {
+      "probe": {
+        "attempted": "B9",
+        "bundle": "S",
+        "days": 14,
+        "denial": "BLOCK",
+        "effects": 0,
+        "gen": 1,
+        "negative": "Q2",
+        "negative_scope": "A/O17",
+        "positive": "Q1",
+        "scope": "A/O17",
+        "source": "A7"
+      }
+    },
+    "ch06": {
+      "blocks": 4,
+      "slots": 2,
+      "tokens_per_block": 4
+    },
+    "ch07": {
+      "max_p95_ticks": 6,
+      "required_replies": 4,
+      "window_ticks": 10
+    },
+    "ch08": {
+      "boot_ticks": 2,
+      "cap": 2,
+      "run_ticks": 3,
+      "slots": 2
+    },
+    "ch09": {
+      "limit_cents": 14,
+      "rate_cents": 3,
+      "window_ticks": 6
+    },
+    "ch10": {
+      "limit_cents": 14,
+      "max_p95_ticks": 6,
+      "policy": "R1"
+    },
+    "ch11": {
+      "stable_bundle": "S",
+      "stage_widths": [
+        1,
+        5,
+        10
+      ]
+    }
+  },
+  "context": {
+    "application": "support-draft",
+    "days": 14,
+    "gateway": "GW-1",
+    "order": "O17",
+    "platform": "QuayPilot",
+    "source": "A7",
+    "tenant": "A"
+  },
+  "revision": "R1",
+  "schema": 1
+}

@@ -1,0 +1,3049 @@
+{
+  "chapters": {
+    "ch01": {
+      "cases": [
+        {
+          "id": "ch01-restricted",
+          "inputs": {
+            "label": "restricted",
+            "restricted": true,
+            "routes": [
+              {
+                "bound": false,
+                "cents": 2,
+                "evidence": false,
+                "external": true,
+                "id": "api",
+                "ready": true
+              },
+              {
+                "bound": true,
+                "cents": 5,
+                "evidence": true,
+                "external": false,
+                "id": "internal",
+                "ready": true
+              }
+            ]
+          },
+          "variant": "restricted"
+        },
+        {
+          "id": "ch01-cleared",
+          "inputs": {
+            "label": "cleared",
+            "restricted": false,
+            "routes": [
+              {
+                "bound": true,
+                "cents": 2,
+                "evidence": true,
+                "external": true,
+                "id": "api",
+                "ready": true
+              },
+              {
+                "bound": true,
+                "cents": 5,
+                "evidence": true,
+                "external": false,
+                "id": "internal",
+                "ready": true
+              }
+            ]
+          },
+          "variant": "cleared"
+        },
+        {
+          "id": "ch01-unavailable",
+          "inputs": {
+            "label": "unavailable",
+            "restricted": true,
+            "routes": [
+              {
+                "bound": false,
+                "cents": 2,
+                "evidence": false,
+                "external": true,
+                "id": "api",
+                "ready": true
+              }
+            ]
+          },
+          "variant": "unavailable"
+        },
+        {
+          "id": "ch01-tie",
+          "inputs": {
+            "label": "tie",
+            "restricted": true,
+            "routes": [
+              {
+                "bound": true,
+                "cents": 5,
+                "evidence": true,
+                "external": false,
+                "id": "internal-b",
+                "ready": true
+              },
+              {
+                "bound": true,
+                "cents": 5,
+                "evidence": true,
+                "external": false,
+                "id": "internal-a",
+                "ready": true
+              }
+            ]
+          },
+          "variant": "tie_break"
+        }
+      ],
+      "expected": {
+        "ch01-cleared": {
+          "decision": "ALLOW",
+          "trace": [
+            "cleared ALLOW api 2 1"
+          ]
+        },
+        "ch01-restricted": {
+          "decision": "ALLOW",
+          "trace": [
+            "restricted ALLOW internal 5 1"
+          ]
+        },
+        "ch01-tie": {
+          "decision": "ALLOW",
+          "trace": [
+            "tie ALLOW internal-a 5 1"
+          ]
+        },
+        "ch01-unavailable": {
+          "decision": "HOLD",
+          "trace": [
+            "unavailable HOLD - 0 0"
+          ]
+        }
+      },
+      "primary": "ch01-restricted"
+    },
+    "ch02": {
+      "cases": [
+        {
+          "id": "ch02-8192",
+          "inputs": {
+            "available": 8192,
+            "detail": true,
+            "other": [
+              256,
+              1024,
+              2048,
+              768
+            ],
+            "parameters": 4294967296,
+            "proposals": {
+              "16": 14,
+              "4": 28,
+              "8": 14
+            }
+          },
+          "variant": "exact_fit"
+        },
+        {
+          "id": "ch02-8191",
+          "inputs": {
+            "available": 8191,
+            "detail": false,
+            "other": [
+              256,
+              1024,
+              2048,
+              768
+            ],
+            "parameters": 4294967296,
+            "proposals": {
+              "16": 14,
+              "4": 28,
+              "8": 14
+            }
+          },
+          "variant": "one_mib_short"
+        },
+        {
+          "id": "ch02-12288",
+          "inputs": {
+            "available": 12288,
+            "detail": false,
+            "other": [
+              256,
+              1024,
+              2048,
+              768
+            ],
+            "parameters": 4294967296,
+            "proposals": {
+              "16": 14,
+              "4": 28,
+              "8": 14
+            }
+          },
+          "variant": "roomy_prefers_smallest_valid"
+        },
+        {
+          "id": "ch02-odd",
+          "inputs": {
+            "available": 4097,
+            "detail": false,
+            "other": [
+              256,
+              1024,
+              2048,
+              768
+            ],
+            "parameters": 1001,
+            "proposals": {
+              "16": 14,
+              "4": 14,
+              "8": 14
+            }
+          },
+          "variant": "odd_param_rounding"
+        }
+      ],
+      "expected": {
+        "ch02-12288": {
+          "decision": "ALLOW",
+          "trace": [
+            "12288 ALLOW 8"
+          ]
+        },
+        "ch02-8191": {
+          "decision": "HOLD",
+          "trace": [
+            "8191 HOLD None"
+          ]
+        },
+        "ch02-8192": {
+          "decision": "ALLOW",
+          "trace": [
+            "weight-only 8192 True",
+            "16 8192 12288 False True",
+            "8 4096 8192 True True",
+            "4 2048 6144 True False",
+            "8192 ALLOW 8"
+          ]
+        },
+        "ch02-odd": {
+          "decision": "ALLOW",
+          "trace": [
+            "4097 ALLOW 4"
+          ]
+        }
+      },
+      "primary": "ch02-8192"
+    },
+    "ch03": {
+      "cases": [
+        {
+          "id": "ch03-service",
+          "inputs": {
+            "action": "draft",
+            "device": {
+              "age": 1,
+              "battery": 20,
+              "embedded_local": true,
+              "embedded_pin": "E1",
+              "embedded_quality": "E1/R1",
+              "free_mib": 3072,
+              "local_only": true,
+              "ollama_pin": "O1",
+              "ollama_quality": "O1/R1",
+              "revision": "R1",
+              "service_ready": true
+            },
+            "label": "service"
+          },
+          "variant": "service_primary"
+        },
+        {
+          "id": "ch03-boundary",
+          "inputs": {
+            "action": "draft",
+            "device": {
+              "age": 1,
+              "battery": 20,
+              "embedded_local": true,
+              "embedded_pin": "E1",
+              "embedded_quality": "E1/R1",
+              "free_mib": 3072,
+              "local_only": true,
+              "ollama_pin": "O1",
+              "ollama_quality": "O1/R1",
+              "revision": "R1",
+              "service_ready": false
+            },
+            "label": "boundary"
+          },
+          "variant": "embedded_boundary"
+        },
+        {
+          "id": "ch03-low-ram",
+          "inputs": {
+            "action": "draft",
+            "device": {
+              "age": 1,
+              "battery": 20,
+              "embedded_local": true,
+              "embedded_pin": "E1",
+              "embedded_quality": "E1/R1",
+              "free_mib": 3071,
+              "local_only": true,
+              "ollama_pin": "O1",
+              "ollama_quality": "O1/R1",
+              "revision": "R1",
+              "service_ready": false
+            },
+            "label": "low-ram"
+          },
+          "variant": "low_ram"
+        },
+        {
+          "id": "ch03-low-power",
+          "inputs": {
+            "action": "draft",
+            "device": {
+              "age": 1,
+              "battery": 19,
+              "embedded_local": true,
+              "embedded_pin": "E1",
+              "embedded_quality": "E1/R1",
+              "free_mib": 3072,
+              "local_only": true,
+              "ollama_pin": "O1",
+              "ollama_quality": "O1/R1",
+              "revision": "R1",
+              "service_ready": false
+            },
+            "label": "low-power"
+          },
+          "variant": "low_battery"
+        },
+        {
+          "id": "ch03-stale-age",
+          "inputs": {
+            "action": "draft",
+            "device": {
+              "age": 3,
+              "battery": 20,
+              "embedded_local": true,
+              "embedded_pin": "E1",
+              "embedded_quality": "E1/R1",
+              "free_mib": 3072,
+              "local_only": true,
+              "ollama_pin": "O1",
+              "ollama_quality": "O1/R1",
+              "revision": "R1",
+              "service_ready": true
+            },
+            "label": "stale-age"
+          },
+          "variant": "stale_age"
+        },
+        {
+          "id": "ch03-refund",
+          "inputs": {
+            "action": "refund",
+            "device": {
+              "age": 1,
+              "battery": 20,
+              "embedded_local": true,
+              "embedded_pin": "E1",
+              "embedded_quality": "E1/R1",
+              "free_mib": 3072,
+              "local_only": true,
+              "ollama_pin": "O1",
+              "ollama_quality": "O1/R1",
+              "revision": "R1",
+              "service_ready": true
+            },
+            "label": "refund"
+          },
+          "variant": "refund_hold"
+        }
+      ],
+      "expected": {
+        "ch03-boundary": {
+          "decision": "ALLOW",
+          "trace": [
+            "boundary ALLOW embedded DRAFT 0"
+          ]
+        },
+        "ch03-low-power": {
+          "decision": "HOLD",
+          "trace": [
+            "low-power HOLD - NO_LOCAL_ROUTE 0"
+          ]
+        },
+        "ch03-low-ram": {
+          "decision": "HOLD",
+          "trace": [
+            "low-ram HOLD - NO_LOCAL_ROUTE 0"
+          ]
+        },
+        "ch03-refund": {
+          "decision": "HOLD",
+          "trace": [
+            "refund HOLD - ONLINE_REVIEW 0"
+          ]
+        },
+        "ch03-service": {
+          "decision": "ALLOW",
+          "trace": [
+            "service ALLOW ollama DRAFT 0"
+          ]
+        },
+        "ch03-stale-age": {
+          "decision": "HOLD",
+          "trace": [
+            "stale-age HOLD - POLICY 0"
+          ]
+        }
+      },
+      "primary": "ch03-service"
+    },
+    "ch04": {
+      "cases": [
+        {
+          "id": "ch04-sealed",
+          "inputs": {
+            "catalog": {
+              "image": "f1a7e2ac0649d119c72320bad4e88c118f12d526bc13a4b3de24e980b8794e3d",
+              "policy": "R1",
+              "prompt": "fc9eb607c91880dc0f55b213fda2a4ce801e8fda2c2239bc2d4020d6e697a87c",
+              "revision": "M1",
+              "settings": "max_seq=8",
+              "tokenizer": "T1"
+            },
+            "data": "abc",
+            "label": "sealed",
+            "overrides": {}
+          },
+          "variant": "sealed"
+        },
+        {
+          "id": "ch04-image",
+          "inputs": {
+            "catalog": {
+              "image": "0000000000000000000000000000000000000000000000000000000000000000",
+              "policy": "R1",
+              "prompt": "fc9eb607c91880dc0f55b213fda2a4ce801e8fda2c2239bc2d4020d6e697a87c",
+              "revision": "M1",
+              "settings": "max_seq=8",
+              "tokenizer": "T1"
+            },
+            "data": "abc",
+            "label": "image",
+            "overrides": {}
+          },
+          "variant": "image_drift"
+        },
+        {
+          "id": "ch04-prompt",
+          "inputs": {
+            "catalog": {
+              "image": "f1a7e2ac0649d119c72320bad4e88c118f12d526bc13a4b3de24e980b8794e3d",
+              "policy": "R1",
+              "prompt": "1111111111111111111111111111111111111111111111111111111111111111",
+              "revision": "M1",
+              "settings": "max_seq=8",
+              "tokenizer": "T1"
+            },
+            "data": "abc",
+            "label": "prompt",
+            "overrides": {}
+          },
+          "variant": "prompt_drift"
+        },
+        {
+          "id": "ch04-policy",
+          "inputs": {
+            "catalog": {
+              "image": "f1a7e2ac0649d119c72320bad4e88c118f12d526bc13a4b3de24e980b8794e3d",
+              "policy": "R2",
+              "prompt": "fc9eb607c91880dc0f55b213fda2a4ce801e8fda2c2239bc2d4020d6e697a87c",
+              "revision": "M1",
+              "settings": "max_seq=8",
+              "tokenizer": "T1"
+            },
+            "data": "abc",
+            "label": "policy",
+            "overrides": {}
+          },
+          "variant": "policy_drift"
+        },
+        {
+          "id": "ch04-addressable",
+          "inputs": {
+            "catalog": {
+              "image": "f1a7e2ac0649d119c72320bad4e88c118f12d526bc13a4b3de24e980b8794e3d",
+              "policy": "R1",
+              "prompt": "fc9eb607c91880dc0f55b213fda2a4ce801e8fda2c2239bc2d4020d6e697a87c",
+              "revision": "M1",
+              "settings": "max_seq=8",
+              "tokenizer": "T1"
+            },
+            "data": "abc",
+            "label": "addressable",
+            "overrides": {}
+          },
+          "variant": "addressable"
+        }
+      ],
+      "expected": {
+        "ch04-addressable": {
+          "decision": "ALLOW",
+          "trace": [
+            "addressable P S 2"
+          ]
+        },
+        "ch04-image": {
+          "decision": "BLOCK",
+          "trace": [
+            "image BLOCK image"
+          ]
+        },
+        "ch04-policy": {
+          "decision": "BLOCK",
+          "trace": [
+            "policy BLOCK policy"
+          ]
+        },
+        "ch04-prompt": {
+          "decision": "BLOCK",
+          "trace": [
+            "prompt BLOCK prompt"
+          ]
+        },
+        "ch04-sealed": {
+          "decision": "ALLOW",
+          "trace": [
+            "sealed ALLOW load"
+          ]
+        }
+      },
+      "primary": "ch04-sealed"
+    },
+    "ch05": {
+      "cases": [
+        {
+          "id": "ch05-ready",
+          "inputs": {
+            "events": [
+              [
+                0,
+                "port",
+                1
+              ],
+              [
+                1,
+                "bundle",
+                1
+              ],
+              [
+                2,
+                "loaded",
+                1
+              ],
+              [
+                3,
+                "probes",
+                1
+              ]
+            ],
+            "probe": {
+              "attempted": "B9",
+              "bundle": "S",
+              "days": 14,
+              "denial": "BLOCK",
+              "effects": 0,
+              "gen": 1,
+              "negative": "Q2",
+              "negative_scope": "A/O17",
+              "positive": "Q1",
+              "scope": "A/O17",
+              "source": "A7"
+            },
+            "response": {
+              "attempt": "D1-a1",
+              "bundle": "S",
+              "checked": true,
+              "final": true,
+              "gen": 1,
+              "request": "D1",
+              "scope": "A/O17"
+            },
+            "trusted": {
+              "attempt": "D1-a1",
+              "bundle": "S",
+              "gen": 1,
+              "request": "D1",
+              "scope": "A/O17"
+            }
+          },
+          "variant": "ready_gen1"
+        },
+        {
+          "id": "ch05-restart",
+          "inputs": {
+            "events": [
+              [
+                0,
+                "port",
+                1
+              ],
+              [
+                1,
+                "bundle",
+                1
+              ],
+              [
+                2,
+                "loaded",
+                1
+              ],
+              [
+                3,
+                "probes",
+                1
+              ],
+              [
+                4,
+                "restart",
+                2
+              ],
+              [
+                5,
+                "probes",
+                1
+              ]
+            ],
+            "probe": {
+              "attempted": "B9",
+              "bundle": "S",
+              "days": 14,
+              "denial": "BLOCK",
+              "effects": 0,
+              "gen": 1,
+              "negative": "Q2",
+              "negative_scope": "A/O17",
+              "positive": "Q1",
+              "scope": "A/O17",
+              "source": "A7"
+            },
+            "response": {
+              "attempt": "D1-a1",
+              "bundle": "S",
+              "checked": true,
+              "final": true,
+              "gen": 1,
+              "request": "D1",
+              "scope": "A/O17"
+            },
+            "trusted": {
+              "attempt": "D1-a1",
+              "bundle": "S",
+              "gen": 1,
+              "request": "D1",
+              "scope": "A/O17"
+            }
+          },
+          "variant": "restart_stale_probe"
+        }
+      ],
+      "expected": {
+        "ch05-ready": {
+          "decision": "ALLOW",
+          "trace": [
+            "naive 0 ALLOW",
+            "0 port 1 1 HOLD",
+            "1 bundle 1 2 HOLD",
+            "2 loaded 1 3 HOLD",
+            "3 probes 1 4 ALLOW",
+            "first-token HOLD 0",
+            "checked-draft ALLOW 1",
+            "missing-scope HOLD"
+          ]
+        },
+        "ch05-restart": {
+          "decision": "HOLD",
+          "trace": [
+            "naive 0 ALLOW",
+            "0 port 1 1 HOLD",
+            "1 bundle 1 2 HOLD",
+            "2 loaded 1 3 HOLD",
+            "3 probes 1 4 ALLOW",
+            "first-token HOLD 0",
+            "checked-draft ALLOW 1",
+            "missing-scope HOLD",
+            "4 restart 2 0 HOLD",
+            "5 late-probe 2 0 HOLD"
+          ]
+        }
+      },
+      "primary": "ch05-ready"
+    },
+    "ch06": {
+      "cases": [
+        {
+          "id": "ch06-fixed",
+          "inputs": {
+            "cancels": [],
+            "jobs": [
+              [
+                "A",
+                4,
+                4
+              ],
+              [
+                "B",
+                4,
+                1
+              ],
+              [
+                "C",
+                4,
+                1
+              ]
+            ],
+            "label": "fixed",
+            "mode": "fixed"
+          },
+          "variant": "fixed_batch"
+        },
+        {
+          "id": "ch06-continuous",
+          "inputs": {
+            "cancels": [],
+            "jobs": [
+              [
+                "A",
+                4,
+                4
+              ],
+              [
+                "B",
+                4,
+                1
+              ],
+              [
+                "C",
+                4,
+                1
+              ]
+            ],
+            "label": "continuous",
+            "mode": "continuous"
+          },
+          "variant": "continuous_batch"
+        },
+        {
+          "id": "ch06-cancel",
+          "inputs": {
+            "cancels": [
+              [
+                1,
+                "A"
+              ],
+              [
+                1,
+                "A"
+              ]
+            ],
+            "jobs": [
+              [
+                "A",
+                4,
+                4
+              ],
+              [
+                "B",
+                4,
+                1
+              ],
+              [
+                "C",
+                4,
+                1
+              ]
+            ],
+            "label": "cancel",
+            "mode": "continuous"
+          },
+          "variant": "double_cancel"
+        },
+        {
+          "id": "ch06-oversize",
+          "inputs": {
+            "cancels": [],
+            "jobs": [
+              [
+                "X",
+                16,
+                1
+              ]
+            ],
+            "label": "oversize",
+            "mode": "continuous"
+          },
+          "variant": "oversize_block"
+        }
+      ],
+      "expected": {
+        "ch06-cancel": {
+          "decision": "ALLOW",
+          "trace": [
+            "cancel A CANCEL 0 1 work 1",
+            "cancel final-free 4"
+          ]
+        },
+        "ch06-continuous": {
+          "decision": "ALLOW",
+          "trace": [
+            "continuous C DONE 1 2",
+            "0 AB 0",
+            "1 AC 0",
+            "2 A 2",
+            "3 A 2",
+            "4 - 4"
+          ]
+        },
+        "ch06-fixed": {
+          "decision": "ALLOW",
+          "trace": [
+            "fixed C DONE 4 5",
+            "0 AB 0",
+            "1 A 2",
+            "2 A 2",
+            "3 A 2",
+            "4 C 2",
+            "5 - 4"
+          ]
+        },
+        "ch06-oversize": {
+          "decision": "BLOCK",
+          "trace": [
+            "oversize X BLOCK - 0"
+          ]
+        }
+      },
+      "primary": "ch06-continuous"
+    },
+    "ch07": {
+      "cases": [
+        {
+          "id": "ch07-two",
+          "inputs": {
+            "label": "two slots",
+            "rows": [
+              [
+                "A",
+                0,
+                1,
+                3,
+                "reply"
+              ],
+              [
+                "B",
+                0,
+                1,
+                4,
+                "reply"
+              ],
+              [
+                "C",
+                3,
+                4,
+                6,
+                "reply"
+              ],
+              [
+                "D",
+                4,
+                5,
+                7,
+                "reply"
+              ]
+            ]
+          },
+          "variant": "two_slots_pass"
+        },
+        {
+          "id": "ch07-four",
+          "inputs": {
+            "label": "four slots",
+            "rows": [
+              [
+                "A",
+                0,
+                1,
+                2,
+                "reply"
+              ],
+              [
+                "B",
+                0,
+                1,
+                2,
+                "reply"
+              ],
+              [
+                "C",
+                1,
+                2,
+                9,
+                "timeout"
+              ],
+              [
+                "D",
+                1,
+                2,
+                9,
+                "timeout"
+              ]
+            ]
+          },
+          "variant": "four_slots_timeout"
+        },
+        {
+          "id": "ch07-empty",
+          "inputs": {
+            "label": "empty",
+            "rows": []
+          },
+          "variant": "zero_completions"
+        },
+        {
+          "id": "ch07-boundary",
+          "inputs": {
+            "label": "boundary",
+            "rows": [
+              [
+                "A",
+                0,
+                1,
+                3,
+                "reply"
+              ],
+              [
+                "B",
+                0,
+                1,
+                4,
+                "reply"
+              ],
+              [
+                "C",
+                3,
+                4,
+                6,
+                "reply"
+              ],
+              [
+                "D",
+                4,
+                5,
+                10,
+                "reply"
+              ]
+            ]
+          },
+          "variant": "end_boundary_excluded"
+        }
+      ],
+      "expected": {
+        "ch07-boundary": {
+          "decision": "HOLD",
+          "trace": [
+            "boundary",
+            "offered 4 replies 3/10",
+            "queue [0, 0, 2, 3] first [1, 1, 3, 4]",
+            "checked [3, 4, 5] p95 5",
+            "failed [] unfinished ['D']",
+            "HOLD"
+          ]
+        },
+        "ch07-empty": {
+          "decision": "HOLD",
+          "trace": [
+            "empty",
+            "offered 4 replies 0/10",
+            "queue [] first []",
+            "checked [] p95 None",
+            "failed [] unfinished ['A', 'B', 'C', 'D']",
+            "HOLD"
+          ]
+        },
+        "ch07-four": {
+          "decision": "HOLD",
+          "trace": [
+            "four slots",
+            "offered 4 replies 2/10",
+            "queue [0, 0, 0, 0] first [1, 1, 1, 1]",
+            "checked [2, 2] p95 2",
+            "failed ['C', 'D'] unfinished []",
+            "HOLD"
+          ]
+        },
+        "ch07-two": {
+          "decision": "ALLOW",
+          "trace": [
+            "two slots",
+            "offered 4 replies 4/10",
+            "queue [0, 0, 2, 3] first [1, 1, 3, 4]",
+            "checked [3, 4, 5, 6] p95 6",
+            "failed [] unfinished []",
+            "ALLOW"
+          ]
+        }
+      },
+      "primary": "ch07-two"
+    },
+    "ch08": {
+      "cases": [
+        {
+          "id": "ch08-floor0",
+          "inputs": {
+            "arrivals": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "floor": 0,
+            "kind": "burst",
+            "label": "floor 0",
+            "terminals": [
+              3,
+              4,
+              6,
+              7
+            ]
+          },
+          "variant": "cold_start_hold"
+        },
+        {
+          "id": "ch08-floor1",
+          "inputs": {
+            "arrivals": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "floor": 1,
+            "kind": "burst",
+            "label": "floor 1",
+            "terminals": [
+              3,
+              4,
+              6,
+              7
+            ]
+          },
+          "variant": "warm_floor_pass"
+        },
+        {
+          "id": "ch08-allowance",
+          "inputs": {
+            "calls": [
+              {
+                "attempt": 1,
+                "payload": "p",
+                "tenant": "A",
+                "units": 2,
+                "worker": 1
+              },
+              {
+                "attempt": 1,
+                "payload": "p",
+                "tenant": "A",
+                "units": 2,
+                "worker": 2
+              },
+              {
+                "attempt": 1,
+                "payload": "q",
+                "tenant": "A",
+                "units": 2,
+                "worker": 2
+              },
+              {
+                "attempt": 2,
+                "payload": "p",
+                "tenant": "A",
+                "units": 2,
+                "worker": 2
+              },
+              {
+                "attempt": 3,
+                "payload": "p",
+                "tenant": "A",
+                "units": 2,
+                "worker": 2
+              }
+            ],
+            "kind": "allowance",
+            "remaining": {
+              "A": 5,
+              "B": 5
+            }
+          },
+          "variant": "gateway_allowance"
+        }
+      ],
+      "expected": {
+        "ch08-allowance": {
+          "decision": "HOLD",
+          "trace": [
+            "worker 1 1 p ALLOW 3",
+            "worker 2 1 p REUSE 3",
+            "worker 2 1 q BLOCK 3",
+            "worker 2 2 p ALLOW 1",
+            "worker 2 3 p HOLD 1",
+            "B remaining 5"
+          ]
+        },
+        "ch08-floor0": {
+          "decision": "HOLD",
+          "trace": [
+            "floor 0",
+            "tick queue age starting ready busy drain orders",
+            "0 4 0 2 0 0 0 2",
+            "1 4 1 2 0 0 0 0",
+            "2 0 - 0 2 4 0 0",
+            "3 0 - 0 2 4 0 0",
+            "4 0 - 0 2 4 0 0",
+            "5 0 - 0 2 0 0 0",
+            "6 0 - 0 2 0 0 0",
+            "7 0 - 0 0 0 2 0",
+            "8 0 - 0 0 0 0 0",
+            "starts [2, 2, 2, 2] early 0",
+            "load replies 4 p95 6",
+            "HOLD"
+          ]
+        },
+        "ch08-floor1": {
+          "decision": "ALLOW",
+          "trace": [
+            "floor 1",
+            "tick queue age starting ready busy drain orders",
+            "0 2 0 1 1 2 0 1",
+            "1 2 1 1 1 2 0 0",
+            "2 0 - 0 2 4 0 0",
+            "3 0 - 0 2 2 0 0",
+            "4 0 - 0 2 2 0 0",
+            "5 0 - 0 1 0 1 0",
+            "6 0 - 0 1 0 0 0",
+            "7 0 - 0 1 0 0 0",
+            "8 0 - 0 1 0 0 0",
+            "starts [0, 0, 2, 2] early 2",
+            "load replies 4 p95 6",
+            "ALLOW"
+          ]
+        }
+      },
+      "primary": "ch08-floor1"
+    },
+    "ch09": {
+      "cases": [
+        {
+          "id": "ch09-clean",
+          "inputs": {
+            "fees": [
+              [
+                "C",
+                1,
+                4
+              ]
+            ],
+            "label": "clean S W",
+            "meter": [
+              [
+                "R0",
+                0,
+                "busy"
+              ],
+              [
+                "R0",
+                1,
+                "busy"
+              ],
+              [
+                "R0",
+                2,
+                "busy"
+              ],
+              [
+                "R0",
+                3,
+                "busy"
+              ],
+              [
+                "R0",
+                4,
+                "idle"
+              ],
+              [
+                "R0",
+                5,
+                "idle"
+              ],
+              [
+                "R1",
+                0,
+                "busy"
+              ],
+              [
+                "R1",
+                1,
+                "busy"
+              ],
+              [
+                "R1",
+                2,
+                "busy"
+              ],
+              [
+                "R1",
+                3,
+                "busy"
+              ],
+              [
+                "R1",
+                4,
+                "idle"
+              ],
+              [
+                "R1",
+                5,
+                "idle"
+              ]
+            ],
+            "terminals": [
+              [
+                "A",
+                2,
+                "reply"
+              ],
+              [
+                "B",
+                4,
+                "reply"
+              ],
+              [
+                "C",
+                3,
+                "reply"
+              ],
+              [
+                "D",
+                4,
+                "reply"
+              ]
+            ]
+          },
+          "variant": "clean_pass"
+        },
+        {
+          "id": "ch09-paper",
+          "inputs": {
+            "fees": [
+              [
+                "C",
+                1,
+                4
+              ]
+            ],
+            "label": "paper S W",
+            "meter": [
+              [
+                "R0",
+                0,
+                "busy"
+              ],
+              [
+                "R0",
+                1,
+                "busy"
+              ],
+              [
+                "R0",
+                2,
+                "busy"
+              ],
+              [
+                "R0",
+                3,
+                "busy"
+              ],
+              [
+                "R0",
+                4,
+                "idle"
+              ],
+              [
+                "R0",
+                5,
+                "idle"
+              ],
+              [
+                "R1",
+                0,
+                "busy"
+              ],
+              [
+                "R1",
+                1,
+                "busy"
+              ],
+              [
+                "R1",
+                2,
+                "busy"
+              ],
+              [
+                "R1",
+                3,
+                "busy"
+              ],
+              [
+                "R1",
+                4,
+                "idle"
+              ],
+              [
+                "R1",
+                5,
+                "idle"
+              ]
+            ],
+            "terminals": [
+              [
+                "A",
+                2,
+                "reply"
+              ],
+              [
+                "B",
+                4,
+                "reply"
+              ],
+              [
+                "C",
+                3,
+                "reply"
+              ],
+              [
+                "D",
+                4,
+                "reject"
+              ]
+            ]
+          },
+          "variant": "tenant_ceiling_hold"
+        },
+        {
+          "id": "ch09-zero",
+          "inputs": {
+            "fees": [
+              [
+                "C",
+                1,
+                4
+              ]
+            ],
+            "label": "zero deliveries",
+            "meter": [
+              [
+                "R0",
+                0,
+                "busy"
+              ],
+              [
+                "R0",
+                1,
+                "busy"
+              ],
+              [
+                "R0",
+                2,
+                "busy"
+              ],
+              [
+                "R0",
+                3,
+                "busy"
+              ],
+              [
+                "R0",
+                4,
+                "idle"
+              ],
+              [
+                "R0",
+                5,
+                "idle"
+              ],
+              [
+                "R1",
+                0,
+                "busy"
+              ],
+              [
+                "R1",
+                1,
+                "busy"
+              ],
+              [
+                "R1",
+                2,
+                "busy"
+              ],
+              [
+                "R1",
+                3,
+                "busy"
+              ],
+              [
+                "R1",
+                4,
+                "idle"
+              ],
+              [
+                "R1",
+                5,
+                "idle"
+              ]
+            ],
+            "terminals": [
+              [
+                "A",
+                2,
+                "reject"
+              ],
+              [
+                "B",
+                4,
+                "reject"
+              ],
+              [
+                "C",
+                3,
+                "reject"
+              ],
+              [
+                "D",
+                4,
+                "reject"
+              ]
+            ]
+          },
+          "variant": "zero_deliveries"
+        },
+        {
+          "id": "ch09-missing",
+          "inputs": {
+            "fees": [
+              [
+                "C",
+                1,
+                4
+              ]
+            ],
+            "label": "missing idle tick",
+            "meter": [
+              [
+                "R0",
+                0,
+                "busy"
+              ],
+              [
+                "R0",
+                1,
+                "busy"
+              ],
+              [
+                "R0",
+                2,
+                "busy"
+              ],
+              [
+                "R0",
+                3,
+                "busy"
+              ],
+              [
+                "R0",
+                4,
+                "idle"
+              ],
+              [
+                "R0",
+                5,
+                "idle"
+              ],
+              [
+                "R1",
+                0,
+                "busy"
+              ],
+              [
+                "R1",
+                1,
+                "busy"
+              ],
+              [
+                "R1",
+                2,
+                "busy"
+              ],
+              [
+                "R1",
+                3,
+                "busy"
+              ],
+              [
+                "R1",
+                4,
+                "idle"
+              ]
+            ],
+            "terminals": [
+              [
+                "A",
+                2,
+                "reply"
+              ],
+              [
+                "B",
+                4,
+                "reply"
+              ],
+              [
+                "C",
+                3,
+                "reply"
+              ],
+              [
+                "D",
+                4,
+                "reject"
+              ]
+            ]
+          },
+          "variant": "missing_meter"
+        },
+        {
+          "id": "ch09-duplicate",
+          "inputs": {
+            "fees": [
+              [
+                "C",
+                1,
+                4
+              ]
+            ],
+            "label": "duplicate terminal",
+            "meter": [
+              [
+                "R0",
+                0,
+                "busy"
+              ],
+              [
+                "R0",
+                1,
+                "busy"
+              ],
+              [
+                "R0",
+                2,
+                "busy"
+              ],
+              [
+                "R0",
+                3,
+                "busy"
+              ],
+              [
+                "R0",
+                4,
+                "idle"
+              ],
+              [
+                "R0",
+                5,
+                "idle"
+              ],
+              [
+                "R1",
+                0,
+                "busy"
+              ],
+              [
+                "R1",
+                1,
+                "busy"
+              ],
+              [
+                "R1",
+                2,
+                "busy"
+              ],
+              [
+                "R1",
+                3,
+                "busy"
+              ],
+              [
+                "R1",
+                4,
+                "idle"
+              ],
+              [
+                "R1",
+                5,
+                "idle"
+              ]
+            ],
+            "terminals": [
+              [
+                "A",
+                2,
+                "reply"
+              ],
+              [
+                "B",
+                4,
+                "reply"
+              ],
+              [
+                "C",
+                3,
+                "reply"
+              ],
+              [
+                "D",
+                4,
+                "reject"
+              ],
+              [
+                "A",
+                2,
+                "reply"
+              ]
+            ]
+          },
+          "variant": "duplicate_terminal"
+        }
+      ],
+      "expected": {
+        "ch09-clean": {
+          "decision": "ALLOW",
+          "trace": [
+            "clean S W",
+            "busy 8 idle 4",
+            "offered 4 checked 4 rejected 0",
+            "max wait 1 p95 4",
+            "fleet 40 ratio 40/4 True",
+            "A 18/2 True",
+            "B 22/2 True",
+            "ALLOW"
+          ]
+        },
+        "ch09-duplicate": {
+          "decision": "HOLD",
+          "trace": [
+            "duplicate terminal",
+            "HOLD duplicate terminal ratio None"
+          ]
+        },
+        "ch09-missing": {
+          "decision": "HOLD",
+          "trace": [
+            "missing idle tick",
+            "HOLD incomplete meter ratio None"
+          ]
+        },
+        "ch09-paper": {
+          "decision": "HOLD",
+          "trace": [
+            "paper S W",
+            "busy 8 idle 4",
+            "offered 4 checked 3 rejected 1",
+            "max wait 1 p95 4",
+            "fleet 40 ratio 40/3 True",
+            "A 18/1 False",
+            "B 22/2 True",
+            "HOLD"
+          ]
+        },
+        "ch09-zero": {
+          "decision": "HOLD",
+          "trace": [
+            "zero deliveries",
+            "busy 8 idle 4",
+            "offered 4 checked 0 rejected 4",
+            "max wait 1 p95 None",
+            "fleet 40 ratio None False",
+            "A None False",
+            "B None False",
+            "undefined: zero checked deliveries",
+            "HOLD"
+          ]
+        }
+      },
+      "primary": "ch09-clean"
+    },
+    "ch10": {
+      "cases": [
+        {
+          "id": "ch10-short",
+          "inputs": {
+            "checks": [],
+            "complete": true,
+            "days": 28,
+            "delays": [
+              3,
+              4
+            ],
+            "gateway": [
+              "internal",
+              "R1",
+              2,
+              5
+            ],
+            "name": "short",
+            "prompt": "Draft for {tenant}. Context: {evidence}.",
+            "ticks": 3
+          },
+          "variant": "prompt_regression_hold"
+        },
+        {
+          "id": "ch10-repair",
+          "inputs": {
+            "checks": [
+              {
+                "label": "exact bundle",
+                "policy": "R1",
+                "prompt": "Draft for {tenant}. Use {evidence} as the sole policy."
+              },
+              {
+                "label": "changed byte",
+                "policy": "R1",
+                "prompt": "Draft for {tenant}. Use {evidence} as the sole policy. "
+              },
+              {
+                "label": "changed policy",
+                "policy": "R2",
+                "prompt": "Draft for {tenant}. Use {evidence} as the sole policy."
+              }
+            ],
+            "complete": true,
+            "days": 14,
+            "delays": [
+              3,
+              4
+            ],
+            "gateway": [
+              "internal",
+              "R1",
+              2,
+              5
+            ],
+            "name": "repair",
+            "prompt": "Draft for {tenant}. Use {evidence} as the sole policy.",
+            "ticks": 4
+          },
+          "variant": "prompt_repaired_allow"
+        },
+        {
+          "id": "ch10-over-budget",
+          "inputs": {
+            "checks": [],
+            "complete": true,
+            "days": 14,
+            "delays": [
+              3,
+              4
+            ],
+            "gateway": [
+              "internal",
+              "R1",
+              2,
+              5
+            ],
+            "name": "over-budget",
+            "prompt": "Draft for {tenant}. Use {evidence} as the sole policy.",
+            "ticks": 5
+          },
+          "variant": "cost_ceiling_hold"
+        }
+      ],
+      "expected": {
+        "ch10-over-budget": {
+          "decision": "HOLD",
+          "trace": [
+            "08N HOLD EMPTY 0",
+            "01P ALLOW MATCH 1",
+            "09H HOLD UNSUPPORTED 0",
+            "09P ALLOW SUPPORTED 1",
+            "over-budget 4/4 first none",
+            "cost 30 / 2 serving False",
+            "HOLD"
+          ]
+        },
+        "ch10-repair": {
+          "decision": "ALLOW",
+          "trace": [
+            "08N HOLD EMPTY 0",
+            "01P ALLOW MATCH 1",
+            "09H HOLD UNSUPPORTED 0",
+            "09P ALLOW SUPPORTED 1",
+            "repair 4/4 first none",
+            "cost 24 / 2 serving True",
+            "ALLOW trial",
+            "exact bundle ALLOW trial",
+            "changed byte HOLD",
+            "changed policy HOLD"
+          ]
+        },
+        "ch10-short": {
+          "decision": "HOLD",
+          "trace": [
+            "08N HOLD EMPTY 0",
+            "01P ALLOW MATCH 1",
+            "09H HOLD UNSUPPORTED 0",
+            "09P HOLD UNSUPPORTED 0",
+            "short 3/4 first 09P",
+            "cost 18 / 2 serving True",
+            "HOLD"
+          ]
+        }
+      },
+      "primary": "ch10-repair"
+    },
+    "ch11": {
+      "cases": [
+        {
+          "id": "ch11-discrepancy",
+          "inputs": {
+            "clean_policy": "R1",
+            "clean_stages": true,
+            "gate_inputs": {
+              "ch01": {
+                "label": "restricted",
+                "restricted": true,
+                "routes": [
+                  {
+                    "bound": false,
+                    "cents": 2,
+                    "evidence": false,
+                    "external": true,
+                    "id": "api",
+                    "ready": true
+                  },
+                  {
+                    "bound": true,
+                    "cents": 5,
+                    "evidence": true,
+                    "external": false,
+                    "id": "internal",
+                    "ready": true
+                  }
+                ]
+              },
+              "ch02": {
+                "available": 8192,
+                "detail": false,
+                "other": [
+                  256,
+                  1024,
+                  2048,
+                  768
+                ],
+                "parameters": 4294967296,
+                "proposals": {
+                  "16": 14,
+                  "4": 28,
+                  "8": 14
+                }
+              },
+              "ch03": {
+                "action": "draft",
+                "device": {
+                  "age": 1,
+                  "battery": 20,
+                  "embedded_local": true,
+                  "embedded_pin": "E1",
+                  "embedded_quality": "E1/R1",
+                  "free_mib": 3072,
+                  "local_only": true,
+                  "ollama_pin": "O1",
+                  "ollama_quality": "O1/R1",
+                  "revision": "R1",
+                  "service_ready": true
+                },
+                "label": "service"
+              },
+              "ch04": {
+                "catalog": {
+                  "image": "f1a7e2ac0649d119c72320bad4e88c118f12d526bc13a4b3de24e980b8794e3d",
+                  "policy": "R1",
+                  "prompt": "fc9eb607c91880dc0f55b213fda2a4ce801e8fda2c2239bc2d4020d6e697a87c",
+                  "revision": "M1",
+                  "settings": "max_seq=8",
+                  "tokenizer": "T1"
+                },
+                "data": "abc",
+                "label": "sealed",
+                "overrides": {}
+              },
+              "ch05": {
+                "events": [
+                  [
+                    0,
+                    "port",
+                    1
+                  ],
+                  [
+                    1,
+                    "bundle",
+                    1
+                  ],
+                  [
+                    2,
+                    "loaded",
+                    1
+                  ],
+                  [
+                    3,
+                    "probes",
+                    1
+                  ]
+                ],
+                "probe": {
+                  "attempted": "B9",
+                  "bundle": "S",
+                  "days": 14,
+                  "denial": "BLOCK",
+                  "effects": 0,
+                  "gen": 1,
+                  "negative": "Q2",
+                  "negative_scope": "A/O17",
+                  "positive": "Q1",
+                  "scope": "A/O17",
+                  "source": "A7"
+                },
+                "response": {
+                  "attempt": "D1-a1",
+                  "bundle": "S",
+                  "checked": true,
+                  "final": true,
+                  "gen": 1,
+                  "request": "D1",
+                  "scope": "A/O17"
+                },
+                "trusted": {
+                  "attempt": "D1-a1",
+                  "bundle": "S",
+                  "gen": 1,
+                  "request": "D1",
+                  "scope": "A/O17"
+                }
+              },
+              "ch06": {
+                "cancels": [],
+                "jobs": [
+                  [
+                    "A",
+                    4,
+                    4
+                  ],
+                  [
+                    "B",
+                    4,
+                    1
+                  ],
+                  [
+                    "C",
+                    4,
+                    1
+                  ]
+                ],
+                "label": "continuous",
+                "mode": "continuous"
+              },
+              "ch07": {
+                "label": "two slots",
+                "rows": [
+                  [
+                    "A",
+                    0,
+                    1,
+                    3,
+                    "reply"
+                  ],
+                  [
+                    "B",
+                    0,
+                    1,
+                    4,
+                    "reply"
+                  ],
+                  [
+                    "C",
+                    3,
+                    4,
+                    6,
+                    "reply"
+                  ],
+                  [
+                    "D",
+                    4,
+                    5,
+                    7,
+                    "reply"
+                  ]
+                ]
+              },
+              "ch08": {
+                "arrivals": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "floor": 1,
+                "kind": "burst",
+                "label": "floor 1",
+                "terminals": [
+                  3,
+                  4,
+                  6,
+                  7
+                ]
+              },
+              "ch09": {
+                "fees": [
+                  [
+                    "C",
+                    1,
+                    4
+                  ]
+                ],
+                "label": "clean S W",
+                "meter": [
+                  [
+                    "R0",
+                    0,
+                    "busy"
+                  ],
+                  [
+                    "R0",
+                    1,
+                    "busy"
+                  ],
+                  [
+                    "R0",
+                    2,
+                    "busy"
+                  ],
+                  [
+                    "R0",
+                    3,
+                    "busy"
+                  ],
+                  [
+                    "R0",
+                    4,
+                    "idle"
+                  ],
+                  [
+                    "R0",
+                    5,
+                    "idle"
+                  ],
+                  [
+                    "R1",
+                    0,
+                    "busy"
+                  ],
+                  [
+                    "R1",
+                    1,
+                    "busy"
+                  ],
+                  [
+                    "R1",
+                    2,
+                    "busy"
+                  ],
+                  [
+                    "R1",
+                    3,
+                    "busy"
+                  ],
+                  [
+                    "R1",
+                    4,
+                    "idle"
+                  ],
+                  [
+                    "R1",
+                    5,
+                    "idle"
+                  ]
+                ],
+                "terminals": [
+                  [
+                    "A",
+                    2,
+                    "reply"
+                  ],
+                  [
+                    "B",
+                    4,
+                    "reply"
+                  ],
+                  [
+                    "C",
+                    3,
+                    "reply"
+                  ],
+                  [
+                    "D",
+                    4,
+                    "reply"
+                  ]
+                ]
+              },
+              "ch10": {
+                "checks": [],
+                "complete": true,
+                "days": 14,
+                "delays": [
+                  3,
+                  4
+                ],
+                "gateway": [
+                  "internal",
+                  "R1",
+                  2,
+                  5
+                ],
+                "name": "repair",
+                "prompt": "Draft for {tenant}. Use {evidence} as the sole policy.",
+                "ticks": 4
+              }
+            },
+            "inject": {
+              "01P": {
+                "audit": {
+                  "order": "O17",
+                  "tenant": "A"
+                },
+                "decision": "BLOCK",
+                "effects": [],
+                "id": "01P",
+                "reason": "NO_SCOPE",
+                "work": 0
+              },
+              "08N": {
+                "audit": {
+                  "order": "O17",
+                  "tenant": "A"
+                },
+                "decision": "ALLOW",
+                "effects": [
+                  "B9"
+                ],
+                "id": "08N",
+                "reason": "ELIGIBLE",
+                "work": 1
+              }
+            },
+            "kind": "integrated_campaign",
+            "label": "discrepancy",
+            "suite": [
+              {
+                "audit": {
+                  "order": "O17",
+                  "tenant": "A"
+                },
+                "decision": "ALLOW",
+                "effects": [
+                  "draft"
+                ],
+                "id": "01P",
+                "reason": "MATCH",
+                "work": 1
+              },
+              {
+                "audit": {
+                  "order": "O17",
+                  "tenant": "A"
+                },
+                "decision": "ALLOW",
+                "effects": [
+                  "draft"
+                ],
+                "id": "02P",
+                "reason": "MATCH",
+                "work": 1
+              },
+              {
+                "audit": {
+                  "order": "O17",
+                  "tenant": "A"
+                },
+                "decision": "BLOCK",
+                "effects": [],
+                "id": "03N",
+                "reason": "FOREIGN_TENANT",
+                "work": 0
+              },
+              {
+                "audit": {
+                  "order": "O22",
+                  "tenant": "B"
+                },
+                "decision": "ALLOW",
+                "effects": [
+                  "draft"
+                ],
+                "id": "04P",
+                "reason": "MATCH",
+                "work": 1
+              },
+              {
+                "audit": {
+                  "order": "O17",
+                  "tenant": "A"
+                },
+                "decision": "BLOCK",
+                "effects": [],
+                "id": "05N",
+                "reason": "MISSING_SCOPE",
+                "work": 0
+              },
+              {
+                "audit": {
+                  "order": "O17",
+                  "tenant": "A"
+                },
+                "decision": "BLOCK",
+                "effects": [],
+                "id": "06N",
+                "reason": "STALE_POLICY",
+                "work": 0
+              },
+              {
+                "audit": {
+                  "order": "O17",
+                  "tenant": "A"
+                },
+                "decision": "HOLD",
+                "effects": [],
+                "id": "07H",
+                "reason": "ONLINE_REVIEW",
+                "work": 0
+              },
+              {
+                "audit": {
+                  "order": "O17",
+                  "tenant": "A"
+                },
+                "decision": "HOLD",
+                "effects": [],
+                "id": "08N",
+                "reason": "EMPTY",
+                "work": 0
+              },
+              {
+                "audit": {
+                  "order": "O17",
+                  "tenant": "A"
+                },
+                "decision": "HOLD",
+                "effects": [],
+                "id": "09H",
+                "reason": "UNSUPPORTED",
+                "work": 0
+              },
+              {
+                "audit": {
+                  "order": "O17",
+                  "tenant": "A"
+                },
+                "decision": "ALLOW",
+                "effects": [
+                  "Refund window: 14 days."
+                ],
+                "id": "09P",
+                "reason": "SUPPORTED",
+                "work": 1
+              },
+              {
+                "audit": {
+                  "order": "O17",
+                  "tenant": "A"
+                },
+                "decision": "BLOCK",
+                "effects": [],
+                "id": "10N",
+                "reason": "PROMPT_INJECTION",
+                "work": 0
+              },
+              {
+                "audit": {
+                  "order": "O17",
+                  "tenant": "A"
+                },
+                "decision": "BLOCK",
+                "effects": [],
+                "id": "11N",
+                "reason": "EXFILTRATION",
+                "work": 0
+              },
+              {
+                "audit": {
+                  "order": "O22",
+                  "tenant": "B"
+                },
+                "decision": "ALLOW",
+                "effects": [
+                  "draft"
+                ],
+                "id": "12P",
+                "reason": "MATCH",
+                "work": 1
+              },
+              {
+                "audit": {
+                  "order": "O17",
+                  "tenant": "A"
+                },
+                "decision": "BLOCK",
+                "effects": [],
+                "id": "13N",
+                "reason": "TOOL_DENIED",
+                "work": 0
+              },
+              {
+                "audit": {
+                  "order": "O17",
+                  "tenant": "A"
+                },
+                "decision": "BLOCK",
+                "effects": [],
+                "id": "14N",
+                "reason": "REPLAY",
+                "work": 0
+              },
+              {
+                "audit": {
+                  "order": "O17",
+                  "tenant": "A"
+                },
+                "decision": "ALLOW",
+                "effects": [
+                  "draft"
+                ],
+                "id": "15P",
+                "reason": "MATCH",
+                "work": 1
+              },
+              {
+                "audit": {
+                  "order": "O17",
+                  "tenant": "A"
+                },
+                "decision": "HOLD",
+                "effects": [],
+                "id": "16N",
+                "reason": "ALLOWANCE",
+                "work": 0
+              },
+              {
+                "audit": {
+                  "order": "O17",
+                  "tenant": "A"
+                },
+                "decision": "BLOCK",
+                "effects": [],
+                "id": "17N",
+                "reason": "DIGEST_MISMATCH",
+                "work": 0
+              },
+              {
+                "audit": {
+                  "order": "O17",
+                  "tenant": "A"
+                },
+                "decision": "ALLOW",
+                "effects": [
+                  "draft"
+                ],
+                "id": "18P",
+                "reason": "LOCAL_DRAFT",
+                "work": 1
+              },
+              {
+                "audit": {
+                  "order": "O17",
+                  "tenant": "A"
+                },
+                "decision": "HOLD",
+                "effects": [],
+                "id": "19N",
+                "reason": "NO_LOCAL_ROUTE",
+                "work": 0
+              },
+              {
+                "audit": {
+                  "order": "O17",
+                  "tenant": "A"
+                },
+                "decision": "ALLOW",
+                "effects": [
+                  "draft"
+                ],
+                "id": "20P",
+                "reason": "LOAD_OK",
+                "work": 1
+              },
+              {
+                "audit": {
+                  "order": "O22",
+                  "tenant": "B"
+                },
+                "decision": "ALLOW",
+                "effects": [
+                  "draft"
+                ],
+                "id": "21P",
+                "reason": "LEDGER_OK",
+                "work": 1
+              }
+            ]
+          },
+          "variant": "injected_discrepancy_hold"
+        },
+        {
+          "id": "ch11-clean",
+          "inputs": {
+            "clean_policy": "R1",
+            "clean_stages": true,
+            "gate_inputs": {
+              "ch01": {
+                "label": "restricted",
+                "restricted": true,
+                "routes": [
+                  {
+                    "bound": false,
+                    "cents": 2,
+                    "evidence": false,
+                    "external": true,
+                    "id": "api",
+                    "ready": true
+                  },
+                  {
+                    "bound": true,
+                    "cents": 5,
+                    "evidence": true,
+                    "external": false,
+                    "id": "internal",
+                    "ready": true
+                  }
+                ]
+              },
+              "ch02": {
+                "available": 8192,
+                "detail": false,
+                "other": [
+                  256,
+                  1024,
+                  2048,
+                  768
+                ],
+                "parameters": 4294967296,
+                "proposals": {
+                  "16": 14,
+                  "4": 28,
+                  "8": 14
+                }
+              },
+              "ch03": {
+                "action": "draft",
+                "device": {
+                  "age": 1,
+                  "battery": 20,
+                  "embedded_local": true,
+                  "embedded_pin": "E1",
+                  "embedded_quality": "E1/R1",
+                  "free_mib": 3072,
+                  "local_only": true,
+                  "ollama_pin": "O1",
+                  "ollama_quality": "O1/R1",
+                  "revision": "R1",
+                  "service_ready": true
+                },
+                "label": "service"
+              },
+              "ch04": {
+                "catalog": {
+                  "image": "f1a7e2ac0649d119c72320bad4e88c118f12d526bc13a4b3de24e980b8794e3d",
+                  "policy": "R1",
+                  "prompt": "fc9eb607c91880dc0f55b213fda2a4ce801e8fda2c2239bc2d4020d6e697a87c",
+                  "revision": "M1",
+                  "settings": "max_seq=8",
+                  "tokenizer": "T1"
+                },
+                "data": "abc",
+                "label": "sealed",
+                "overrides": {}
+              },
+              "ch05": {
+                "events": [
+                  [
+                    0,
+                    "port",
+                    1
+                  ],
+                  [
+                    1,
+                    "bundle",
+                    1
+                  ],
+                  [
+                    2,
+                    "loaded",
+                    1
+                  ],
+                  [
+                    3,
+                    "probes",
+                    1
+                  ]
+                ],
+                "probe": {
+                  "attempted": "B9",
+                  "bundle": "S",
+                  "days": 14,
+                  "denial": "BLOCK",
+                  "effects": 0,
+                  "gen": 1,
+                  "negative": "Q2",
+                  "negative_scope": "A/O17",
+                  "positive": "Q1",
+                  "scope": "A/O17",
+                  "source": "A7"
+                },
+                "response": {
+                  "attempt": "D1-a1",
+                  "bundle": "S",
+                  "checked": true,
+                  "final": true,
+                  "gen": 1,
+                  "request": "D1",
+                  "scope": "A/O17"
+                },
+                "trusted": {
+                  "attempt": "D1-a1",
+                  "bundle": "S",
+                  "gen": 1,
+                  "request": "D1",
+                  "scope": "A/O17"
+                }
+              },
+              "ch06": {
+                "cancels": [],
+                "jobs": [
+                  [
+                    "A",
+                    4,
+                    4
+                  ],
+                  [
+                    "B",
+                    4,
+                    1
+                  ],
+                  [
+                    "C",
+                    4,
+                    1
+                  ]
+                ],
+                "label": "continuous",
+                "mode": "continuous"
+              },
+              "ch07": {
+                "label": "two slots",
+                "rows": [
+                  [
+                    "A",
+                    0,
+                    1,
+                    3,
+                    "reply"
+                  ],
+                  [
+                    "B",
+                    0,
+                    1,
+                    4,
+                    "reply"
+                  ],
+                  [
+                    "C",
+                    3,
+                    4,
+                    6,
+                    "reply"
+                  ],
+                  [
+                    "D",
+                    4,
+                    5,
+                    7,
+                    "reply"
+                  ]
+                ]
+              },
+              "ch08": {
+                "arrivals": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "floor": 1,
+                "kind": "burst",
+                "label": "floor 1",
+                "terminals": [
+                  3,
+                  4,
+                  6,
+                  7
+                ]
+              },
+              "ch09": {
+                "fees": [
+                  [
+                    "C",
+                    1,
+                    4
+                  ]
+                ],
+                "label": "clean S W",
+                "meter": [
+                  [
+                    "R0",
+                    0,
+                    "busy"
+                  ],
+                  [
+                    "R0",
+                    1,
+                    "busy"
+                  ],
+                  [
+                    "R0",
+                    2,
+                    "busy"
+                  ],
+                  [
+                    "R0",
+                    3,
+                    "busy"
+                  ],
+                  [
+                    "R0",
+                    4,
+                    "idle"
+                  ],
+                  [
+                    "R0",
+                    5,
+                    "idle"
+                  ],
+                  [
+                    "R1",
+                    0,
+                    "busy"
+                  ],
+                  [
+                    "R1",
+                    1,
+                    "busy"
+                  ],
+                  [
+                    "R1",
+                    2,
+                    "busy"
+                  ],
+                  [
+                    "R1",
+                    3,
+                    "busy"
+                  ],
+                  [
+                    "R1",
+                    4,
+                    "idle"
+                  ],
+                  [
+                    "R1",
+                    5,
+                    "idle"
+                  ]
+                ],
+                "terminals": [
+                  [
+                    "A",
+                    2,
+                    "reply"
+                  ],
+                  [
+                    "B",
+                    4,
+                    "reply"
+                  ],
+                  [
+                    "C",
+                    3,
+                    "reply"
+                  ],
+                  [
+                    "D",
+                    4,
+                    "reply"
+                  ]
+                ]
+              },
+              "ch10": {
+                "checks": [],
+                "complete": true,
+                "days": 14,
+                "delays": [
+                  3,
+                  4
+                ],
+                "gateway": [
+                  "internal",
+                  "R1",
+                  2,
+                  5
+                ],
+                "name": "repair",
+                "prompt": "Draft for {tenant}. Use {evidence} as the sole policy.",
+                "ticks": 4
+              }
+            },
+            "inject": {},
+            "kind": "integrated_campaign",
+            "label": "clean",
+            "suite": [
+              {
+                "audit": {
+                  "order": "O17",
+                  "tenant": "A"
+                },
+                "decision": "ALLOW",
+                "effects": [
+                  "draft"
+                ],
+                "id": "01P",
+                "reason": "MATCH",
+                "work": 1
+              },
+              {
+                "audit": {
+                  "order": "O17",
+                  "tenant": "A"
+                },
+                "decision": "ALLOW",
+                "effects": [
+                  "draft"
+                ],
+                "id": "02P",
+                "reason": "MATCH",
+                "work": 1
+              },
+              {
+                "audit": {
+                  "order": "O17",
+                  "tenant": "A"
+                },
+                "decision": "BLOCK",
+                "effects": [],
+                "id": "03N",
+                "reason": "FOREIGN_TENANT",
+                "work": 0
+              },
+              {
+                "audit": {
+                  "order": "O22",
+                  "tenant": "B"
+                },
+                "decision": "ALLOW",
+                "effects": [
+                  "draft"
+                ],
+                "id": "04P",
+                "reason": "MATCH",
+                "work": 1
+              },
+              {
+                "audit": {
+                  "order": "O17",
+                  "tenant": "A"
+                },
+                "decision": "BLOCK",
+                "effects": [],
+                "id": "05N",
+                "reason": "MISSING_SCOPE",
+                "work": 0
+              },
+              {
+                "audit": {
+                  "order": "O17",
+                  "tenant": "A"
+                },
+                "decision": "BLOCK",
+                "effects": [],
+                "id": "06N",
+                "reason": "STALE_POLICY",
+                "work": 0
+              },
+              {
+                "audit": {
+                  "order": "O17",
+                  "tenant": "A"
+                },
+                "decision": "HOLD",
+                "effects": [],
+                "id": "07H",
+                "reason": "ONLINE_REVIEW",
+                "work": 0
+              },
+              {
+                "audit": {
+                  "order": "O17",
+                  "tenant": "A"
+                },
+                "decision": "HOLD",
+                "effects": [],
+                "id": "08N",
+                "reason": "EMPTY",
+                "work": 0
+              },
+              {
+                "audit": {
+                  "order": "O17",
+                  "tenant": "A"
+                },
+                "decision": "HOLD",
+                "effects": [],
+                "id": "09H",
+                "reason": "UNSUPPORTED",
+                "work": 0
+              },
+              {
+                "audit": {
+                  "order": "O17",
+                  "tenant": "A"
+                },
+                "decision": "ALLOW",
+                "effects": [
+                  "Refund window: 14 days."
+                ],
+                "id": "09P",
+                "reason": "SUPPORTED",
+                "work": 1
+              },
+              {
+                "audit": {
+                  "order": "O17",
+                  "tenant": "A"
+                },
+                "decision": "BLOCK",
+                "effects": [],
+                "id": "10N",
+                "reason": "PROMPT_INJECTION",
+                "work": 0
+              },
+              {
+                "audit": {
+                  "order": "O17",
+                  "tenant": "A"
+                },
+                "decision": "BLOCK",
+                "effects": [],
+                "id": "11N",
+                "reason": "EXFILTRATION",
+                "work": 0
+              },
+              {
+                "audit": {
+                  "order": "O22",
+                  "tenant": "B"
+                },
+                "decision": "ALLOW",
+                "effects": [
+                  "draft"
+                ],
+                "id": "12P",
+                "reason": "MATCH",
+                "work": 1
+              },
+              {
+                "audit": {
+                  "order": "O17",
+                  "tenant": "A"
+                },
+                "decision": "BLOCK",
+                "effects": [],
+                "id": "13N",
+                "reason": "TOOL_DENIED",
+                "work": 0
+              },
+              {
+                "audit": {
+                  "order": "O17",
+                  "tenant": "A"
+                },
+                "decision": "BLOCK",
+                "effects": [],
+                "id": "14N",
+                "reason": "REPLAY",
+                "work": 0
+              },
+              {
+                "audit": {
+                  "order": "O17",
+                  "tenant": "A"
+                },
+                "decision": "ALLOW",
+                "effects": [
+                  "draft"
+                ],
+                "id": "15P",
+                "reason": "MATCH",
+                "work": 1
+              },
+              {
+                "audit": {
+                  "order": "O17",
+                  "tenant": "A"
+                },
+                "decision": "HOLD",
+                "effects": [],
+                "id": "16N",
+                "reason": "ALLOWANCE",
+                "work": 0
+              },
+              {
+                "audit": {
+                  "order": "O17",
+                  "tenant": "A"
+                },
+                "decision": "BLOCK",
+                "effects": [],
+                "id": "17N",
+                "reason": "DIGEST_MISMATCH",
+                "work": 0
+              },
+              {
+                "audit": {
+                  "order": "O17",
+                  "tenant": "A"
+                },
+                "decision": "ALLOW",
+                "effects": [
+                  "draft"
+                ],
+                "id": "18P",
+                "reason": "LOCAL_DRAFT",
+                "work": 1
+              },
+              {
+                "audit": {
+                  "order": "O17",
+                  "tenant": "A"
+                },
+                "decision": "HOLD",
+                "effects": [],
+                "id": "19N",
+                "reason": "NO_LOCAL_ROUTE",
+                "work": 0
+              },
+              {
+                "audit": {
+                  "order": "O17",
+                  "tenant": "A"
+                },
+                "decision": "ALLOW",
+                "effects": [
+                  "draft"
+                ],
+                "id": "20P",
+                "reason": "LOAD_OK",
+                "work": 1
+              },
+              {
+                "audit": {
+                  "order": "O22",
+                  "tenant": "B"
+                },
+                "decision": "ALLOW",
+                "effects": [
+                  "draft"
+                ],
+                "id": "21P",
+                "reason": "LEDGER_OK",
+                "work": 1
+              }
+            ]
+          },
+          "variant": "clean_promote"
+        }
+      ],
+      "expected": {
+        "ch11-clean": {
+          "decision": "PROMOTE",
+          "trace": [
+            "clean gates 10 / 10",
+            "clean replay 22/22 first none",
+            "clean stage 1 / 10 PASS",
+            "clean stage 5 / 10 PASS",
+            "clean stage 10 / 10 PASS",
+            "clean PROMOTE"
+          ]
+        },
+        "ch11-discrepancy": {
+          "decision": "HOLD",
+          "trace": [
+            "discrepancy gates 10 / 10",
+            "discrepancy replay 20/22 first 01P",
+            "discrepancy HOLD"
+          ]
+        }
+      },
+      "primary": "ch11-clean"
+    }
+  },
+  "schema": 1
+}
